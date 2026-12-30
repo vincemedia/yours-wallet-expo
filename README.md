@@ -70,7 +70,7 @@ Preview 4 includes [deck customization, portfolio tracking, gifts and price aler
 2. **Receive BSV.** Check the **MAINNET** badge and deck name. Open **Cash → Receive → To a BSV address → Copy** and share the address with the sender. For a PeerPay sender, choose **Share remote link** instead. Start small and check **Cash** for the receipt.
 3. **Send BSV.** Open **Cash → Send**. Check the recipient, amount and fee before confirming. Open **All activity** to see the receipt. If submission is uncertain, check the transaction before trying again.
 
-**Restoring from the Yours extension?** The importer recovers your identity. Legacy coins and ordinals stay on their original addresses and cannot be spent from this app. [Check supported backups and addresses](docs/yours-wallet.md#extension-compatibility) before restoring.
+**Restoring from the Yours extension?** In preview 5 and newer builds, choose **Restore a wallet → Import from Yours extension** for a phrase or Yours JSON backup. Check the addresses on the original network. If you already used mobile recovery, choose **Collection → Find extension collectibles** without deleting your deck. Extension-only cards are view only. [How recovery and collectible discovery work](docs/yours-wallet.md#extension-compatibility).
 
 **Using more than one phrase?** On the latest source build, choose **Settings → Create independent wallet** for a fresh phrase or **Import independent wallet** to bring one over. Each phrase needs its own backup. All wallets on this installation share the device unlock. [How decks and backups work](docs/yours-wallet.md#decks-privacy-and-backups).
 

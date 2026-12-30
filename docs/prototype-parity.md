@@ -10,7 +10,7 @@ The first visit opens a labelled, disposable demo. In the table, **demo** means 
 | --- | --- |
 | `/` | Fresh install opens Collection in demo. Unlock returns an existing wallet to live mode. |
 | `/welcome` | Demo Settings → Replay intro. Five illustrated steps lead to Catalog. |
-| `/restore` | Exit demo → Restore a wallet. Mobile phrase or key recovery, extension import, backup shares and desktop copy have separate entries. The extension importer checks the backup and previews the addresses. |
+| `/restore` | Exit demo → Restore a wallet. Mobile phrase or key recovery, extension import, backup shares and desktop copy have separate entries. The extension importer checks the backup, previews the addresses and optionally loads view-only 1Sat collectibles. Existing mobile recovery decks can opt in from Collection. |
 | `/restore/slices` | Restore a wallet → Scan backup shares. This reads the inherited Browser share format. Compatibility with other printed slices is unverified. |
 | `/decks` | Tap the active avatar tab. Tap a named row to switch, or hold it for a read-only preview. The current row has a check. Turn the textured 3D box, open the lid, draw a card, expand or change the finish. Loaded live profiles share read-only previews until lock. |
 | `/collection` | Collection → album, grid or list. Search across available decks. Demo adds sealed packs and estimated value history. Open a sealed delivery directly from activity without revealing its contents first. Live uses wallet holdings. |

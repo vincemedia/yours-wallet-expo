@@ -71,7 +71,15 @@ The [Yours extension source](https://github.com/yours-org/yours-wallet/tree/ccdd
 | RelayX ordinal override | `m/44'/236'/0'/2/0` |
 | Twetch payment override | `m/0/0` |
 
-The BRC-100 wallet uses the restored identity. **Settings → Move from extension** shows the legacy addresses for that deck. An optional check discloses the selected public address to WhatsOnChain and 1Sat. It inspects up to 2,000 payment outputs and 100 indexed outputs. Some scripts and inscriptions can be missed. These results are excluded from Cash.
+#### Find your extension collectibles in preview 5 and newer builds
+
+- **New installation** — Choose the original network, then **Restore a wallet → Import from Yours extension**. Enter the Yours or Panda phrase, paste the JSON or open the backup file. Choose **Check addresses** and compare all three addresses with the extension. Keep **Find extension collectibles** on and choose **Restore wallet**. For a different source, select RelayX, Twetch or Other wallet as appropriate.
+- **Already used Recovery phrase or key** — Keep your deck. Open **Collection → Find extension collectibles** or **Settings → Move from extension → Find extension collectibles**. This checks the default Yours extension addresses for those same words. Your mobile signing address, funds and profile stay unchanged. Custom paths require the correct source or original JSON at import.
+- **Missing cards** — Check the network and original account. Pull down to refresh Collection. An incomplete result means a service or page could not be checked. Retry when connected. A private or custom extension storage provider may have records the default 1Sat service cannot see.
+
+When enabled, the app signs in to the default 1Sat wallet service with the extension identity and queries the public index for the payment, ordinal and signing addresses plus the first five addresses from each of the two extension deposit schemes. The services can associate those addresses with your requests. Recovery words stay on the device. Stop these checks for the current deck and network under **Settings → Move from extension → Stop syncing collectibles**. The individual address checks on the review screen also send the selected public address to WhatsOnChain and 1Sat.
+
+Collection merges results by outpoint. An item held locally keeps its mobile controls. An extension-only card is **view only** and stays out of Cash. Use the original extension to transfer it. A scan checks up to 10,000 storage outputs and 20 pages of 100 results per address. The index may lag or omit some scripts, media and inscriptions.
 
 To move ordinary BSV, open the mobile receiving address and use the original extension to send a small payment on the same network. Confirm receipt before moving more. There is no automatic sweep. Leave tokens and ordinals in the original wallet until you have a compatible transfer path. Keep the original export with all derivation paths even after checking the words. Printed mobile shares alone cannot encode custom paths.
 
