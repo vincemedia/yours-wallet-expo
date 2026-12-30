@@ -331,13 +331,13 @@ function ImportForm() {
               </View>
               <T color={c.muted}>
                 {sync
-                  ? 'Collection will sign in to 1Sat storage with your wallet identity and check your public addresses. Your words stay on this device. Extension cards are view only.'
+                  ? 'Collection will sign in to 1Sat storage with your wallet identity and check your public addresses. Your words stay on this device. Cards open in view-only mode until you verify ownership of a supported deposit.'
                   : 'You can turn this on later in Collection.'}
               </T>
               <T color={c.muted}>Your old coins stay in the extension. Restoring here does not transfer funds.</T>
             </>
           )}
-          {!!error && <T color="#fdb5ac">{error}</T>}
+          {!!error && <T accessibilityRole="alert" color={c.bg === '#010101' ? '#fdb5ac' : '#9d252f'}>{error}</T>}
           {saved && !working && !walletBuilt && getBackupRestore().phase === 'failed' && (
             <Button primary label="Retry history restore" onPress={() => void submit()} />
           )}
