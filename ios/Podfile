@@ -64,6 +64,13 @@ target 'YoursWallet' do
     # Xcode 26's clang module scanner fails to find <exception> while building
     # ExpoModulesJSI_Cxx. Explicit modules are off for every pod target.
     installer.pods_project.targets.each do |target|
+      # QuickCrypto 1.x includes this header via the NitroModules framework.
+      # Nitro 0.35 ships it as a project-only header on iOS.
+      if target.name == 'NitroModules'
+        target.headers_build_phase.files.each do |header|
+          header.settings = { 'ATTRIBUTES' => ['Public'] } if header.file_ref&.path == 'ThreadPool.hpp'
+        end
+      end
       target.build_configurations.each do |build_config|
         build_config.build_settings['SWIFT_ENABLE_EXPLICIT_MODULES'] = 'NO'
         build_config.build_settings['CLANG_ENABLE_EXPLICIT_MODULES'] = 'NO'
