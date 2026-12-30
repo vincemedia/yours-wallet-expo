@@ -6,7 +6,7 @@
 
 **Send and receive Bitcoin SV, browse your collectibles and keep separate wallets in one app.**
 
-[Download the Android APK](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.7/yours-wallet-1.8.1-preview.7.apk) · [Watch the launch trailer](video/yours-wallet.mp4) · [Build for Android or iOS](#build-from-source)
+[Download the Android APK](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.8/yours-wallet-1.8.1-preview.8.apk) · [Watch the launch trailer](video/yours-wallet.mp4) · [Build for Android or iOS](#build-from-source)
 
 <a href="video/yours-wallet.mp4"><img src="docs/images/yours-wallet-preview.gif" width="100%" alt="Watch the Yours Wallet trailer. Follow a demo payment between two decks, flip through an album and unwrap a gift."></a>
 
@@ -17,7 +17,7 @@
 </div>
 
 > [!WARNING]
-> **Use Demo or a disposable testnet wallet.** Mainnet is the default when you leave Demo. Switch to Testnet before setup. Keep funded recovery phrases and real funds out of this preview. Preview 7 upgrades `react-native-quick-crypto` to 1.1.12. Earlier builds used a version covered by a [key handling advisory](https://github.com/margelo/react-native-quick-crypto/security/advisories/GHSA-wrf3-fwx3-8jrv). Exposure in those builds remains undetermined.
+> **Use Demo or a disposable testnet wallet.** Mainnet is the default when you leave Demo. Switch to Testnet before setup. Keep funded recovery phrases and real funds out of this preview. Previews 7 and 8 use `react-native-quick-crypto` 1.1.12. Older previews used a version covered by a [key handling advisory](https://github.com/margelo/react-native-quick-crypto/security/advisories/GHSA-wrf3-fwx3-8jrv). Exposure in those builds remains undetermined.
 
 ## Get the app
 
@@ -43,11 +43,11 @@ See [how the mobile app and browser extension work together](docs/product-family
 
 ## Install on Android
 
-[Yours Wallet 1.8.1 · Android preview 7](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.7/yours-wallet-1.8.1-preview.7.apk) · 168 MiB · Android 7.0+ · 64-bit ARM or x86
+[Yours Wallet 1.8.1 · Android preview 8](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.8/yours-wallet-1.8.1-preview.8.apk) · 168 MiB · Android 7.0+ · 64-bit ARM or x86
 
 Already using Yours Preview? Choose **Update** to keep your wallet data. In Decks, tap a row to preview it and choose **Switch** to activate it.
 
-1. On your phone, open the download link above and save the APK. You can [verify its checksum](docs/android.md#verify-the-download-from-a-computer) against the [release notes](https://github.com/vincemedia/yours-wallet-expo/releases/tag/v1.8.1-preview.7).
+1. On your phone, open the download link above and save the APK. You can [verify its checksum](docs/android.md#verify-the-download-from-a-computer) against the [release notes](https://github.com/vincemedia/yours-wallet-expo/releases/tag/v1.8.1-preview.8).
 2. Open the APK from **Downloads**. If prompted, temporarily allow the browser or file manager to install unknown apps. Tap **Install** or **Update**.
 3. Open **Yours Preview** and turn off the temporary installation permission. [View the full sideloading guide](docs/android.md) for device-specific steps.
 
@@ -55,7 +55,7 @@ Updating keeps your saved network. If installation fails, [check the signing and
 
 ## What can I do with my own wallet?
 
-Preview 7 adds extension balance checks, recovery for supported collectibles and direct Send from a card. See [what was verified and what remains open](docs/preview-7-verification.md).
+Preview 8 brings group chats, searchable threads and workspaces into Community. Open **Settings → Backup and recovery** to check your backup or manage wallet files. See [what was verified and what remains open](docs/preview-8-verification.md).
 
 | Feature | With your wallet | In the demo |
 | --- | --- | --- |

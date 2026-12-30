@@ -2,10 +2,10 @@
 
 The first launch opens a sample wallet. **Mainnet** is the default when you leave the demo and set up a new wallet. Mainnet payments use real BSV. A [small mainnet transfer](prototype-parity.md#mainnet-payment-check) was tested on the development builds. Recovery with funded wallets and physical-device security still need testing. Keep your original wallet and backups. Use a disposable testnet wallet for this preview.
 
-This guide follows the current source. Preview 7 still uses the earlier Settings and Community menus. Use the [prototype checklist](prototype-parity.md) to find a screen or check which actions use sample data.
+This guide follows Android Preview 8. Preview 7 uses the earlier Settings and Community menus. Use the [prototype checklist](prototype-parity.md) to find a screen or check which actions use sample data.
 
 > [!WARNING]
-> **Use Demo or a disposable testnet wallet.** Mainnet is the default when you leave Demo. Switch to Testnet before setup. Keep funded recovery phrases and real funds out of this preview. Preview 7 upgrades `react-native-quick-crypto` to 1.1.12. Earlier builds used a version covered by a [key handling advisory](https://github.com/margelo/react-native-quick-crypto/security/advisories/GHSA-wrf3-fwx3-8jrv). Exposure in those builds remains undetermined.
+> **Use Demo or a disposable testnet wallet.** Mainnet is the default when you leave Demo. Switch to Testnet before setup. Keep funded recovery phrases and real funds out of this preview. Previews 7 and 8 use `react-native-quick-crypto` 1.1.12. Older previews used a version covered by a [key handling advisory](https://github.com/margelo/react-native-quick-crypto/security/advisories/GHSA-wrf3-fwx3-8jrv). Exposure in those builds remains undetermined.
 
 ## Try it
 
@@ -97,7 +97,7 @@ The mainnet Catalog reads listings and sales from the [1Sat APIs](https://docs.1
 
 ## Personalize a live wallet
 
-See the [Android installation guide](android.md) and [preview verification notes](preview-7-verification.md). Use **Settings → Devices and trust** for pairing and **Settings → Connected apps** for app permissions and spending controls.
+See the [Android installation guide](android.md) and [preview verification notes](preview-8-verification.md). Use **Settings → Devices and trust** for pairing and **Settings → Connected apps** for app permissions and spending controls.
 
 ### Decks and Cash
 
