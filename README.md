@@ -33,15 +33,19 @@ A fresh install opens **DEMO · Sample funds** with Pixel Foxes and Counterfeit 
 | --- | --- | --- |
 | [![Flexfolio album with three unopened packs](docs/images/collection.png)](docs/images/collection.png) | [![Open 3D deck box and wallet selector](docs/images/decks.png)](docs/images/decks.png) | [![Collectors with matching cards and Message buttons](docs/images/people.png)](docs/images/people.png) |
 
-A **deck** is a wallet profile with its own balance, collection and activity. Tap the deck name in the bottom bar. Drag the box to turn it, tap to open it, or select a different row to switch decks. Hold another row to preview its collection without switching.
+A **deck** is a wallet profile with its own balance, collection and activity. Tap the deck name in the bottom bar. Drag the box to turn it or tap to open it. Tap another deck to preview its collection. Choose the green **Switch** button to make that deck active.
 
 Missing a card? Browse a set in **Catalog** and add the card to **Wants**. In the demo, **Community → People** shows who has a match. Tap **Message** to ask about a swap. You can also [send a gift, set a price alert or request a payment in chat](docs/yours-wallet.md#explore-the-demo).
 
-**Exit demo** clears sample activity and opens setup. Once you have a wallet, **Settings → Try demo** opens a fresh sample session. Exiting takes you back to your wallet.
+**Set up wallet** clears sample activity and opens setup. Once you have a wallet, **Settings → Try demo** opens a fresh sample session. Choose **Back to wallet** to discard sample activity and return to your wallet.
+
+See [how the mobile app and browser extension work together](docs/product-family-ui.md) for shared controls and platform differences.
 
 ## Install on Android
 
 [Yours Wallet 1.8.1 · Android preview 4](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.4/yours-wallet-1.8.1-preview.4.apk) · 160 MiB · Android 7.0+ · 64-bit ARM or x86
+
+The instructions here follow the current source. In the linked preview 4, **Exit demo** opens setup, tapping a deck row switches decks and holding a row previews it.
 
 1. On your phone, open the download link above and save the APK. You can [verify its checksum](docs/android.md#verify-the-download-from-a-computer) against the [release notes](https://github.com/vincemedia/yours-wallet-expo/releases/tag/v1.8.1-preview.4).
 2. Open the APK from **Downloads**. If prompted, temporarily allow the browser or file manager to install unknown apps. Tap **Install** or **Update**.
@@ -66,7 +70,7 @@ Preview 4 includes [deck customization, portfolio tracking, gifts and price aler
 > [!WARNING]
 > **Mainnet uses real BSV.** The [small mainnet transfer check](docs/prototype-parity.md#mainnet-payment-check) used development builds. Recovery of a funded wallet still needs testing. Follow the [testnet instructions](#practice-on-testnet) to practice safely.
 
-1. Choose **Exit demo**. Leave **Mainnet** selected and tap **Create a wallet**. Name your deck and follow the backup prompts. Keep your phrase offline and preserve your [wallet history backups](docs/yours-wallet.md#decks-privacy-and-backups).
+1. Choose **Set up wallet**. Leave **Mainnet** selected and tap **Create a wallet**. Name your deck and follow the backup prompts. Keep your phrase offline and preserve your [wallet history backups](docs/yours-wallet.md#decks-privacy-and-backups).
 2. **Receive BSV.** Check the **MAINNET** badge and deck name. Open **Cash → Receive → To a BSV address → Copy** and share the address with the sender. For a PeerPay sender, choose **Share remote link** instead. Start small and check **Cash** for the receipt.
 3. **Send BSV.** Open **Cash → Send**. Check the recipient, amount and fee before confirming. Open **All activity** to see the receipt. If submission is uncertain, check the transaction before trying again.
 
@@ -76,7 +80,7 @@ Preview 4 includes [deck customization, portfolio tracking, gifts and price aler
 
 ### Practice on testnet
 
-1. Choose **Exit demo → Testnet** and create a separate practice wallet. For an existing deck, [switch networks in Settings](docs/yours-wallet.md#switch-networks).
+1. Choose **Set up wallet → Testnet** and create a separate practice wallet. For an existing deck, [switch networks in Settings](docs/yours-wallet.md#switch-networks).
 2. Check for **TESTNET**. Open **Cash → Receive → To a BSV address → Copy**.
 3. Open the [BSV Blockchain faucet](https://bsvblockchain.com/faucet), choose **Testnet** and select **Paste a 1address**. Paste only the receiving address, claim test coins and return to **Cash**. Test coins have no monetary value. If the faucet fails, another BSV testnet wallet can send practice coins to the same testnet address. Never switch to Mainnet to complete a faucet claim.
 
@@ -122,7 +126,7 @@ The first build compiles two Rust frameworks and React Native from source. To ch
 
 ### Confirm the build
 
-On a fresh install, look for **DEMO · Sample funds** and three sealed packs. **Exit demo** should show **Mainnet** selected. Choose **Testnet** before creating a practice wallet.
+On a fresh install, look for **DEMO · Sample funds** and three sealed packs. **Set up wallet** should show **Mainnet** selected. Choose **Testnet** before creating a practice wallet.
 
 On subsequent launches, run `npm start` and press `a` for Android or `i` for iOS. Rebuild after changing native dependencies.
 

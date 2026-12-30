@@ -10,7 +10,7 @@ Use the [prototype checklist](prototype-parity.md) to find a screen or check whi
 ## Try it
 
 1. On a fresh install, open Collection in the labelled demo. Open a pack, search for Vapor Pepe, turn a deck box, or view Trading from the deck tab.
-2. Choose **Exit demo** for setup. Choose **Try the demo again** for a fresh sample wallet. Sample holdings, folders, orders, handles and activity live in memory only.
+2. Choose **Set up wallet** to leave the demo. Choose **Try the demo** for a fresh sample wallet. Sample holdings, folders, orders, handles and activity live in memory only.
 3. Choose **Create a wallet** for a new phrase. Under **Restore a wallet**, choose mobile recovery, a Yours extension backup, printed mobile shares or desktop copy. An existing installation opens the stored wallet. **Settings → Try demo** starts an isolated sample session. Exiting returns to the real wallet.
 4. Open **Cash** for balance, recent activity and send or receive. Check the network badge. The USD quote comes from the [WhatsOnChain BSV exchange rate](https://docs.whatsonchain.com/blockchain-data/exchange-rate). Testnet coins have no cash value.
 5. For dApps and sign-ins, open **Settings → Browser**. Use the wallet icon to return.
@@ -19,7 +19,7 @@ Use the [prototype checklist](prototype-parity.md) to find a screen or check whi
 
 On first setup, choose **Mainnet** or **Testnet** above **Create a wallet**. The same choice applies to the restore options. For mainnet, follow the [first payment walkthrough](../README.md#start-on-mainnet).
 
-For an existing wallet, activate the deck you want to change. Open **Settings → Security, network and preferences**. Under **Advanced**, open **BSV network** and choose the network you want. Wait for the wallet to reopen and check the badge above **Cash**. Changing networks shows that network’s balances and activity for the active profile. It does not convert or move coins. Switch back to see the previous balance.
+For an existing wallet, activate the deck you want to change. Open **Settings → Wallet preferences**. Under **Advanced**, open **BSV network** and choose the network you want. Wait for the wallet to reopen and check the badge above **Cash**. Changing networks shows that network’s balances and activity for the active profile. It does not convert or move coins. Switch back to see the previous balance.
 
 ### Get practice coins
 
@@ -54,10 +54,10 @@ Open **Cash** and verify the deck and network. A small mainnet balance can be wo
 
 ## Decks, privacy and backups
 
-- Tap the fifth tab, then tap a deck row to activate it. A green check marks the current deck. Hold a different row for a read-only preview. Drag the box to turn it, tap to open it and pull up a card or tap **View cards**. Expand the box to change its finish.
-- **Add or edit profiles** creates a profile under the installation's first phrase. **Settings → Create independent wallet** generates a new phrase on the device and lets you choose its network. **Import independent wallet** restores a separate phrase. Each independent wallet needs a separate backup. This installation shares a device unlock boundary and a single encrypted recovery record across wallets. Deleting the entire wallet removes every local phrase.
+- Open the fifth tab. The current deck is marked **Active**. Tap another deck for a read-only preview, then choose **Switch** to activate it. Drag the box to turn it, tap to open it and pull up a card or tap **View cards**. Expand the box to change its finish.
+- **New deck → Shared recovery phrase** uses the first wallet’s phrase. **Create independent wallet** generates a separate phrase on the device and lets you choose its network. **Restore wallet** imports a separate wallet. Each independent wallet needs a separate backup. This installation shares a device unlock boundary and a single encrypted recovery record across wallets. Deleting the entire wallet removes every local phrase.
 - Open a profile to load its holdings. Other visible profiles on the same network can show their last collection snapshot until lock. These previews are read-only and can be stale. Switch to the owner before spending or transferring. Folder membership is saved locally by network and identity.
-- Open **Settings → Back up this wallet** for each independent wallet. Use **Check your backup** to verify saved words. Keep the original paths for an extension import and the deck index for any shared profile. Keep encrypted wallet history backups too. Words alone may be insufficient to reconstruct change outputs. Desktop copy supports a single Browser phrase. Never paste recovery words into a website, issue or log.
+- Open **Settings → Back up this wallet** for each independent wallet. Use **Check your backup** to verify saved words. Keep the original paths for an extension import and the deck index for any shared profile. Keep encrypted wallet history backups too. Words alone may be insufficient to reconstruct change outputs. Desktop copy supports one mobile recovery phrase. Never paste recovery words into a website, issue or log.
 
 ## Extension compatibility
 
@@ -85,6 +85,12 @@ To move ordinary BSV, open the mobile receiving address and use the original ext
 
 The mainnet Catalog reads listings and sales from the [1Sat APIs](https://docs.1satordinals.com/public-apis). Market writes, offers, swaps, mock handles and simulated social activity stay in the demo. Several utility flows still use the inherited native toolbox screens.
 
+## Community with your wallet
+
+- **Messages** opens your encrypted conversations. Choose **All messages** for groups, workspaces, channels and threads.
+- **People** searches saved contacts and addresses. Choose **All contacts** to manage or transfer your contact list.
+- **Requests** shows incoming payment requests and conversation invites. Check the recipient and amount before paying. If the inbox is unreachable, choose **Retry** or use **Receive nearby** with a payer who is with you. QR codes you saved for receiving funds live under **Cash → Saved requests**.
+
 ## Personalize a live wallet
 
 These features are included in [Android preview 4](android.md) and current source builds.
@@ -95,7 +101,7 @@ These features are included in [Android preview 4](android.md) and current sourc
 - **Require device unlock** uses the phone’s authentication screen when opening the profile. It hides cross-deck previews and excludes this deck from combined balances. It is an app screen lock. It does not create another recovery phrase or encrypt each deck separately.
 - Turn on **Include in portfolio** in each deck you want to count. **Cash → Portfolio** combines last-seen balances for visible decks on the active network since unlock. Read the timestamps before relying on a total. Use **Watch addresses** for a public address outside the wallet. Checking it discloses the address to WhatsOnChain.
 - Pick BSV, sats or a display currency in **Cash → Portfolio**. USD uses WhatsOnChain. Other currencies use [Frankfurter reference rates](https://frankfurter.dev/v1/) against USD. Balance history estimates daily closing balances by working back through recorded activity. Load all history when prompted. Unconfirmed activity can already be reflected in the spendable balance.
-- Save an address or amount from **Receive** and reopen the QR under **Cash → Requests**. Check activity separately for payment. Add notes and categories to transaction details. They are included when sharing a CSV. Notes, saved requests, Wants, appearance and opened-pack state are device preferences. Keep secrets out of these fields.
+- Save an address or amount from **Receive** and reopen the QR under **Cash → Saved requests**. Check activity separately for payment. Add notes and categories to transaction details. They are included when sharing a CSV. Notes, saved requests, Wants, appearance and opened-pack state are device preferences. Keep secrets out of these fields.
 
 ### Collecting and gifts
 

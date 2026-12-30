@@ -10,9 +10,9 @@ The first visit opens a labelled, disposable demo. In the table, **demo** means 
 | --- | --- |
 | `/` | Fresh install opens Collection in demo. Unlock returns an existing wallet to live mode. |
 | `/welcome` | Demo Settings → Replay intro. Five illustrated steps lead to Catalog. |
-| `/restore` | Exit demo → Restore a wallet. Mobile phrase or key recovery, extension import, backup shares and desktop copy have separate entries. The extension importer checks the backup, previews the addresses and optionally loads view-only 1Sat collectibles. Existing mobile recovery decks can opt in from Collection. |
+| `/restore` | Set up wallet → Restore a wallet. Mobile phrase or key recovery, extension import, backup shares and desktop copy have separate entries. The extension importer checks the backup, previews the addresses and optionally loads view-only 1Sat collectibles. Existing mobile recovery decks can opt in from Collection. |
 | `/restore/slices` | Restore a wallet → Scan backup shares. This reads the inherited Browser share format. Compatibility with other printed slices is unverified. |
-| `/decks` | Tap the active avatar tab. Tap a named row to switch, or hold it for a read-only preview. The current row has a check. Turn the textured 3D box, open the lid, draw a card, expand or change the finish. Loaded live profiles share read-only previews until lock. |
+| `/decks` | Tap the active avatar tab. Tap a row for a read-only preview. Choose **Switch** to activate it. The current deck is marked **Active**. Turn the textured 3D box, open the lid, draw a card, expand or change the finish. Loaded live profiles share read-only previews until lock. |
 | `/collection` | Collection → album, grid or list. Search across available decks. Demo adds sealed packs and estimated value history. Open a sealed delivery directly from activity without revealing its contents first. Live uses wallet holdings. |
 | `/collection/[slug]` | Open a set. Demo shows completion, filters, binder, prices, bids, watch and hide controls. Pixel Foxes counts the full supply and loads cards in batches. Live groups by collection and supports pinned sets, chosen covers and optional lookups for completion and current asks. |
 | `/collection/[slug]/expansions` | Choose a release inside a demo set with expansions. |
@@ -42,7 +42,7 @@ The first visit opens a labelled, disposable demo. In the table, **demo** means 
 | `/promote` | Catalog → Promote a set. Book a sample sponsored placement. |
 | `/blind` | Catalog → Blind swap. Confirm the fee and outgoing card, then inspect the draw. Demo only. |
 | `/wants` | Live Catalog → Wants for foreground checks of edition targets and collection floors. Demo Decks → Wants for watch targets, ceilings and matching listings. Overlapping instructions show each card once. Hidden sets, unopened gifts and cards you hold are excluded from matches. |
-| `/community` | Demo Discover, Messages and People. Tap a count to see followers or following. A name opens the collector’s profile and Message opens their conversation. The directory matches names, handles, paymail and identity keys. Live uses the native contacts, messages and connections. |
+| `/community` | Demo Discover, Messages and People. Tap a count to see followers or following. A name opens the collector’s profile and Message opens their conversation. The directory matches names, handles, paymail and identity keys. Live opens Messages, People and Requests. All messages includes groups and workspaces. |
 | `/following` | Community → Following or Followers. Demo only. |
 | `/chat/[handle]` | Community → Messages → conversation. Unread threads, local messages and command-based deals. Sample collectors answer requests, bids, sales and swaps. Changing decks leaves settlement with the sender. Withdrawing cancels the offer. No hosted chat transport. |
 | `/u/[handle]` | Open a collector or the current showcase. Demo highlights, holdings, wants and trade folders stay local. The share action does not publish a profile URL. |
