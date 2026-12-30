@@ -102,7 +102,7 @@ function WalletSettingsTabBase() {
     setSwitchingNetwork(true)
     try {
       await switchNetwork(target)
-    } catch (e) {
+    } catch {
       showToast(t('unknown_error'), { type: 'error' })
     } finally {
       setSwitchingNetwork(false)
@@ -135,6 +135,7 @@ function WalletSettingsTabBase() {
     [searching, query, t]
   )
   // Each section's rows, in order, as they are offered now (keys of settingsIndex.ts).
+  // When startup failed, this may be the only Settings screen reachable from setup.
   const sectionRows: Record<'wallet' | 'payments' | 'advanced', string[]> = {
     wallet: searching ? [
       'profile',
@@ -148,9 +149,9 @@ function WalletSettingsTabBase() {
       'connections',
       'walletaccess',
       'blocked'
-    ] : hasWallet ? ['identifier'] : [],
+    ] : hasWallet ? ['identifier'] : ['backup'],
     payments: ['currency', 'autopay', ...(searching ? ['requests'] : [])],
-    advanced: ['network', ...(__DEV__ ? ['walletcheck'] : []), ...(searching ? ['export', 'import'] : []), 'advanced']
+    advanced: ['network', ...(__DEV__ ? ['walletcheck'] : []), ...(searching || !walletBuilt ? ['export', 'import'] : []), 'advanced']
   }
   const shownIn = (section: keyof typeof sectionRows) =>
     sectionRows[section].filter(key => !matched || matched.has(key))
