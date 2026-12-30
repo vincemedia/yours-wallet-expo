@@ -42,7 +42,7 @@ The first visit opens a labelled, disposable demo. In the table, **demo** means 
 | `/promote` | Catalog → Promote a set. Book a sample sponsored placement. |
 | `/blind` | Catalog → Blind swap. Confirm the fee and outgoing card, then inspect the draw. Demo only. |
 | `/wants` | Live Catalog → Wants for foreground checks of edition targets and collection floors. Demo Decks → Wants for watch targets, ceilings and matching listings. Overlapping instructions show each card once. Hidden sets, unopened gifts and cards you hold are excluded from matches. |
-| `/community` | Demo Discover, Messages and People. Tap a count to see followers or following. A name opens the collector’s profile and Message opens their conversation. The directory matches names, handles, paymail and identity keys. Live opens Messages, People and Requests. All messages includes groups and workspaces. |
+| `/community` | Demo Discover, Messages and People. Tap a count to see followers or following. A name opens the collector’s profile and Message opens their conversation. The directory matches names, handles, paymail and identity keys. Live opens Messages, People and Requests. Messages includes group chats, searchable threads and workspaces with channels. |
 | `/following` | Community → Following or Followers. Demo only. |
 | `/chat/[handle]` | Community → Messages → conversation. Unread threads, local messages and command-based deals. Sample collectors answer requests, bids, sales and swaps. Changing decks leaves settlement with the sender. Withdrawing cancels the offer. No hosted chat transport. |
 | `/u/[handle]` | Open a collector or the current showcase. Demo highlights, holdings, wants and trade folders stay local. The share action does not publish a profile URL. |
@@ -52,7 +52,7 @@ The first visit opens a labelled, disposable demo. In the table, **demo** means 
 | Prototype page | Expo entry and behavior |
 | --- | --- |
 | `/settings` | Settings includes appearance, privacy, demo controls and live Browser access. |
-| `/settings/backups` | Live Settings → Back up this wallet. Demo explains independent backups and shows blank cards. |
+| `/settings/backups` | Live Settings → Backup and recovery → Back up this wallet. Demo explains independent backups and shows blank cards. |
 | `/settings/dev` | Demo bench offers sample balance changes, intro and card previews. Web-specific developer toggles are omitted. |
 | `/settings/dev/cards` | Demo bench → Backup card templates. Trading card and foil previews have no secrets or scannable backup data. |
 | `/settings/handle` | Change handle in demo. Sample pricing and availability do not reserve a real name. |

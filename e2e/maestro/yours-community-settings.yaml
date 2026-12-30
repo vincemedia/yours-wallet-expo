@@ -1,0 +1,52 @@
+# Start at Collection on an unlocked disposable Testnet wallet in English.
+# This flow never reveals words, creates a chat, or changes any preference.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: "TESTNET.*"
+- tapOn: "Community"
+- assertVisible: "New chat"
+- assertNotVisible: "All messages.*"
+- tapOn: "Threads.*"
+- assertNotVisible: "New chat"
+- tapOn: "Direct messages.*"
+- tapOn: "New chat"
+- assertVisible: "Pick one person.*"
+- tapOn:
+    id: header-back
+- tapOn: "Workspaces"
+- tapOn: "Start a workspace"
+- assertVisible: "Start a workspace"
+- tapOn:
+    id: header-back
+- tapOn: "People"
+- assertVisible: "Add contact"
+- tapOn: "Requests"
+- assertVisible: ".*[Pp]ayment requests.*"
+- tapOn: "Settings"
+- tapOn: "Backup and recovery.*"
+- assertVisible: "Back up this wallet.*"
+- tapOn: "Check your backup.*"
+- assertVisible: "Check your backup"
+- tapOn: "Go back"
+- tapOn: "History and wallet files.*"
+- assertVisible: "History and wallet files"
+- assertNotVisible:
+    id: settings-log-out
+- tapOn:
+    id: settings-back
+- tapOn: "Back"
+- tapOn: "Wallet preferences.*"
+- assertVisible: "Security checkup"
+- scrollUntilVisible:
+    element: "Advanced wallet settings.*"
+- tapOn: "Advanced wallet settings.*"
+- assertVisible: "Advanced settings"
+- assertNotVisible:
+    id: settings-advanced
+- assertNotVisible: ".*Back up this wallet.*"
+- tapOn:
+    id: settings-back
+- tapOn:
+    id: header-back
+- tapOn: "Back"
+- assertVisible: ".*[Pp]ayment requests.*"

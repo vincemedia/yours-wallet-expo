@@ -2,7 +2,7 @@
 
 The first launch opens a sample wallet. **Mainnet** is the default when you leave the demo and set up a new wallet. Mainnet payments use real BSV. A [small mainnet transfer](prototype-parity.md#mainnet-payment-check) was tested on the development builds. Recovery with funded wallets and physical-device security still need testing. Keep your original wallet and backups. Use a disposable testnet wallet for this preview.
 
-Use the [prototype checklist](prototype-parity.md) to find a screen or check which actions use sample data.
+This guide follows the current source. Preview 7 still uses the earlier Settings and Community menus. Use the [prototype checklist](prototype-parity.md) to find a screen or check which actions use sample data.
 
 > [!WARNING]
 > **Use Demo or a disposable testnet wallet.** Mainnet is the default when you leave Demo. Switch to Testnet before setup. Keep funded recovery phrases and real funds out of this preview. Preview 7 upgrades `react-native-quick-crypto` to 1.1.12. Earlier builds used a version covered by a [key handling advisory](https://github.com/margelo/react-native-quick-crypto/security/advisories/GHSA-wrf3-fwx3-8jrv). Exposure in those builds remains undetermined.
@@ -57,7 +57,7 @@ Open **Cash** and verify the deck and network. A small mainnet balance can be wo
 - Open the fifth tab. The current deck is marked **Active**. Tap another deck for a read-only preview, then choose **Switch** to activate it. Drag the box to turn it, tap to open it and pull up a card or tap **View cards**. Expand the box to change its finish.
 - **New deck → Shared recovery phrase** uses the first wallet’s phrase. **Create independent wallet** generates a separate phrase on the device and lets you choose its network. **Restore wallet** imports a separate wallet. Each independent wallet needs a separate backup. This installation shares a device unlock boundary and a single encrypted recovery record across wallets. Deleting the entire wallet removes every local phrase.
 - Open a profile to load its holdings. Other visible profiles on the same network can show their last collection snapshot until lock. These previews are read-only and can be stale. Switch to the owner before spending or transferring. Folder membership is saved locally by network and identity.
-- Open **Settings → Back up this wallet** for each independent wallet. Use **Check your backup** to verify saved words. Keep the original paths for an extension import and the deck index for any shared profile. Keep encrypted wallet history backups too. Words alone may be insufficient to reconstruct change outputs. Desktop copy supports one mobile recovery phrase. Never paste recovery words into a website, issue or log.
+- Open **Settings → Backup and recovery → Back up this wallet** for each independent wallet. Use **Check your backup** to verify saved words. Keep the original paths for an extension import and the deck index for any shared profile. Use **History and wallet files** in the same menu to manage encrypted history and import or export wallet files. Words alone may be insufficient to reconstruct change outputs. Desktop copy supports one mobile recovery phrase. Never paste recovery words into a website, issue or log.
 
 ## Extension compatibility
 
@@ -91,7 +91,7 @@ The mainnet Catalog reads listings and sales from the [1Sat APIs](https://docs.1
 
 ## Community with your wallet
 
-- **Messages** opens your encrypted conversations. Choose **All messages** for groups, workspaces, channels and threads.
+- **Messages** opens your encrypted conversations. Tap **New chat** and pick one person for a direct message or several for a group. Use **Threads** to find replies. Open **Workspaces** to start or join a workspace, then select its name to browse channels.
 - **People** searches saved contacts and addresses. Choose **All contacts** to manage or transfer your contact list.
 - **Requests** shows incoming payment requests and conversation invites. Check the recipient and amount before paying. If the inbox is unreachable, choose **Retry** or use **Receive nearby** with a payer who is with you. QR codes you saved for receiving funds live under **Cash → Saved requests**.
 
