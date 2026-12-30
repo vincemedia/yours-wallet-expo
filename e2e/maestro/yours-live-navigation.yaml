@@ -1,0 +1,29 @@
+# Start at Collection with a disposable Testnet wallet and English selected.
+# No permission, payment or security changes.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: "TESTNET.*"
+- tapOn: "Community"
+- assertVisible: "New chat"
+- tapOn: "People"
+- assertVisible: "Add contact"
+- tapOn: "Requests"
+- assertVisible: ".*[Pp]ayment requests.*"
+- tapOn: "Cash"
+- assertVisible: "Saved requests"
+- tapOn: "Community"
+- assertVisible: ".*[Pp]ayment requests.*"
+- tapOn: "Settings"
+- tapOn: "Device security.*"
+- assertVisible: "Payment approval"
+- back
+- scrollUntilVisible:
+    element: "Wallet preferences.*"
+- tapOn: "Wallet preferences.*"
+- assertVisible: "Security checkup"
+- assertNotVisible: ".*things? to do.*"
+- assertNotVisible: "Next: .*"
+- assertVisible: ".*Recovery phrase backup.*"
+- back
+- tapOn: "Back"
+- assertVisible: ".*[Pp]ayment requests.*"
