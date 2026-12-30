@@ -10,6 +10,10 @@ appId: com.vincemedia.yourswallet
 - assertVisible: ".*2 packs.*"
 - tapOn: "Set up wallet.*"
 - assertVisible: "Restore a wallet"
-- assertNotVisible: "Yours Wallet"
+- assertVisible: "Yours"
+# iOS labels the entire app "Yours Wallet". Check the space below the wordmark.
+- assertNotVisible:
+    text: "Yours Wallet"
+    below: "Yours"
 - tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"
