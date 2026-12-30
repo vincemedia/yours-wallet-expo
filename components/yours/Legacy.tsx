@@ -1,3 +1,4 @@
+import type { useExtensionInventory } from './useExtensionInventory'
 import { router } from 'expo-router'
 import { Discovery } from './Discovery'
 import React, { useState } from 'react'
@@ -9,7 +10,55 @@ import { confirmSecretAuth } from '@bsv/expo-wallet-toolbox/ui/components/ui/sec
 import { legacyAddresses } from './legacyAddresses'
 import { T, Small, Button, useColors } from './UI'
 
-export function Legacy() {
+type Extension = ReturnType<typeof useExtensionInventory>
+
+export function ExtensionStatus({
+  extension,
+  settings,
+  hasCards
+}: {
+  extension: Extension
+  settings?: boolean
+  hasCards?: boolean
+}) {
+  const c = useColors()
+  if (!extension) return null
+  const { loading, enabled, message, cards, toggle, retry } = extension
+  if (extension.mobile && !enabled && hasCards && !settings) return null
+  if (loading) return <T accessibilityLiveRegion="polite">Checking extension collectibles…</T>
+  if (enabled && !message && cards.length && !settings) return null
+  return (
+    <>
+      <Small>Yours extension · View only</Small>
+      {enabled ? (
+        <>
+          <T>
+            {message ||
+              (cards.length
+                ? 'Extension collectibles appear in Collection.'
+                : 'No collectibles found at the checked addresses or in extension storage. Check the original network and account.')}
+          </T>
+          <Button small label="Refresh extension collectibles" onPress={retry} />
+          {settings && <Button small label="Stop syncing collectibles" onPress={toggle} />}
+        </>
+      ) : (
+        <>
+          <T color={c.muted}>
+            {' '}
+            {extension.mobile
+              ? 'Used a Yours extension phrase for mobile recovery? Check the extension addresses for those same words without changing your mobile wallet.'
+              : 'Find collectibles from this extension wallet.'}{' '}
+            This shares public addresses and signs in to 1Sat with your extension identity. Your words stay on this
+            device.
+          </T>
+          <Button small label="Find extension collectibles" onPress={toggle} />
+        </>
+      )}
+    </>
+  )
+}
+
+export function Legacy({ extension }: { extension?: Extension }) {
   const { activeProfile, selectedNetwork } = useWallet()
   const { getMnemonicMaterial } = useLocalStorage()
   const c = useColors()
@@ -39,6 +88,7 @@ export function Legacy() {
   }
   return (
     <>
+      <ExtensionStatus extension={extension} settings />
       <Small>{woc.network} · Read only</Small>
       <T>Your extension balance stays separate from Cash. Check the original addresses before moving anything.</T>
       {!addresses && (
@@ -53,8 +103,8 @@ export function Legacy() {
       {addresses && (
         <>
           <T color={c.muted}>
-            Each check shares only the selected public address with WhatsOnChain. Results cover standard payment outputs
-            in the first 2,000 records. They can omit inscriptions and other scripts.
+            Each address check shares the selected public address with WhatsOnChain and 1Sat. Results cover standard
+            payment outputs in the first 2,000 records. They can omit inscriptions and other scripts.
           </T>
           <Discovery addresses={addresses} woc={woc} network={selectedNetwork} />
           <Small>Move BSV from the extension</Small>

@@ -96,7 +96,8 @@ export function Art({
   fit?: 'cover' | 'contain'
 }) {
   const c = useColors()
-  const src = card?.market?.picture ? { uri: card.market.picture } : card && art[(full ? card.image : card.thumb) ?? '']
+  const uri = card?.extension?.picture ?? card?.market?.picture
+  const src = uri ? { uri } : card && art[(full ? card.image : card.thumb) ?? '']
   return (
     <View
       style={[
@@ -122,7 +123,7 @@ export function Art({
           source={src}
           style={StyleSheet.absoluteFill}
           contentFit={fit}
-          cachePolicy={card?.market ? 'disk' : 'memory-disk'}
+          cachePolicy={card?.extension ? 'memory' : card?.market ? 'disk' : 'memory-disk'}
           onDisplay={onDisplay}
           transition={onDisplay ? 0 : 130}
           accessibilityLabel={card?.name}

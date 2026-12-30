@@ -79,7 +79,7 @@ import { liveDrop } from '@/showcase/lib/data/launchpad'
 import { Drop, ReviewSheet, Booster, type Review } from './Mint'
 import { CashTotal, DemoSend, DemoSwap, unitPrice } from './CashTools'
 import { availableHandle, parseAmount } from './payments'
-import { Legacy } from './Legacy'
+import { Legacy, ExtensionStatus } from './Legacy'
 import { useAlerts, LiveWants, AlertsView } from './LiveAlerts'
 import { OneSat, MarketInfo } from './OneSat'
 import { Album } from './Album'
@@ -818,7 +818,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
             )
           )
         case 'legacy':
-          return live?.profiles && <Legacy />
+          return live?.profiles && <Legacy extension={live.extension} />
         case 'tour':
           return (
             demo && (
@@ -875,7 +875,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                       <Row
                         icon={BookOpen}
                         title="Move from extension"
-                        detail="Check legacy addresses and receive BSV"
+                        detail="Sync collectibles and check older addresses"
                         onPress={() => go({ kind: 'legacy', title: 'Move from extension' })}
                       />
                       <Row icon={Users} title="Manage profiles" onPress={liveRoute('/manage-profiles')} />
@@ -885,7 +885,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                         detail="New recovery phrase and network"
                         onPress={liveRoute('/auth/independent')}
                       />
-                      <Row icon={Download} title="Import independent wallet" onPress={liveRoute('/auth/yours')} />
+                      <Row icon={Download} title="Import independent wallet" onPress={liveRoute('/auth/restore')} />
                     </>
                   )}
                   <BackupStatus />
@@ -1076,6 +1076,14 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
             card && (
               <>
                 <Inspect card={card} />
+                {card.extension && (
+                  <View style={{ gap: 6, padding: 14, borderRadius: 18, backgroundColor: c.raised }}>
+                    <Small>Yours extension · View only</Small>
+                    <T>
+                      Use the original extension to transfer this collectible. Refresh Collection to check for changes.
+                    </T>
+                  </View>
+                )}
                 {live && own && !foreign && <MediaView key={card.id} card={card} />}
                 {card.market && (
                   <Row
@@ -1137,7 +1145,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                         open={item => show(item)}
                       />
                     )}
-                    {live && own && (
+                    {live && own && card.live && (
                       <Button
                         label="View details and transfer"
                         primary
@@ -1354,6 +1362,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
             </View>
           </View>
           {!!live?.error && <T>{live.error}</T>}
+          {live?.extension && <ExtensionStatus extension={live.extension} hasCards={!!active.cards.length} />}
           {query ? (
             collectionResults()
           ) : (
@@ -1379,7 +1388,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 )
               ) : (
                 <>
-                  {!packs.length && !live?.error && <EmptyDeck loading={live?.loading} />}
+                  {!packs.length && !live?.error && !live?.extension?.message && <EmptyDeck loading={live?.loading} />}
                   <Button label="Receive into this deck" primary onPress={receive} />
                 </>
               )}
@@ -1567,7 +1576,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                           'Restore a real wallet in secure setup. Demo changes will be cleared.',
                           [{ text: 'Cancel' }, { text: 'Exit demo', onPress: demo.exit }]
                         )
-                    : liveRoute('/auth/yours')
+                    : liveRoute('/auth/restore')
                 }
               />
             </View>

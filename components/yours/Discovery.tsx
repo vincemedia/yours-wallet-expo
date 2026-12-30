@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { View } from 'react-native'
 import { getUtxosForAddress, type WocConfig } from '@bsv/expo-wallet-toolbox/core/pay/rails/address'
 import { inspectedSatoshis } from './legacyAddresses'
-import { indexedCards } from './recovery'
+import { addressInventory } from './extensionInventory'
 import { Button, Small, T, useColors } from './UI'
 
 function Address({
@@ -24,7 +24,6 @@ function Address({
     wait(true)
     const cancel = new AbortController()
     const timer = setTimeout(() => cancel.abort(), 12000)
-    const host = network === 'main' ? 'api.1sat.app' : 'testnet.api.1sat.app'
     try {
       await Promise.all([
         getUtxosForAddress(woc, address)
@@ -33,20 +32,20 @@ function Address({
             set(sats.toLocaleString('en-US') + ' sats in ' + rows.length + ' standard outputs checked')
           })
           .catch(() => set('Payment lookup unavailable. Try again.')),
-        fetch(
-          'https://' +
-            host +
-            '/1sat/txo/search?key=' +
-            encodeURIComponent('own:' + address) +
-            '&unspent=true&events=true&sats=true&limit=100',
-          { signal: cancel.signal }
-        )
-          .then(async r => {
-            if (!r.ok) throw Error()
-            return indexedCards(await r.json())
-          })
-          .then(names =>
-            show(names.length + ' indexed collectibles' + (names.length ? ' · ' + names.slice(0, 3).join(', ') : ''))
+        addressInventory(address, network, cancel.signal)
+          .then(({ cards, partial }) =>
+            show(
+              (partial ? 'Incomplete index · ' : '') +
+                cards.length +
+                ' indexed collectibles' +
+                (cards.length
+                  ? ' · ' +
+                    cards
+                      .slice(0, 3)
+                      .map(c => c.name)
+                      .join(', ')
+                  : '')
+            )
           )
           .catch(() => show('Collectible index unavailable. Check your original wallet.'))
       ])
@@ -81,13 +80,13 @@ export function Discovery({
         WhatsOnChain and 1Sat.
       </T>
       {(['payment', 'ordinal'] as const).map(label => (
-        <Address key={addresses[label]} {...{ label, woc, network }} address={addresses[label]} />
+        <Address key={label + addresses[label]} {...{ label, woc, network }} address={addresses[label]} />
       ))}
       <Small>Signing identity</Small>
       <T selectable>{addresses.identity}</T>
       <T color={useColors().muted}>
-        Partial results only. We check up to 2,000 payment records and 100 indexed outputs per address. Missing or
-        unindexed items may still be in the extension.
+        These optional checks cover individual addresses. Collection can also check your 1Sat deposit addresses and
+        extension storage after restore.
       </T>
     </>
   )

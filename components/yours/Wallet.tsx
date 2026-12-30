@@ -1,3 +1,5 @@
+import { useExtensionInventory } from './useExtensionInventory'
+import { mergeInventory } from './extensionInventory'
 import { useNetInfo } from '@react-native-community/netinfo'
 import { usePreferences, preferenceKey, type Options } from './preferences'
 import { readHistory, snapshot, type Snapshot } from './liveHistory'
@@ -50,6 +52,7 @@ export type WalletView = {
     apply: (action: DemoAction) => boolean
   }
   live?: {
+    extension?: ReturnType<typeof useExtensionInventory>
     offline: boolean
     options?: Options
     gifts: Card[]
@@ -179,6 +182,7 @@ export function Live({ previews, preview }: { previews: Previews; preview: () =>
   const [hidden, hide] = useHideBalance()
   const {
     items,
+    hidden: hiddenItems,
     refresh,
     chain,
     wallet,
@@ -204,7 +208,19 @@ export function Live({ previews, preview }: { previews: Previews; preview: () =>
     chain === selectedNetwork
   const key = [current?.identityKey, activeProfile, walletUserId, chain].join(':')
   const options = usePreferences(ready ? preferenceKey(chain, current?.identityKey) : undefined)
-  const allCards = useMemo(() => (ready ? items.map(item => walletCard(item, chain)) : []), [ready, items, chain])
+  const extension = useExtensionInventory(key, activeProfile, current?.identityKey, chain, options)
+  const imported = extension?.cards
+  const allCards = useMemo(
+    () =>
+      ready
+        ? mergeInventory(
+            items.map(item => walletCard(item, chain)),
+            imported ?? [],
+            hiddenItems.map(row => row.item.outpoint)
+          )
+        : [],
+    [ready, items, chain, imported, hiddenItems]
+  )
   const gifts = useMemo(
     () => allCards.filter(c => c.live?.holding.gift && !options?.prefs.opened.includes(c.id)),
     [allCards, options?.prefs.opened]
@@ -334,6 +350,7 @@ export function Live({ previews, preview }: { previews: Previews; preview: () =>
         }
       }}
       live={{
+        extension,
         offline: connection.isConnected === false || connection.isInternetReachable === false,
         options,
         gifts,
@@ -353,10 +370,11 @@ export function Live({ previews, preview }: { previews: Previews; preview: () =>
         network: chain,
         folderKey: currentKey ? 'yours:folders:' + currentKey : undefined,
         profiles: profilesSupported,
-        loading: loading || !loaded,
+        loading: loading || !loaded || !!extension?.loading,
         error,
         refresh: async () => {
           tick(n => n + 1)
+          if (extension?.enabled) extension.retry()
           await refresh()
         }
       }}
