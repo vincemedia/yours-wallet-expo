@@ -1,3 +1,4 @@
+import { showAlert } from '@bsv/expo-wallet-toolbox/ui/components/ui/AlertCard'
 import { readBackup, extensionExport } from '@/components/yours/recovery'
 import { Discovery } from '@/components/yours/Discovery'
 import { wocConfigFor } from '@bsv/expo-wallet-toolbox/core/pay/rails/address'
@@ -10,7 +11,6 @@ import {
   ActivityIndicator,
   BackHandler,
   Switch,
-  Alert,
   Keyboard,
   ScrollView,
   TextInput,
@@ -199,7 +199,7 @@ function ImportForm() {
         })
         await switchProfile(profile.index)
         if (getProfilesState().active !== profile.index)
-          Alert.alert('Wallet saved', 'Open this wallet from Decks to retry the restore.')
+          await showAlert({ title: 'Wallet saved', message: 'Open this wallet from Decks to retry the restore.' })
       } else {
         const raw = JSON.stringify({ version: 1, root: next, independent: {} })
         if (!(await createMnemonic(raw))) throw Error()
@@ -242,7 +242,7 @@ function ImportForm() {
             {preview
               ? 'Check your addresses'
               : type === 'Extension'
-                ? 'Restore Yours wallet'
+                ? 'Import from extension'
                 : type === 'Custom'
                   ? 'Other wallet'
                   : 'Restore ' + type + ' wallet'}

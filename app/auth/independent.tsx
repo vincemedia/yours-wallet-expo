@@ -1,5 +1,6 @@
+import { showAlert } from '@bsv/expo-wallet-toolbox/ui/components/ui/AlertCard'
 import React, { useRef, useState } from 'react'
-import { View, Alert } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { router } from 'expo-router'
 import { ArrowLeft } from 'lucide-react-native'
@@ -53,27 +54,23 @@ export default function IndependentWallet() {
       if (current.active !== profile.index || current.profiles[current.active]?.identityKey !== profile.identityKey)
         throw Error()
       router.dismissTo('/')
-      Alert.alert(
-        'Back up Wallet ' + (profile.index + 1),
-        'Save its own recovery phrase before receiving funds. You can also do this from Settings.',
-        [
-          { text: 'Later', style: 'cancel' },
-          {
-            text: 'Back up now',
-            onPress: () => {
-              if (getProfilesState().active === profile.index) router.push('/auth/mnemonic?flow=backup')
-            }
-          }
+      const choice = await showAlert({
+        title: 'Back up Wallet ' + (profile.index + 1),
+        message: 'Save its own recovery phrase before receiving funds. You can also do this from Settings.',
+        buttons: [
+          { text: 'Later', style: 'cancel', key: 'cancel' },
+          { text: 'Back up now', key: 'backup' }
         ]
-      )
+      })
+      if (choice === 'backup' && getProfilesState().active === profile.index) router.push('/auth/mnemonic?flow=backup')
     } catch {
       if (saved) router.dismissTo('/')
-      Alert.alert(
-        saved ? 'Wallet saved' : 'Could not create wallet',
-        saved
+      await showAlert({
+        title: saved ? 'Wallet saved' : 'Could not create wallet',
+        message: saved
           ? 'Check your decks before trying again. Back up the new wallet before use.'
           : 'Unlock your wallet and check that you have space for another profile.'
-      )
+      })
     } finally {
       locked.current = false
       setBusy(false)
@@ -81,7 +78,7 @@ export default function IndependentWallet() {
   }
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
-      <View style={{ padding: 24, gap: 18 }}>
+      <ScrollView contentContainerStyle={{ padding: 24, gap: 18 }}>
         <IconButton icon={ArrowLeft} label="Back" disabled={busy} onPress={() => router.back()} />
         <T size={30} weight="heavy">
           New independent wallet
@@ -104,7 +101,7 @@ export default function IndependentWallet() {
           label={busy ? 'Creating…' : 'Create ' + network + ' wallet'}
           onPress={() => void create()}
         />
-      </View>
+      </ScrollView>
     </SafeAreaView>
   )
 }

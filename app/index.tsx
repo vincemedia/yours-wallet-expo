@@ -88,12 +88,11 @@ export default observer(function Home() {
         gap: 16
       }}
     >
-      <Bamboo height={40} wordmark />
+      <View accessible accessibilityRole="header" accessibilityLabel="Yours">
+        <Bamboo height={46} wordmark ink={c.text} />
+      </View>
       {identity === 'empty' ? (
         <>
-          <T size={32} weight="heavy">
-            Yours Wallet
-          </T>
           <T color={c.muted} size={18}>
             Keep your collectibles and Bitcoin SV together in your own deck.
           </T>

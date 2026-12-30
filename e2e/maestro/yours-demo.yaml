@@ -10,5 +10,6 @@ appId: com.vincemedia.yourswallet
 - assertVisible: ".*2 packs.*"
 - tapOn: "Set up wallet.*"
 - assertVisible: "Restore a wallet"
+- assertNotVisible: "Yours Wallet"
 - tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"
