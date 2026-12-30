@@ -907,6 +907,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
         case 'templates':
           return demo && <Templates />
         case 'backup':
+          if (live) return <BackupStatus />
           return (
             demo && (
               <>
@@ -915,7 +916,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                   Back up each independent wallet
                 </T>
                 <T>
-                  This sample deck has no recovery phrase. After setup, open Settings and choose Back up this wallet.
+                  This sample deck has no recovery phrase. After setup, open Settings and choose Backup and recovery.
                   Keep the original phrase and derivation settings for each wallet.
                 </T>
                 <Button
@@ -996,7 +997,18 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                     detail="Pair, copy or review devices"
                     onPress={() => go({ kind: 'devices', title: 'Devices and trust' })}
                   />
-                  <BackupStatus />
+                  <Row
+                    icon={KeyRound}
+                    title="Backup and recovery"
+                    detail={live.backupDue ? 'Check your backup · Review recovery options' : 'Recovery words, printed shares and wallet files'}
+                    onPress={() => go({ kind: 'backup', title: 'Backup and recovery' })}
+                  />
+                  <Row
+                    icon={Settings}
+                    title="Wallet preferences"
+                    detail="Security checkup, currency, network and advanced settings"
+                    onPress={liveRoute('/wallet/settings')}
+                  />
                 </>
               )}
               <Small>Appearance and privacy</Small>
@@ -1063,12 +1075,6 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                       <Row icon={Download} title="Import independent wallet" onPress={liveRoute('/auth/restore')} />
                     </>
                   )}
-                  <Row
-                    icon={Settings}
-                    title="Wallet preferences"
-                    detail="Security checkup, currency and advanced options"
-                    onPress={liveRoute('/wallet/settings')}
-                  />
                 </>
               ) : (
                 <>
@@ -1836,7 +1842,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 onPress={() => go({ kind: 'watchlist', title: 'Watch addresses' })}
               />
               <Row icon={Plus} title="Manage decks" onPress={liveRoute('/manage-profiles')} />
-              <Row icon={KeyRound} title="Keys and backup" onPress={liveRoute('/auth/mnemonic?flow=backup')} />
+              <Row icon={KeyRound} title="Backup and recovery" onPress={() => go({ kind: 'backup', title: 'Backup and recovery' })} />
             </>
           )}
         </>

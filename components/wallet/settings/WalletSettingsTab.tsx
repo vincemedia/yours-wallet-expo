@@ -1,21 +1,9 @@
-/**
- * The wallet's Settings tab (app/wallet/settings.tsx), structured like desktop's
- * Settings / Wallet settings (pages/Dashboard/Settings, pages/Dashboard/WalletSettings):
- *
- *   Security check-up  "N of M done" and a row per check (shared with the
- *                      Browser's check-up sheet: components/settings/SecurityCheckupCard)
- *   Wallet             profile, backup and recovery, your Identifier, trust network,
- *                      connected apps, sites with wallet access
- *   Payments           display currency, automatic payments
- *   Advanced           network, wallet diagnosis, wallet data files, and everything
- *                      else on the existing /wallet-config screen
- *   Device security  shared app lock, payment approval and privacy controls
- */
+// Keep links to the rest of Settings searchable without rendering a second Settings menu.
 import { openFeedback } from '@/components/feedback/invitation'
 import { openStarPage } from '@/components/feedback/github'
 import { feedbackWords } from '@/components/feedback/words'
 import React, { useEffect, useMemo, useState } from 'react'
-import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { router } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
@@ -25,17 +13,15 @@ import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { radii, spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
 import { useWallet } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
 import { DISPLAY_CURRENCY_OPTIONS } from '@bsv/expo-wallet-toolbox/core/displayCurrencies'
+import { isE2eBuild } from '@bsv/expo-wallet-toolbox/core/e2e/mode'
 import { NETWORKS } from '@bsv/expo-wallet-toolbox/core/networks'
 import type { AppChain } from '@bsv/expo-wallet-toolbox/core/networks'
 import { profileLabel } from '@bsv/expo-wallet-toolbox/core/profiles/profileLabel'
 import { GroupedSection } from '@bsv/expo-wallet-toolbox/ui/components/ui/GroupedList'
 import { ListRow } from '@bsv/expo-wallet-toolbox/ui/components/ui/ListRow'
 import { ChoiceRow } from '@bsv/expo-wallet-toolbox/ui/components/ui/ChoiceRow'
-import ScreenGradient from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenGradient'
 import { IdentifierHelpText } from '@bsv/expo-wallet-toolbox/ui/components/identifier/IdentifierSheet'
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
-import { useExportWalletData } from '@bsv/expo-wallet-toolbox/ui/hooks/useExportWalletData'
-import { importWalletDatabase } from '@bsv/expo-wallet-toolbox/ui/importDatabases'
 import { SecurityCheckupCard } from '@/components/settings/SecurityCheckupCard'
 import { ActionMenuHost } from '@/components/browser/ActionMenu'
 import { useAutoPay } from '@/components/wallet/settings/autoPay'
@@ -62,15 +48,12 @@ function WalletSettingsTabBase() {
     updateSettings,
     selectedNetwork,
     switchNetwork,
-    storage,
-    rebuildWallet,
     profiles,
     activeProfile,
     profilesSupported,
     walletBuilt,
     getBackupPseudonym
   } = useWallet()
-  const { exportData, exporting } = useExportWalletData()
   const autoPay = useAutoPay()
   // the encrypted cloud copy's state, for its row (null: no backup server in this build)
   const [cloud, setCloud] = useState<BackupUploadState | null>(null)
@@ -91,7 +74,6 @@ function WalletSettingsTabBase() {
       cancelled = true
     }
   }, [walletBuilt, selectedNetwork, getBackupPseudonym, activeProfile])
-  const [importing, setImporting] = useState(false)
   const [switchingNetwork, setSwitchingNetwork] = useState(false)
   const hasWallet = walletBuilt && !!managers.permissionsManager
 
@@ -114,33 +96,16 @@ function WalletSettingsTabBase() {
       { id: 'teratest', label: t('teratest'), color: colors.warning },
       { id: 'scaletest', label: t('scaletest'), color: colors.warning }
     ] as { id: AppChain; label: string; color: string }[]
-  ).filter(n => NETWORKS[n.id]?.available || n.id === selectedNetwork)
+  ).filter(n => (!isE2eBuild() || n.id !== 'main') && (NETWORKS[n.id]?.available || n.id === selectedNetwork))
   const selectNetwork = async (target: AppChain) => {
-    if (target === selectedNetwork) return
+    if (switchingNetwork || target === selectedNetwork || !networkOptions.some(n => n.id === target)) return
     setSwitchingNetwork(true)
     try {
       await switchNetwork(target)
     } catch (e) {
-      console.error('[WalletSettings] network switch failed:', e)
+      showToast(t('unknown_error'), { type: 'error' })
     } finally {
       setSwitchingNetwork(false)
-    }
-  }
-
-  const importData = async () => {
-    if (importing) return
-    setImporting(true)
-    try {
-      const result = await importWalletDatabase(storage)
-      if (result.imported) {
-        showToast(t('import_success'), { type: 'success' })
-        // Same as Wallet config: a raw database import is reconciled, never replayed over.
-        await rebuildWallet({ reviewImportedCoins: true })
-      }
-    } catch (e) {
-      console.warn('[WalletSettings] import failed:', e)
-    } finally {
-      setImporting(false)
     }
   }
 
@@ -171,7 +136,7 @@ function WalletSettingsTabBase() {
   )
   // Each section's rows, in order, as they are offered now (keys of settingsIndex.ts).
   const sectionRows: Record<'wallet' | 'payments' | 'advanced', string[]> = {
-    wallet: [
+    wallet: searching ? [
       'profile',
       ...(profilesSupported && liveProfileCount > 1 ? ['manageprofiles'] : []),
       ...(hasWallet ? ['devices'] : []),
@@ -183,9 +148,9 @@ function WalletSettingsTabBase() {
       'connections',
       'walletaccess',
       'blocked'
-    ],
-    payments: ['currency', 'autopay', 'requests'],
-    advanced: ['network', ...(__DEV__ ? ['walletcheck'] : []), 'export', 'import', 'advanced']
+    ] : hasWallet ? ['identifier'] : [],
+    payments: ['currency', 'autopay', ...(searching ? ['requests'] : [])],
+    advanced: ['network', ...(__DEV__ ? ['walletcheck'] : []), ...(searching ? ['export', 'import'] : []), 'advanced']
   }
   const shownIn = (section: keyof typeof sectionRows) =>
     sectionRows[section].filter(key => !matched || matched.has(key))
@@ -197,8 +162,7 @@ function WalletSettingsTabBase() {
     searching && !showFeedback && !showStar && (Object.keys(sectionRows) as (keyof typeof sectionRows)[]).every(s => !shownIn(s).length)
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
-      <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
+    <View style={[styles.container, { paddingTop: insets.top, backgroundColor: colors.background }]}>
       <WalletTabHeader title={settingsTitle} scrolled={scrolled} />
       <ScrollView
         onScroll={onScroll}
@@ -446,9 +410,7 @@ function WalletSettingsTabBase() {
                 label={t('export_wallet_data')}
                 subtitle={t('settings_v2_wallet_data_hint')}
                 icon="share-outline"
-                onPress={() => void exportData()}
-                showChevron={false}
-                trailing={exporting ? <ActivityIndicator size="small" /> : undefined}
+                onPress={() => go(WALLET_SETTINGS_ROUTES.cloudBackup)}
                 isLast={lastIn('advanced', 'export')}
               />
             ) : null}
@@ -456,16 +418,14 @@ function WalletSettingsTabBase() {
               <ListRow
                 label={t('import_wallet_data')}
                 icon="download-outline"
-                onPress={() => void importData()}
-                showChevron={false}
-                trailing={importing ? <ActivityIndicator size="small" /> : undefined}
+                onPress={() => go(WALLET_SETTINGS_ROUTES.cloudBackup)}
                 isLast={lastIn('advanced', 'import')}
               />
             ) : null}
             {show('advanced', 'advanced') ? (
               <ListRow
                 label={t('wallet_settings_advanced_title')}
-                subtitle={t('wset_more_hint')}
+                subtitle={i18n.language.startsWith('en') ? 'Transaction service, message server, custom limits and storage' : t('wset_more_hint')}
                 icon="options-outline"
                 onPress={() => go(WALLET_SETTINGS_ROUTES.more)}
                 isLast={lastIn('advanced', 'advanced')}
@@ -478,17 +438,6 @@ function WalletSettingsTabBase() {
           <GroupedSection>
             {showStar && <ListRow label={feedback.star} icon="star-outline" onPress={() => void openStarPage(feedback.failed)} isLast={!showFeedback} />}
             {showFeedback && <ListRow label={feedback.title} icon="chatbubble-outline" onPress={openFeedback} isLast />}
-          </GroupedSection>
-        )}
-        {searching ? null : (
-          <GroupedSection>
-            <ListRow
-              label="Device security"
-              subtitle="App lock, payment approval and privacy"
-              icon="options-outline"
-              onPress={() => go('/wallet/security')}
-              isLast
-            />
           </GroupedSection>
         )}
       </ScrollView>

@@ -9,7 +9,8 @@ import { networkName } from './network'
 
 export function BackupStatus() {
   const { activeProfile, profiles, getBackupPseudonym, selectedNetwork, backupRestore } = useWallet()
-  const id = profiles?.find(p => p.index === activeProfile)?.identityKey
+  const profile = profiles?.find(p => p.index === activeProfile)
+  const id = profile?.identityKey
   const [state, set] = useState<{ at?: number; history: BackupUploadState } | null>()
   const c = useColors()
   useFocusEffect(
@@ -37,7 +38,10 @@ export function BackupStatus() {
   )
   return (
     <>
-      <Small>Recovery · {networkName(selectedNetwork)}</Small>
+      <Small>{profile?.name || 'Deck ' + (activeProfile + 1)} · {networkName(selectedNetwork)}</Small>
+      <T color={c.muted}>
+        Keep each independent wallet’s own backup and paths. Shared decks use the first wallet’s phrase.
+      </T>
       <Row
         icon={KeyRound}
         title="Back up this wallet"
@@ -60,15 +64,15 @@ export function BackupStatus() {
       />
       <Row
         icon={Cloud}
-        title="Encrypted history"
+        title="History and wallet files"
         detail={
           !state
-            ? 'Check upload status'
+            ? 'Import or export wallet data'
             : !state.history.enabled
-              ? 'Uploads paused'
+              ? 'Uploads paused · Import or export data'
               : state.history.uploaded
-                ? 'Previous upload recorded · Check status'
-                : 'No upload recorded on this device'
+                ? 'Upload recorded · Import or export data'
+                : 'No upload recorded · Import or export data'
         }
         onPress={() => router.push('/wallet-config?section=backup')}
       />
@@ -76,8 +80,7 @@ export function BackupStatus() {
         <T color={c.muted}>No history backup was found. Check your old wallet before relying on this balance.</T>
       )}
       <T color={c.muted}>
-        Keep each independent wallet’s own backup and paths. Shared decks use the first wallet’s phrase. A phrase alone
-        may miss change outputs.
+        Save your encrypted history too. A phrase alone may miss change outputs.
       </T>
     </>
   )

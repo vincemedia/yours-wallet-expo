@@ -31561,47 +31561,64 @@ index bb0c89d..e654d1c 100644
 +  skip: { marginTop: spacing.lg }
  })
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/screens/WalletConfigScreen.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/screens/WalletConfigScreen.tsx
-index eb0953d..7cf4ecb 100644
+index eb0953d0..aa273736 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/screens/WalletConfigScreen.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/screens/WalletConfigScreen.tsx
-@@ -1,5 +1,5 @@
+@@ -1,11 +1,10 @@
  import React, { useState, useEffect, useContext, useRef, useCallback, useMemo } from 'react'
 -import { ActivityIndicator, View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react-native'
 +import { ActivityIndicator, I18nManager, View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react-native'
  import { useTranslation } from 'react-i18next'
  import AsyncStorage from '@react-native-async-storage/async-storage'
  import {
-@@ -14,6 +14,7 @@ import {
+   DEFAULT_AUTO_APPROVE_THRESHOLD,
+   AUTO_APPROVE_STORAGE_KEY,
+-  ADVANCED_SETTINGS_EXPANDED_KEY,
+   KNOWN_ARC_URLS,
+   DEFAULT_ARC_URLS,
+   arcUrlStorageKey,
+@@ -14,9 +13,9 @@ import {
    validateArcUrl,
    useTheme,
    spacing,
 +  radii,
    typography,
    useWallet,
-   type AppChain,
-@@ -65,7 +66,10 @@ function appVersionLabel(): string {
+-  type AppChain,
+   useLocalStorage,
+   formatAmount,
+   parseDisplayToSatoshis,
+@@ -25,7 +24,6 @@ import {
+   fiatFractionDigits,
+   satoshisPerFiatUnit,
+   ExchangeRateContext,
+-  DISPLAY_CURRENCY_OPTIONS,
+   isBackupPushEnabled,
+   setBackupPushEnabled,
+   BACKUP_CHAINS,
+@@ -65,17 +63,18 @@ function appVersionLabel(): string {
  import { ConfigPanel, useMessageBoxConfig } from '../components/pay/MessageBoxConfig'
  import { GroupedSection } from '../components/ui/GroupedList'
  import { ListRow } from '../components/ui/ListRow'
 +import { Button } from '../components/ui/Button'
-+import { ChoiceRow } from '../components/ui/ChoiceRow'
  import { showAlert } from '../components/ui/AlertCard'
 +import { confirmSecretAuth } from '../components/ui/secretAuthGate'
  import { showToast } from '../components/ui/Toast'
  import { PrivateKey } from '@bsv/sdk'
  import { useExportWalletData } from '../hooks/useExportWalletData'
-@@ -74,8 +78,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
- import { isE2eBuild } from '../../core/e2e/mode'
+ import { importWalletDatabase } from '../importDatabases'
+ import { useSafeAreaInsets } from 'react-native-safe-area-context'
+-import { isE2eBuild } from '../../core/e2e/mode'
  import { profileScopedKey } from '../../core/profiles/profileStore'
  import { profileLabel } from '../../core/profiles/profileLabel'
 -import { ArrowLeft, Banknote, Bitcoin, Check } from 'lucide-react-native'
-+import { Banknote, Bitcoin, Check } from 'lucide-react-native'
- import { NETWORKS } from '../../core/networks'
+-import { NETWORKS } from '../../core/networks'
++import { Check } from 'lucide-react-native'
 +import { HeaderIconButton, ScreenHeader, useHeaderScroll } from '../components/ui/ScreenHeader'
- 
+
  /**
   * expo-router is required lazily rather than imported at module scope: this
-@@ -129,6 +134,7 @@ const NEXT_MOCK_KEY: Record<MockPresentKey, MockPresentKey> = {
+@@ -129,6 +128,7 @@ const NEXT_MOCK_KEY: Record<MockPresentKey, MockPresentKey> = {
  export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?: boolean; title?: string } = {}) {
    const versionLabel = useMemo(() => appVersionLabel(), [])
    const { t } = useTranslation()
@@ -31609,85 +31626,174 @@ index eb0953d..7cf4ecb 100644
    const { colors } = useTheme()
    const { router, useLocalSearchParams } = loadExpoRouter()
    const { section } = useLocalSearchParams<{ section?: string }>()
-@@ -152,7 +158,6 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -139,11 +139,9 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+     adminOriginator,
+     logout,
+     selectedNetwork,
+-    switchNetwork,
+     rebuildWallet,
+     storage,
+     settings,
+-    updateSettings,
+     activeProfile,
+     profiles,
+     profilesSupported
+@@ -151,8 +149,6 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+   const { getMnemonic, getRecoveredKey } = useLocalStorage()
    const insets = useSafeAreaInsets()
- 
-   const [switchingNetwork, setSwitchingNetwork] = useState(false)
+
+-  const [switchingNetwork, setSwitchingNetwork] = useState(false)
 -  const [networkExpanded, setNetworkExpanded] = useState(false)
    const { exportData, exporting } = useExportWalletData()
    // Not read from getMockPresentKey() at mount: the mock is off by default and
    // the row is hidden until the toggle turns it on, at which point it syncs.
-@@ -164,8 +169,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -164,11 +160,6 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
    const [erasingBackup, setErasingBackup] = useState(false)
    const [loggingOut, setLoggingOut] = useState(false)
    const [storageBusy, setStorageBusy] = useState(false)
 -  const [currencyExpanded, setCurrencyExpanded] = useState(false)
 -  const [advancedExpanded, setAdvancedExpanded] = useState(openBackup)
-+  const [advancedExpanded, setAdvancedExpanded] = useState(false)
-   const scrollRef = useRef<ScrollView>(null)
-   const [backupSectionY, setBackupSectionY] = useState<number | null>(null)
-   const scrolledToBackup = useRef(false)
-@@ -183,8 +187,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+-  const scrollRef = useRef<ScrollView>(null)
+-  const [backupSectionY, setBackupSectionY] = useState<number | null>(null)
+-  const scrolledToBackup = useRef(false)
+   const [thresholdExpanded, setThresholdExpanded] = useState(false)
+   const [thresholdSats, setThresholdSats] = useState(DEFAULT_AUTO_APPROVE_THRESHOLD)
+   const [thresholdInput, setThresholdInput] = useState('')
+@@ -182,32 +173,13 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+   const currentCurrency = settings?.currency || 'BSV'
    const messageBox = useMessageBoxConfig(t, selectedNetwork)
- 
-   useEffect(() => {
+
+-  useEffect(() => {
 -    if (openBackup) setAdvancedExpanded(true)
 -    else scrolledToBackup.current = false
-+    if (!openBackup) scrolledToBackup.current = false
-   }, [openBackup])
- 
+-  }, [openBackup])
+-
+-  useEffect(() => {
+-    if (!openBackup || backupSectionY === null || scrolledToBackup.current) return
+-    scrollRef.current?.scrollTo({ y: backupSectionY, animated: false })
+-    scrolledToBackup.current = true
+-  }, [openBackup, backupSectionY])
+-
+   // Load persisted auto-approve threshold
    useEffect(() => {
-@@ -345,7 +348,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
++    if (openBackup) return
+     AsyncStorage.getItem(profileScopedKey(AUTO_APPROVE_STORAGE_KEY)).then(v => {
+       if (v !== null) setThresholdSats(Number(v) || 0)
+     })
+-  }, [])
+-
+-  // Restore whether Advanced was left open. Deliberately not awaited before the
+-  // first paint: the screen renders collapsed and expands a frame later, which
+-  // is the right way round — a holder never sees the advanced rows flash past.
+-  useEffect(() => {
+-    AsyncStorage.getItem(ADVANCED_SETTINGS_EXPANDED_KEY).then(v => {
+-      if (v === 'true') setAdvancedExpanded(true)
+-    })
+-  }, [])
++  }, [openBackup, activeProfile])
+
+   // The profile the screen is showing right now, for handlers that await something (a
+   // confirm, a server delete) before they touch `backupPushOn`.
+@@ -345,7 +317,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
        const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
        const report = await storage.reclaimReport(height, cutoff)
- 
+
 -      const mb = (bytes: number | null) => (bytes == null ? '—' : `${(bytes / 1024 / 1024).toFixed(1)} MB`)
 +      const mb = (bytes: number | null) => (bytes == null ? '–' : `${(bytes / 1024 / 1024).toFixed(1)} MB`)
        const held = report.excluded.reduce((sum, e) => sum + e.rows, 0)
        const lines = [
          t('storage_db_size', { size: mb(report.dbBytes) }),
-@@ -445,11 +448,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
-   const CURRENCIES = DISPLAY_CURRENCY_OPTIONS
- 
-   const handleSelectCurrency = async (target: string) => {
+@@ -386,6 +358,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+   // Load persisted ARC URL + token for current network. The token is read
+   // via getArcApiToken (XR-106: SecureStore-backed, not plaintext AsyncStorage).
+   useEffect(() => {
++    if (openBackup) return
+     Promise.all([
+       AsyncStorage.getItem(profileScopedKey(arcUrlStorageKey(selectedNetwork))),
+       getArcApiToken(selectedNetwork)
+@@ -393,7 +366,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+       setArcUrlInput(url ?? DEFAULT_ARC_URLS[selectedNetwork] ?? '')
+       setArcTokenInput(token ?? '')
+     })
+-  }, [selectedNetwork])
++  }, [selectedNetwork, openBackup, activeProfile])
+
+   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+   const handleThresholdInput = useCallback(
+@@ -410,16 +383,6 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+     [currentCurrency, satoshisPerUSD, usdToFiat]
+   )
+
+-  const handleToggleAdvanced = useCallback(() => {
+-    setAdvancedExpanded(prev => {
+-      const next = !prev
+-      AsyncStorage.setItem(ADVANCED_SETTINGS_EXPANDED_KEY, String(next)).catch(err => {
+-        console.warn('[advancedExpanded persist]', err)
+-      })
+-      return next
+-    })
+-  }, [])
+-
+   const handleImportData = async () => {
+     if (isImporting) return
+     setIsImporting(true)
+@@ -442,21 +405,6 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+     }
+   }
+
+-  const CURRENCIES = DISPLAY_CURRENCY_OPTIONS
+-
+-  const handleSelectCurrency = async (target: string) => {
 -    if (target === currentCurrency) {
 -      setCurrencyExpanded(false)
 -      return
 -    }
 -    setCurrencyExpanded(false)
-+    if (target === currentCurrency) return
-     try {
-       await updateSettings({ ...settings!, currency: target })
-     } catch (e) {
-@@ -519,20 +518,17 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
-   // listed for a wallet already on it so the row can still name it.
-   const NETWORK_OPTIONS = (
-     [
+-    try {
+-      await updateSettings({ ...settings!, currency: target })
+-    } catch (e) {
+-      console.error('Currency switch failed:', e)
+-    }
+-  }
+-
+   const handleApplyArc = async () => {
+     if (arcSaving) return
+     const url = arcUrlInput.trim()
+@@ -515,129 +463,96 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+     await rebuildWallet()
+   }
+
+-  // A network that is not available yet is offered to nobody, but stays
+-  // listed for a wallet already on it so the row can still name it.
+-  const NETWORK_OPTIONS = (
+-    [
 -      { id: 'main', label: t('mainnet'), color: colors.success },
-+      // one signal only: neutral for real money, amber for every test network
-+      { id: 'main', label: t('mainnet'), color: colors.textTertiary },
-       { id: 'test', label: t('testnet'), color: colors.warning },
+-      { id: 'test', label: t('testnet'), color: colors.warning },
 -      { id: 'teratest', label: t('teratest'), color: colors.info },
 -      { id: 'scaletest', label: t('scaletest'), color: colors.accent }
-+      { id: 'teratest', label: t('teratest'), color: colors.warning },
-+      { id: 'scaletest', label: t('scaletest'), color: colors.warning }
-     ] as { id: AppChain; label: string; color: string }[]
-   ).filter(n => (isE2eBuild() ? n.id !== 'main' : true) && (NETWORKS[n.id].available || n.id === selectedNetwork))
- 
-   const handleSelectNetwork = async (target: AppChain) => {
-     if (isE2eBuild() && target === 'main') return
+-    ] as { id: AppChain; label: string; color: string }[]
+-  ).filter(n => (isE2eBuild() ? n.id !== 'main' : true) && (NETWORKS[n.id].available || n.id === selectedNetwork))
+-
+-  const handleSelectNetwork = async (target: AppChain) => {
+-    if (isE2eBuild() && target === 'main') return
 -    if (target === selectedNetwork) {
 -      setNetworkExpanded(false)
 -      return
 -    }
 -    setNetworkExpanded(false)
-+    if (target === selectedNetwork) return
-     setSwitchingNetwork(true)
-     try {
-       await switchNetwork(target)
-@@ -546,80 +542,97 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+-    setSwitchingNetwork(true)
+-    try {
+-      await switchNetwork(target)
+-    } catch (e) {
+-      console.error('Network switch failed:', e)
+-    } finally {
+-      setSwitchingNetwork(false)
+-    }
+-  }
+-
    return (
-     <View style={{ flex: 1, backgroundColor: colors.backgroundSecondary, paddingTop: insets.top }}>
+-    <View style={{ flex: 1, backgroundColor: colors.backgroundSecondary, paddingTop: insets.top }}>
++    <View style={{ flex: 1, backgroundColor: colors.background, paddingTop: insets.top }}>
        {/* Header */}
 -      <View style={[localStyles.header, { borderBottomColor: colors.separator }]}>
 -        <TouchableOpacity
@@ -31706,7 +31812,7 @@ index eb0953d..7cf4ecb 100644
 -      </View>
 +      {/* titled as the row that opens it in the wallet's Settings */}
 +      <ScreenHeader
-+        title={title ?? t('wallet_settings_advanced_title')}
++        title={title ?? (openBackup ? t('settings_backups_section') : t('wallet_settings_advanced_title'))}
 +        onBack={() => router.back()}
 +        leading={
 +          <HeaderIconButton
@@ -31720,11 +31826,14 @@ index eb0953d..7cf4ecb 100644
 +        scrolled={scrolled}
 +      />
        <ScrollView
-         ref={scrollRef}
+-        ref={scrollRef}
 +        onScroll={onScroll}
 +        scrollEventThrottle={scrollEventThrottle}
          style={{ flex: 1 }}
-         contentContainerStyle={{ paddingTop: spacing.lg, paddingBottom: spacing.xxxl }}
+-        contentContainerStyle={{ paddingTop: spacing.lg, paddingBottom: spacing.xxxl }}
++        keyboardShouldPersistTaps="handled"
++        keyboardDismissMode="on-drag"
++        contentContainerStyle={{ paddingTop: spacing.lg, paddingBottom: insets.bottom + spacing.xxxl }}
        >
 -        {/* ── Essentials ──
 -            The rows a holder reaches for without being told to: what their money
@@ -31780,20 +31889,9 @@ index eb0953d..7cf4ecb 100644
 -            isLast
 -          />
 -        </GroupedSection>
-+        {/* Yours Wallet: display currency, connecting an app and checking the wallet are rows of the
-+            wallet's own Settings (WalletSettingsTab), so this screen starts with the backups and keeps
-+            the engine-room detail behind Advanced. */}
-+        {/* ── Backups ──
-+          Out from behind Advanced: the recovery phrase and the encrypted copy are
-+          what someone opens Settings for most, and losing them loses the money.
-+          The onLayout wrapper is the scroll target for ?section=backup. */}
-+        <View onLayout={event => setBackupSectionY(event.nativeEvent.layout.y)}>
-+          <GroupedSection card={false} header={t('settings_backups_section')}>
-+            <ListRow
-+              label={t('backup_wallet_keys', { defaultValue: 'Backup Wallet Keys' })}
-+              icon="key-outline"
-+              onPress={() => router.push('/auth/mnemonic?flow=backup')}
-+            />
++        {openBackup && (
++          <>
++          <GroupedSection header={t('settings_backups_section')} footer={t('settings_v2_wallet_data_hint')}>
 +            <ListRow
 +              label={t('export_wallet_data')}
 +              icon="share-outline"
@@ -31819,14 +31917,12 @@ index eb0953d..7cf4ecb 100644
 +              isLast
 +            />
 +          </GroupedSection>
-+        </View>
-+
 +        {/* ── Private backup ──
 +          Its own section purely so the footer can carry the disclosure: the app sends an
 +          encrypted copy of the wallet database to a BSVA-operated server by default, and
 +          that deserves saying out loud rather than burying in a row label. */}
 +        {getBackupUrl() !== '' && (
-+          <GroupedSection card={false} header={t('backup_push_section')} footer={t('backup_push_disclosure')}>
++          <GroupedSection header={t('backup_push_section')} footer={t('backup_push_disclosure')}>
 +            <ListRow
 +              label={t('backup_push_toggle')}
 +              icon="cloud-upload-outline"
@@ -31849,10 +31945,31 @@ index eb0953d..7cf4ecb 100644
 +            />
 +          </GroupedSection>
 +        )}
- 
-         {/* ── Advanced ── */}
-         <GroupedSection card={false}>
-@@ -650,38 +663,20 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+
+-        {/* ── Advanced ── */}
+-        <GroupedSection card={false}>
+-          <ListRow
+-            testID="settings-advanced"
+-            label={t('advanced')}
+-            icon="construct-outline"
+-            onPress={handleToggleAdvanced}
+-            chevronDown={advancedExpanded}
+-            isLast
+-          />
+-        </GroupedSection>
++          </>
++        )}
+
+-        {advancedExpanded && (
++        {!openBackup && (
+           <>
+             {/* ── Configuration ── */}
+             <GroupedSection
+-              card={false}
+               header={t('configuration')}
+               footer={
+                 profilesSupported
+@@ -650,38 +565,6 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                    : undefined
                }
              >
@@ -31864,23 +31981,11 @@ index eb0953d..7cf4ecb 100644
 -                    ? t('switching')
 -                    : (NETWORK_OPTIONS.find(n => n.id === selectedNetwork)?.label ?? selectedNetwork)
 -                }
-+              {/* amber dots mark the test networks in the menu, so it's clear their money isn't real */}
-+              <ChoiceRow
-+                label={switchingNetwork ? `${t('bsv_network')} · ${t('switching')}` : t('bsv_network')}
-                 icon="globe-outline"
+-                icon="globe-outline"
 -                onPress={() => setNetworkExpanded(e => !e)}
 -                showChevron={networkExpanded}
 -                chevronDown={networkExpanded}
-+                // on a test network the row's own icon turns amber too, not just the menu dots
-+                iconColor={selectedNetwork === 'main' ? undefined : colors.warning}
-+                value={selectedNetwork}
-+                options={NETWORK_OPTIONS.map(net => ({
-+                  key: net.id,
-+                  label: net.label,
-+                  leading: <View style={[localStyles.networkDot, { backgroundColor: net.color }]} />
-+                }))}
-+                onChange={id => void handleSelectNetwork(id)}
-               />
+-              />
 -              {networkExpanded && (
 -                <View style={localStyles.networkList}>
 -                  {NETWORK_OPTIONS.map(net => {
@@ -31903,7 +32008,17 @@ index eb0953d..7cf4ecb 100644
                <ListRow
                  label={t('arc_endpoint')}
                  value={(() => {
-@@ -750,7 +745,9 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -733,8 +616,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+                           <Text
+                             style={{
+                               ...typography.caption1,
+-                              fontFamily: 'Nunito',
+-                              color: colors.warning,
++                                                        color: colors.warning,
+                               marginLeft: spacing.sm
+                             }}
+                           >
+@@ -750,7 +632,9 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                      <TextInput
                        style={[
                          localStyles.arcInput,
@@ -31914,7 +32029,7 @@ index eb0953d..7cf4ecb 100644
                        ]}
                        value={arcUrlInput}
                        onChangeText={text => {
-@@ -773,7 +770,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -773,7 +657,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                    <View style={localStyles.arcInputRow}>
                      <Text style={[localStyles.arcLabel, { color: colors.textSecondary }]}>{t('arc_api_token')}</Text>
                      <TextInput
@@ -31923,7 +32038,7 @@ index eb0953d..7cf4ecb 100644
                        value={arcTokenInput}
                        onChangeText={setArcTokenInput}
                        placeholder="Optional"
-@@ -787,35 +784,20 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -787,35 +671,20 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                      />
                    </View>
                    <View style={localStyles.arcButtonRow}>
@@ -31971,13 +32086,15 @@ index eb0953d..7cf4ecb 100644
                    </View>
                  </View>
                )}
-@@ -853,10 +835,11 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -853,10 +722,13 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                  </View>
                )}
                <ListRow
 -                label="Auto Spend Up To"
 +                // "Automatic payments", as the wallet's Settings and the security check-up call it
 +                label={t('checkup_auto_pay')}
++                subtitle={t('wset_auto_pay_hint')}
++                isLast
                  value={
                    thresholdSats === 0
 -                    ? 'Off'
@@ -31985,7 +32102,7 @@ index eb0953d..7cf4ecb 100644
                      : formatAmount(thresholdSats, currentCurrency, satoshisPerUSD, { usdToFiat })
                  }
                  icon="flash-outline"
-@@ -885,7 +868,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -885,7 +757,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                  <View style={localStyles.networkList}>
                    <View style={localStyles.thresholdRow}>
                      <TextInput
@@ -31994,16 +32111,28 @@ index eb0953d..7cf4ecb 100644
                        value={thresholdInput}
                        onChangeText={handleThresholdInput}
                        keyboardType={
-@@ -913,7 +896,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -903,18 +775,11 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+                   </View>
+                 </View>
+               )}
+-              <ListRow
+-                testID="settings-trust"
+-                label={t('trust_network')}
+-                icon="shield-checkmark-outline"
+-                onPress={() => router.push('/trust' as any)}
+-                isLast
+-              />
              </GroupedSection>
- 
+
              {/* ── Data & Security ── */}
 -            <View onLayout={event => setBackupSectionY(event.nativeEvent.layout.y)}>
+-              <GroupedSection card={false} header={t('data_and_security')}>
 +            <View>
-               <GroupedSection card={false} header={t('data_and_security')}>
++              <GroupedSection header={t('data_and_security')}>
                  {/* Demo mode: a wallet full of obviously-fake BSV and stablecoins,
                  for showing the app without an account or a balance. Literal
-@@ -975,11 +958,6 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+                 copy rather than i18n — this row renders only under `__DEV__`
+@@ -975,85 +840,30 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                      }}
                    />
                  )}
@@ -32015,8 +32144,9 @@ index eb0953d..7cf4ecb 100644
                  <ListRow
                    label={t('storage_row')}
                    icon="server-outline"
-@@ -987,67 +965,16 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+                   showChevron={false}
                    onPress={handleStorage}
++                  isLast={!__DEV__}
                    trailing={storageBusy ? <ActivityIndicator size="small" /> : undefined}
                  />
 -                <ListRow
@@ -32054,7 +32184,7 @@ index eb0953d..7cf4ecb 100644
 +                />}
                </GroupedSection>
              </View>
- 
+
 -            {/* ── Private backup ──
 -              Its own section purely so the footer can carry the disclosure: the app sends an
 -              encrypted copy of the wallet database to a BSVA-operated server by default, and
@@ -32085,8 +32215,16 @@ index eb0953d..7cf4ecb 100644
 -            )}
            </>
          )}
- 
-@@ -1070,6 +997,8 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+
+         {/* ── Account ── */}
+-        {!hideLogout && (
+-          <GroupedSection card={false}>
++        {!openBackup && !hideLogout && (
++          <GroupedSection>
+             <ListRow
+               testID="settings-log-out"
+               label={t('log_out')}
+@@ -1070,6 +880,8 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                    ]
                  })
                  if (choice !== 'delete') return
@@ -32095,7 +32233,21 @@ index eb0953d..7cf4ecb 100644
                  setLoggingOut(true)
                  // No artificial yield before this call, unlike the wallet-creation
                  // spinner: logout()'s synchronous prefix (which stops the
-@@ -1128,34 +1057,8 @@ const localStyles = StyleSheet.create({
+@@ -1110,7 +922,7 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+         {/* The number we ask people to quote when something goes wrong, so it is
+             always to hand without being something to read. Quiet on purpose:
+             selectable, because the point is that it can be copied out. */}
+-        {versionLabel ? (
++        {!openBackup && versionLabel ? (
+           <Text selectable style={[localStyles.version, { color: colors.textTertiary }]}>
+             {t('settings_version', { version: versionLabel })}
+           </Text>
+@@ -1123,39 +935,12 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+ const localStyles = StyleSheet.create({
+   version: {
+     ...typography.caption1,
+-    fontFamily: 'Nunito',
+     textAlign: 'center',
      paddingTop: spacing.xl,
      paddingBottom: spacing.lg
    },
@@ -32131,10 +32283,11 @@ index eb0953d..7cf4ecb 100644
      paddingBottom: spacing.sm
    },
    networkOption: {
-@@ -1184,10 +1087,9 @@ const localStyles = StyleSheet.create({
+@@ -1183,15 +968,12 @@ const localStyles = StyleSheet.create({
+   thresholdInput: {
      flex: 1,
      ...typography.body,
-     fontFamily: 'Nunito',
+-    fontFamily: 'Nunito',
 -    borderWidth: StyleSheet.hairlineWidth,
 -    borderRadius: 8,
 +    borderRadius: radii.md,
@@ -32144,10 +32297,20 @@ index eb0953d..7cf4ecb 100644
    },
    thresholdUnit: {
      ...typography.body,
-@@ -1206,10 +1108,9 @@ const localStyles = StyleSheet.create({
+-    fontFamily: 'Nunito',
+     marginLeft: spacing.sm
+   },
+   arcInputRow: {
+@@ -1200,16 +982,13 @@ const localStyles = StyleSheet.create({
+   },
+   arcLabel: {
+     ...typography.caption1,
+-    fontFamily: 'Nunito',
+     marginBottom: spacing.xs
+   },
    arcInput: {
      ...typography.body,
-     fontFamily: 'Nunito',
+-    fontFamily: 'Nunito',
 -    borderWidth: StyleSheet.hairlineWidth,
 -    borderRadius: 8,
 +    borderRadius: radii.md,
@@ -32157,7 +32320,7 @@ index eb0953d..7cf4ecb 100644
    },
    arcButtonRow: {
      flexDirection: 'row',
-@@ -1217,11 +1118,5 @@ const localStyles = StyleSheet.create({
+@@ -1217,11 +996,5 @@ const localStyles = StyleSheet.create({
      paddingTop: spacing.lg,
      paddingBottom: spacing.sm
    },
