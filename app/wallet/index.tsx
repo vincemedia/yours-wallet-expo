@@ -3,10 +3,10 @@ import { router, useLocalSearchParams } from 'expo-router'
 import { observer } from 'mobx-react-lite'
 import { useTranslation } from 'react-i18next'
 import { WalletHomeScreen } from '@bsv/expo-wallet-toolbox/ui'
-import ProfileButton from '@bsv/expo-wallet-toolbox/ui/components/wallet/ProfileButton'
+import { HeaderBackButton, HeaderIconButton } from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader'
+import { backToYours } from '@/components/wallet/WalletTabHeader'
 import { TryOutCard, useTryOutChipLabel } from '@/components/tryout/TryOutCard'
 import { CollectiblesEntry } from '@/components/wallet/CollectiblesEntry'
-import { HeaderIconButton } from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader'
 import { ScanCode } from '@/components/browser/ScanCode'
 
 import tabStore from '@/stores/TabStore'
@@ -22,30 +22,44 @@ function ActivityTab() {
   const chip = useTryOutChipLabel()
   const { open } = useLocalSearchParams<{ open?: string }>()
   // one element for the screen's life, so the balance card's memo isn't redone on every render
-  const slot = useMemo(() => <><TryOutCard /><CollectiblesEntry /></>, [])
+  const slot = useMemo(
+    () => (
+      <>
+        <TryOutCard />
+        <CollectiblesEntry />
+      </>
+    ),
+    []
+  )
   // one tap to scan: a desktop sign-in code, a payment code, or a website (back in the browser)
   const [scanning, setScanning] = useState(false)
   return (
     <>
-    <WalletHomeScreen
-      variant="home"
-      fullActivity
-      topLeft={<ProfileButton />}
-      // The area's name, as the Browser's Wallet button and menu call it; Activity is its tab
-      headerTitle={t('wallet')}
-      balanceChip={chip}
-      homeSlot={slot}
-      openTxid={typeof open === 'string' && open ? open : undefined}
-      headerTrailing={<HeaderIconButton icon="scan-outline" onPress={() => setScanning(true)} accessibilityLabel={t('scan_qr')} testID="wallet-scan" />}
-    />
-    <ScanCode
-      visible={scanning}
-      onClose={() => setScanning(false)}
-      onOpenUrl={url => {
-        tabStore.newTab(url)
-        router.navigate('/browser')
-      }}
-    />
+      <WalletHomeScreen
+        variant="home"
+        fullActivity
+        topLeft={<HeaderBackButton onPress={backToYours} />}
+        headerTitle={t('nav_activity')}
+        balanceChip={chip}
+        homeSlot={slot}
+        openTxid={typeof open === 'string' && open ? open : undefined}
+        headerTrailing={
+          <HeaderIconButton
+            icon="scan-outline"
+            onPress={() => setScanning(true)}
+            accessibilityLabel={t('scan_qr')}
+            testID="wallet-scan"
+          />
+        }
+      />
+      <ScanCode
+        visible={scanning}
+        onClose={() => setScanning(false)}
+        onOpenUrl={url => {
+          tabStore.newTab(url)
+          router.navigate('/browser')
+        }}
+      />
     </>
   )
 }

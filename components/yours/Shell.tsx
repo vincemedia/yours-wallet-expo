@@ -1,3 +1,4 @@
+import { LiveCommunity } from './LiveCommunity'
 import { cashDisplay, Annotation, Ledger, SavedRequests, useFiat } from './CashLedger'
 import { MediaView } from './MediaView'
 import { CollectionRoom, CardTools } from './CollectionRoom'
@@ -62,7 +63,10 @@ import {
   Send,
   Wallet,
   Repeat2,
-  MessageCircle,
+  FlaskConical,
+  ArrowRight,
+  Layers,
+  LockKeyhole,
   Download,
   Check,
   Plus,
@@ -139,6 +143,7 @@ export type Page = {
     | 'scan'
     | 'sites'
     | 'handle'
+    | 'addDeck'
     | 'newDeck'
     | 'editDeck'
     | 'wants'
@@ -174,12 +179,18 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
       hide.remove()
     }
   }, [])
-  const [rootPosition, setRootPosition] = useState(() => new PagePosition())
+  // The shell remounts on a deck or network change. Preserve only browsing
+  // state between sections, never payment drafts or an in-progress review.
+  const [positions] = useState(() => Array.from({ length: 5 }, () => new PagePosition()))
+  const rootPosition = positions[tab]
   const position = stack.at(-1)?.position ?? (stack.length ? undefined : rootPosition)
   const [view, setView] = useState(2)
   const [filter, setFilter] = useState('Sets')
   const [market, setMarket] = useState('Catalog')
-  const [query, search] = useState('')
+  const [queries, setQueries] = useState<Record<number, string>>({})
+  const query = queries[tab] ?? ''
+  const search = useCallback((text: string) => setQueries(old => ({ ...old, [tab]: text })), [tab])
+  const [adding, setAdding] = useState(false)
   const [input, edit] = useState('')
   const [cashFeed, setCashFeed] = useState('Coins')
   const priceInput = parseAmount(input, 8)
@@ -271,12 +282,14 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
   const switchTab = useCallback(
     (n: number) => {
       reset()
-      setRootPosition(new PagePosition())
+      if (n === tab && !stack.length) {
+        positions[n].scrollTo(0)
+        scroll.current?.scrollTo({ y: 0, animated: true })
+      }
       select(n)
-      search('')
       setStack([])
     },
-    [reset]
+    [reset, positions, tab, stack.length]
   )
   useFocusEffect(
     useCallback(() => {
@@ -296,7 +309,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
         return false
       })
       return () => sub.remove()
-    }, [stack.length, query, tab, back, switchTab])
+    }, [stack.length, query, tab, back, switchTab, search])
   )
   const openingSite = useRef(false)
   const openSite = async (url: string) => {
@@ -468,7 +481,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
       selected={false}
       hidden={hidden}
       change={() => change(deck.id)}
-      preview={() => go({ kind: 'deck', title: deck.name, deck })}
+      preview={page?.kind === 'deck' ? undefined : () => go({ kind: 'deck', title: deck.name, deck })}
     />
   )
   const receiveAndSend = (
@@ -515,7 +528,14 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
         </View>
       ]
     })
-    return groups.length ? groups : <T color={c.muted}>No matches in the available decks.</T>
+    return groups.length ? (
+      groups
+    ) : (
+      <>
+        <T color={c.muted}>No matches in the available decks.</T>
+        <Button label="Clear search" onPress={() => search('')} />
+      </>
+    )
   }
   function contents() {
     if (page)
@@ -756,6 +776,49 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
             )
           )
         }
+        case 'addDeck':
+          return (
+            live?.profiles && (
+              <>
+                <T size={17} weight="bold">
+                  Choose how to back up this deck
+                </T>
+                <Row
+                  icon={Layers}
+                  title="Shared recovery phrase"
+                  detail={
+                    'Use the first wallet’s phrase on ' +
+                    networkName(live.network) +
+                    '. The new deck has its own address.'
+                  }
+                  onPress={
+                    adding
+                      ? undefined
+                      : () => {
+                          setAdding(true)
+                          void live
+                            .addShared()
+                            .catch(() => Alert.alert('Could not open the new deck', 'Check Decks before trying again.'))
+                            .finally(() => setAdding(false))
+                        }
+                  }
+                />
+                <Row
+                  icon={KeyRound}
+                  title="Create independent wallet"
+                  detail="Choose a network and save a separate recovery phrase."
+                  onPress={adding ? undefined : liveRoute('/auth/independent')}
+                />
+                <Row
+                  icon={Download}
+                  title="Restore wallet"
+                  detail="Use an existing recovery phrase or Yours backup."
+                  onPress={adding ? undefined : liveRoute('/auth/restore')}
+                />
+                {adding && <T accessibilityLiveRegion="polite">Creating deck…</T>}
+              </>
+            )
+          )
         case 'newDeck':
         case 'editDeck': {
           const duplicateName = decks.some(
@@ -856,6 +919,19 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
         case 'settings':
           return (
             <>
+              {live && (
+                <>
+                  <Small>Security</Small>
+                  <Row
+                    title="Device security"
+                    detail="App lock, payment approval and privacy"
+                    icon={LockKeyhole}
+                    onPress={liveRoute('/wallet/security' as Href)}
+                  />
+                  <BackupStatus />
+                </>
+              )}
+              <Small>Appearance and privacy</Small>
               <Row icon={day ? Moon : Sun} title={day ? 'Dark mode' : 'Light mode'} onPress={() => theme(!day)} />
               <Row
                 icon={hidden ? Eye : EyeOff}
@@ -867,9 +943,14 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                   <Small>Wallet · {networkName(live.network)}</Small>
                   <Row icon={Globe} title="Browser" detail="Open dApps and sign in" onPress={liveRoute('/browser')} />
                   <Row icon={BookOpen} title="Try demo" detail="Start a fresh sample session" onPress={live.preview} />
-                  <Row icon={ShieldCheck} title="Connections" onPress={liveRoute('/connections')} />
+                  <Row
+                    icon={ShieldCheck}
+                    title="Connected apps"
+                    detail="Review permissions and sign-ins"
+                    onPress={liveRoute('/connections')}
+                  />
                   <Small>Decks and wallets</Small>
-                  <Row icon={UserRound} title="Edit profile" onPress={liveRoute('/profile')} />
+                  <Row icon={UserRound} title="Profile and avatar" onPress={liveRoute('/profile')} />
                   {live.profiles && (
                     <>
                       <Row
@@ -878,7 +959,12 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                         detail="Sync collectibles and check older addresses"
                         onPress={() => go({ kind: 'legacy', title: 'Move from extension' })}
                       />
-                      <Row icon={Users} title="Manage profiles" onPress={liveRoute('/manage-profiles')} />
+                      <Row
+                        icon={Users}
+                        title="Manage decks"
+                        detail="Order, visibility and lock settings"
+                        onPress={liveRoute('/manage-profiles')}
+                      />
                       <Row
                         icon={Plus}
                         title="Create independent wallet"
@@ -888,10 +974,10 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                       <Row icon={Download} title="Import independent wallet" onPress={liveRoute('/auth/restore')} />
                     </>
                   )}
-                  <BackupStatus />
                   <Row
                     icon={Settings}
-                    title="Security, network and preferences"
+                    title="Wallet preferences"
+                    detail="Payments, devices, trust and advanced settings"
                     onPress={liveRoute('/wallet/settings')}
                   />
                 </>
@@ -934,7 +1020,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                   <Row icon={BookOpen} title="Replay intro" onPress={() => go({ kind: 'tour', title: 'Welcome' })} />
                   <Row icon={Settings} title="Demo bench" onPress={() => go({ kind: 'bench', title: 'Demo bench' })} />
                   <T color={c.muted}>Keys, dApps and network settings are available after setup.</T>
-                  <Button label="Exit demo" onPress={demo!.exit} />
+                  <Button label={demo!.returning ? 'Back to wallet' : 'Set up wallet'} onPress={demo!.exit} />
                 </>
               )}
             </>
@@ -948,6 +1034,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                   {page.deck.at ? 'Last seen ' + new Date(page.deck.at).toLocaleString() : ''}
                   {page.deck.sats !== undefined && !hidden ? ' · ' + page.deck.sats + ' sats' : ''}
                 </T>
+                <DeckBox deck={page.deck} finish="Gloss" collection={back} onOpen={item => show(item, page.deck)} />
                 {switchTo(page.deck)}
                 {page.deck.cards.length ? (
                   gallery(page.deck.cards, page.deck)
@@ -1344,12 +1431,26 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
     if (tab === 2)
       return (
         <>
-          <SearchBox value={query} commit={search} label="Decks, sets, folders, cards, traits" />
+          <SearchBox value={query} commit={search} label="Search collectibles, sets and decks" />
           <View style={spread}>
             <View style={{ flex: 1 }}>
-              {view !== 2 && !query && <Pills labels={['Sets', 'Folders', 'All']} value={filter} choose={setFilter} />}
+              <T color={c.muted} size={13} weight="bold" numberOfLines={1}>
+                {query
+                  ? 'Search results'
+                  : live?.loading && !active.cards.length
+                    ? 'Checking…'
+                    : live?.error || (live?.extension?.message && !active.cards.length)
+                      ? 'Check incomplete'
+                      : active.cards.length.toLocaleString() +
+                        (active.cards.length === 1 ? ' collectible' : ' collectibles')}
+              </T>
             </View>
-            <View style={[row, { gap: 3 }]}>
+            <IconButton
+              icon={FolderPlus}
+              label="New folder"
+              onPress={() => go({ kind: 'folder', title: 'New folder' })}
+            />
+            <View style={[row, { gap: 3, backgroundColor: c.surface, borderRadius: 24, padding: 3 }]}>
               {[LayoutGrid, Rows3, BookOpen].map((Icon, i) => (
                 <IconButton
                   key={i}
@@ -1361,6 +1462,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
               ))}
             </View>
           </View>
+          {view !== 2 && !query && <Pills labels={['Sets', 'Folders', 'All']} value={filter} choose={setFilter} />}
           {!!live?.error && <T>{live.error}</T>}
           {live?.extension && <ExtensionStatus extension={live.extension} hasCards={!!active.cards.length} />}
           {query ? (
@@ -1372,11 +1474,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
               {view !== 2 && filter === 'Folders' ? (
                 <>
                   {folderRows()}
-                  <Button
-                    label="New folder"
-                    icon={FolderPlus}
-                    onPress={() => go({ kind: 'folder', title: 'New folder' })}
-                  />
+                  {!Object.keys(folders).length && <T color={c.muted}>Use New folder to organize your collectibles.</T>}
                 </>
               ) : active.cards.length ? (
                 view === 2 ? (
@@ -1490,7 +1588,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 />
                 <Button
                   style={{ flex: 1 }}
-                  label="Requests"
+                  label="Saved requests"
                   onPress={() => go({ kind: 'requests', title: 'Saved requests' })}
                 />
               </View>
@@ -1541,6 +1639,11 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
             {options && (
               <Button label="Customize deck" onPress={() => go({ kind: 'studio', title: 'Customize deck' })} />
             )}
+            {decks.length > 1 && (
+              <T size={13} color={c.muted} style={{ textAlign: 'center' }}>
+                Tap a deck to preview it. Choose Switch to use it.
+              </T>
+            )}
             {decks.map(deck => (
               <DeckRow
                 key={deck.id}
@@ -1562,19 +1665,24 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 style={{ flex: 1 }}
                 label="New deck"
                 icon={Plus}
-                onPress={account ? () => go({ kind: 'newDeck', title: 'New deck' }) : liveRoute('/manage-profiles')}
+                onPress={() => go({ kind: account ? 'newDeck' : 'addDeck', title: 'New deck' })}
               />
               <Button
                 style={{ flex: 1 }}
-                label="Restore one"
+                label={demo?.returning ? 'Back to wallet' : 'Restore wallet'}
                 icon={RotateCcw}
                 onPress={
                   demo
                     ? () =>
                         Alert.alert(
                           'Leave the demo?',
-                          'Restore a real wallet in secure setup. Demo changes will be cleared.',
-                          [{ text: 'Cancel' }, { text: 'Exit demo', onPress: demo.exit }]
+                          demo.returning
+                            ? 'Your sample activity will be cleared when you return to your wallet.'
+                            : 'Restore a real wallet in secure setup. Demo changes will be cleared.',
+                          [
+                            { text: 'Cancel' },
+                            { text: demo.returning ? 'Back to wallet' : 'Set up wallet', onPress: demo.exit }
+                          ]
                         )
                     : liveRoute('/auth/restore')
                 }
@@ -1643,23 +1751,13 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 title="Watch addresses"
                 onPress={() => go({ kind: 'watchlist', title: 'Watch addresses' })}
               />
-              <Row icon={Plus} title="Add or edit profiles" onPress={liveRoute('/manage-profiles')} />
+              <Row icon={Plus} title="Manage decks" onPress={liveRoute('/manage-profiles')} />
               <Row icon={KeyRound} title="Keys and backup" onPress={liveRoute('/auth/mnemonic?flow=backup')} />
             </>
           )}
-          <Row title="Settings" icon={Settings} onPress={settings} />
         </>
       )
-    if (tab === 1)
-      return tools ? (
-        <Community {...tools} />
-      ) : (
-        <>
-          <Row title="Messages" icon={MessageCircle} onPress={liveRoute('/wallet/messages')} />
-          <Row title="Contacts" icon={Users} onPress={liveRoute('/wallet/contacts')} />
-          <Row title="Connections" icon={Globe} onPress={liveRoute('/connections')} />
-        </>
-      )
+    if (tab === 1) return tools ? <Community {...tools} /> : <LiveCommunity hidden={hidden} />
     if (!account)
       return (
         <>
@@ -1732,31 +1830,50 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
               {
                 marginHorizontal: 16,
                 paddingHorizontal: 13,
-                paddingVertical: 7,
-                borderRadius: 16,
+                paddingVertical: demo ? 4 : 10,
+                borderRadius: 20,
                 backgroundColor: c.accent
               }
             ]}
           >
-            <T size={12} weight="bold" color={c.green}>
-              {demo ? 'DEMO · Sample funds' : networkName(live!.network).toUpperCase() + ' · ' + active.name}
-            </T>
             {demo ? (
-              <Pressable accessibilityRole="button" onPress={demo.exit} hitSlop={6}>
-                <T weight="bold" size={13} color={c.green}>
-                  Exit demo →
+              <>
+                <FlaskConical size={17} color={c.green} />
+                <T size={13} weight="bold" color={c.green} style={{ flex: 1 }}>
+                  DEMO · Sample funds
                 </T>
-              </Pressable>
+                <Button
+                  small
+                  primary
+                  icon={ArrowRight}
+                  label={demo.returning ? 'Back to wallet' : 'Set up wallet'}
+                  onPress={demo.exit}
+                />
+              </>
             ) : (
-              <Pressable onPress={settings}>
-                <Settings size={18} color={c.green} />
-              </Pressable>
+              <>
+                <T size={12} weight="bold" color={c.green} numberOfLines={1} style={{ flex: 1 }}>
+                  {networkName(live!.network).toUpperCase() + ' · ' + active.name}
+                </T>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="View decks"
+                  onPress={() => switchTab(4)}
+                  hitSlop={6}
+                  style={row}
+                >
+                  <Layers size={16} color={c.green} />
+                  <T weight="bold" size={13} color={c.green}>
+                    Decks
+                  </T>
+                </Pressable>
+              </>
             )}
           </View>
           <View style={[spread, { paddingHorizontal: 16, paddingVertical: 14 }]}>
             {page && <IconButton icon={ArrowLeft} label="Back" onPress={back} />}
             <View style={{ flex: 1 }}>
-              {!page && <Small>{tab === 4 ? 'Your' : active.name}</Small>}
+              {!page && demo && <Small>{tab === 4 ? 'Your' : active.name}</Small>}
               <T size={page ? 23 : 31} weight="heavy" adjustsFontSizeToFit numberOfLines={1}>
                 {title}
               </T>
@@ -1768,7 +1885,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 onPress={() =>
                   Alert.alert(
                     'Decks',
-                    'Tap a named row to activate a wallet. Hold a row to preview its collection. Opening the box only inspects the active deck. No funds move when you change decks.'
+                    'Tap a row to preview its collection. Choose Switch to make it active. Changing decks does not move funds.'
                   )
                 }
               />
@@ -1806,15 +1923,23 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                     </T>
                   )}
                 </View>
-                {tab === 2 ? (
-                  <IconButton
-                    icon={FolderPlus}
-                    label="New folder"
-                    onPress={() => go({ kind: 'folder', title: 'New folder' })}
-                  />
-                ) : (
+                <View>
                   <IconButton icon={Settings} label="Settings" onPress={settings} />
-                )}
+                  {live?.backupDue && (
+                    <View
+                      pointerEvents="none"
+                      style={{
+                        position: 'absolute',
+                        right: 1,
+                        top: 1,
+                        width: 10,
+                        height: 10,
+                        borderRadius: 6,
+                        backgroundColor: c.green
+                      }}
+                    />
+                  )}
+                </View>
               </>
             )}
           </View>
@@ -1843,13 +1968,20 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
               ) : undefined
             }
           >
-            <Position.Provider value={position}>{contents()}</Position.Provider>
+            <Position.Provider key={tab} value={position}>
+              {contents()}
+            </Position.Provider>
           </ScrollView>
           <View
             style={[
               row,
               {
-                display: keyboard ? 'none' : 'flex',
+                display:
+                  keyboard ||
+                  (page &&
+                    ['settings', 'addDeck', 'chat', 'send', 'receive', 'scan', 'legacy', 'backup'].includes(page.kind))
+                    ? 'none'
+                    : 'flex',
                 ...(live
                   ? { marginBottom: Math.max(10, bottom), marginTop: 6 }
                   : { position: 'absolute' as const, bottom: Math.max(10, bottom) }),
@@ -1870,6 +2002,11 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 accessibilityRole="tab"
                 accessibilityState={{ selected: tab === i }}
                 accessibilityLabel={name}
+                accessibilityHint={
+                  i === 1 && live
+                    ? live.unreadMessages + ' unread messages, ' + live.paymentRequests + ' payment requests'
+                    : undefined
+                }
                 key={i}
                 onPress={() => switchTab(i)}
                 style={{
@@ -1890,6 +2027,25 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 ) : (
                   <View style={{ height: 24, justifyContent: 'center' }}>
                     <Glyph index={i} active={i === tab} color={i === tab ? c.green : c.muted} ground={c.accent} />
+                    {i === 1 && live && live.unreadMessages + live.paymentRequests > 0 && (
+                      <T
+                        size={10}
+                        weight="bold"
+                        color={c.bg}
+                        style={{
+                          position: 'absolute',
+                          top: -6,
+                          right: -12,
+                          backgroundColor: c.green,
+                          borderRadius: 10,
+                          paddingHorizontal: 4
+                        }}
+                      >
+                        {live.unreadMessages + live.paymentRequests > 99
+                          ? '99+'
+                          : live.unreadMessages + live.paymentRequests}
+                      </T>
+                    )}
                   </View>
                 )}
                 {!compact && (

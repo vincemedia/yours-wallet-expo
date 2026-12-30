@@ -298,7 +298,7 @@ export default function RootLayout() {
                             <Stack.Screen name="auth/yours" />
                             <Stack.Screen name="auth/mnemonic" />
                             <Stack.Screen name="transactions" />
-                            {/* The wallet's tab group (app/wallet/_layout.tsx): still one instance. */}
+                            {/* One detail stack for wallet links. */}
                             <Stack.Screen name="wallet" dangerouslySingular />
                             <Stack.Screen name="wallet-config" />
                             <Stack.Screen name="vault" />

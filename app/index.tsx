@@ -72,7 +72,7 @@ export default observer(function Home() {
     </View>
   )
   if (waiting || securityStore.locked || (setup && configStatus === 'initial')) return loading
-  if (walletBuilt && preview) return <Demo exit={() => showDemo(false)} />
+  if (walletBuilt && preview) return <Demo returning exit={() => showDemo(false)} />
   if (walletBuilt) return <Live previews={previews} preview={() => showDemo(true)} />
   if (walletBuilding) return loading
   if (identity === 'empty' && !setup) return <Demo exit={() => setSetup(true)} />
@@ -91,9 +91,11 @@ export default observer(function Home() {
       {identity === 'empty' ? (
         <>
           <T size={32} weight="heavy">
-            Welcome to Yours
+            Yours Wallet
           </T>
-          <T color={dark.muted} size={18}>Your money. Your collectibles. Your identity.</T>
+          <T color={dark.muted} size={18}>
+            Keep your collectibles and Bitcoin SV together in your own deck.
+          </T>
           <Pills
             labels={e2eSafeChain('main') === 'main' ? ['Mainnet', 'Testnet'] : ['Testnet']}
             value={networkName(selectedNetwork)}
@@ -106,7 +108,7 @@ export default observer(function Home() {
           </T>
           <Button label="Create a wallet" primary onPress={() => router.push('/auth/mnemonic')} />
           <Button label="Restore a wallet" onPress={() => router.push('/auth/restore')} />
-          <Button label="Try the demo again" onPress={() => setSetup(false)} />
+          <Button label="Try the demo" onPress={() => setSetup(false)} />
         </>
       ) : (
         <>

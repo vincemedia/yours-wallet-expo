@@ -1,3 +1,6 @@
+import { useProfileToDo } from '@/components/wallet/useProfileToDo'
+import { useMessagesSelector } from '@/components/wallet/messages/messagesStore'
+import { usePaymentRequests, useNow } from '@bsv/expo-wallet-toolbox/ui/hooks/usePaymentRequests'
 import { useExtensionInventory } from './useExtensionInventory'
 import { mergeInventory } from './extensionInventory'
 import { useNetInfo } from '@react-native-community/netinfo'
@@ -48,6 +51,7 @@ export type WalletView = {
     theme: (day: boolean) => void
     remaining: number
     account: Session['decks'][number]
+    returning: boolean
     exit: () => void
     apply: (action: DemoAction) => boolean
   }
@@ -63,6 +67,10 @@ export type WalletView = {
     loading: boolean
     error?: string
     profiles: boolean
+    backupDue: boolean
+    unreadMessages: number
+    paymentRequests: number
+    addShared: () => Promise<void>
     balanceAt?: number
     balanceError: boolean
     priceAt?: number
@@ -100,7 +108,7 @@ function visibleHoldings(owns: string[], hidden: string[]): Holdings {
   inventory.set(owns, { hidden, value })
   return value
 }
-export function Demo({ exit }: { exit: () => void }) {
+export function Demo({ exit, returning = false }: { exit: () => void; returning?: boolean }) {
   const [stored, set] = useState(demoSession)
   const current = React.useRef(stored)
   const session = useMemo(() => withDemoDefaults(stored), [stored])
@@ -158,7 +166,7 @@ export function Demo({ exit }: { exit: () => void }) {
       {...{ active, decks, events, hidden, hide }}
       coins={account.coins}
       change={id => apply({ kind: 'switch', id })}
-      demo={{ day, theme, remaining: packsLeft(session), account, exit, apply }}
+      demo={{ returning, day, theme, remaining: packsLeft(session), account, exit, apply }}
     />
   )
 }
@@ -177,7 +185,19 @@ export class Previews extends Map<string, Pick<Deck, 'cards' | 'at' | 'sats' | '
 export function Live({ previews, preview }: { previews: Previews; preview: () => void }) {
   useQuickActions()
   const connection = useNetInfo()
-  const { walletUserId, activeProfile, selectedNetwork, storage, profilesSupported, switchProfile } = useWallet()
+  const { walletUserId, activeProfile, selectedNetwork, storage, profilesSupported, switchProfile, addProfile } =
+    useWallet()
+  const [visits, visit] = useState(0)
+  useFocusEffect(
+    useCallback(() => {
+      visit(n => n + 1)
+    }, [])
+  )
+  const backupDue = useProfileToDo(visits)
+  const unreadMessages = useMessagesSelector(s => s.unread)
+  const { requests } = usePaymentRequests({ poll: true })
+  const now = useNow()
+  const paymentRequests = requests.filter(r => r.expiresAt > now).length
   const profiles = useProfiles()
   const [hidden, hide] = useHideBalance()
   const {
@@ -370,6 +390,10 @@ export function Live({ previews, preview }: { previews: Previews; preview: () =>
         network: chain,
         folderKey: currentKey ? 'yours:folders:' + currentKey : undefined,
         profiles: profilesSupported,
+        backupDue,
+        unreadMessages,
+        paymentRequests,
+        addShared: addProfile,
         loading: loading || !loaded || !!extension?.loading,
         error,
         refresh: async () => {

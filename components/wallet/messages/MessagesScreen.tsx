@@ -21,7 +21,7 @@ import { HeaderIconButton } from '@bsv/expo-wallet-toolbox/ui/components/ui/Scre
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
 import { Button } from '@bsv/expo-wallet-toolbox/ui/components/ui/Button'
 import { ChatArt } from '@/components/art/ChatArt'
-import { useBrowserMode } from '@/context/BrowserModeContext'
+import { useWalletStatus } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
 import { EmptyState } from '@/components/art/EmptyState'
 import { NoMatchArt } from '@/components/art/NoMatchArt'
 import { WaitingArt } from '@/components/art/WaitingArt'
@@ -146,7 +146,7 @@ export function MessagesScreen() {
   const insets = useSafeAreaInsets()
   const { messenger, snapshot } = useMessages()
   useMessagesOnScreen()
-  const { isWeb2Mode } = useBrowserMode()
+  const { walletBuilt } = useWalletStatus()
   const { nameOf, kindOf, avatarOf, selfChosen } = usePeople()
   const amountText = useAmountText()
   const [query, setQuery] = useState('')
@@ -219,7 +219,7 @@ export function MessagesScreen() {
       }
     }
     return out
-  }, [snapshot, query, nameOf, kindOf, t, i18n.language, workspaces, workspace, wsActive, active, messenger, amountText])
+  }, [snapshot, query, nameOf, kindOf, t, i18n.language, workspaces, workspace, wsActive, active, messenger, amountText, me])
   // an empty list's message goes in the list's footer, so it can fill the space and centre in it
   const emptyRow = rows.find((r): r is Extract<Row, { kind: 'empty' }> => r.kind === 'empty')
   const listRows = useMemo(() => rows.filter(r => r.kind !== 'empty'), [rows])
@@ -332,7 +332,7 @@ export function MessagesScreen() {
   }, [colors, t, nameOf, answerKnock, me, avatarOf, openChat, rowMenu, workspace, messenger, snapshot.chats, selfChosen])
 
   // No wallet yet (browsing without one): Messages can't run, so say why instead of "No messages yet".
-  if (isWeb2Mode) {
+  if (!walletBuilt) {
     return (
       <View style={{ flex: 1, paddingTop: insets.top }}>
         <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
@@ -400,7 +400,7 @@ export function MessagesScreen() {
       )}
       {/* The one way into a new DM: a full-width button at the bottom, as Contacts has New contact */}
       {active === DMS_CHIP && (
-        <View style={styles.footer}>
+        <View style={[styles.footer, { paddingBottom: Math.max(12, insets.bottom + 6) }]}>
           <Button label={t('msg_new_chat')} icon="create-outline" haptic="tap" fullWidth disabled={!messenger} onPress={() => router.push('/messages/new')} />
         </View>
       )}

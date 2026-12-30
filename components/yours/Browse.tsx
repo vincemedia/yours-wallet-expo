@@ -79,7 +79,9 @@ export function Pills({ labels, value, choose }: { labels: string[]; value: stri
           accessibilityState={{ selected: l === value }}
           onPress={() => choose(l)}
           style={{
-            backgroundColor: l === value ? c.text : c.raised,
+            backgroundColor: l === value ? c.green : c.raised,
+            minHeight: 40,
+            justifyContent: 'center',
             paddingVertical: 10,
             paddingHorizontal: 14,
             borderRadius: 24
@@ -163,7 +165,7 @@ export function EmptyDeck({ loading }: { loading?: boolean }) {
         style={{ width: size, height: size }}
       />
       <T size={24} weight="bold" style={{ textAlign: 'center' }}>
-        {loading ? 'Looking for collectibles…' : 'Nothing here yet'}
+        {loading ? 'Looking for collectibles…' : 'Your first collectible'}
       </T>
     </View>
   )

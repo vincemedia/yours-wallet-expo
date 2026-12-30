@@ -35,7 +35,7 @@ import { inviteLinkUrl, parseChannelLink, parseInviteLink, type InviteLinkFields
 import { KnockRow } from './KnockRow'
 import { requestNamePrompt, useSelectedChip } from './messagesPrefs'
 import { useMessages, useMessagesOnScreen } from './messagesStore'
-import { useBrowserMode } from '@/context/BrowserModeContext'
+import { useWalletStatus } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
 import { usePeople } from './names'
 import { Field, Frame, useAutoFocus } from './SpaceFrame'
 import { channelsIn, isAdmin, isAgent, LINK_DAYS, linkStatus, MAX_DEFAULT_CHANNELS, toggleDefault } from './spaceModel'
@@ -241,7 +241,7 @@ function MembersStatus({ chat }: { chat: ChatSummary }) {
   const { messenger, snapshot } = useMessages()
   const { nameOf, avatarOf, selfChosen } = usePeople()
   const me = snapshot.me?.w ?? ''
-  const [rows, setRows] = useState<Array<{ person: string; joined: boolean }>>([])
+  const [rows, setRows] = useState<{ person: string; joined: boolean }[]>([])
   useEffect(() => {
     if (!messenger) return
     let alive = true
@@ -329,7 +329,7 @@ export function InviteScreen() {
 export function JoinScreen() {
   const backToMessages = useBackToMessages()
   const { link: linkParam } = useLocalSearchParams<{ link?: string }>()
-  const { isWeb2Mode } = useBrowserMode()
+  const { walletBuilt } = useWalletStatus()
   const { t } = useTranslation()
   const { colors } = useTheme()
   const { messenger, snapshot } = useMessages()
@@ -423,7 +423,7 @@ export function JoinScreen() {
         <EmptyState compact art={<ContactsArt scale={0.7} />} title={t('msg_join_empty_title')} body={t('msg_join_empty_body')} />
       ) : null}
       {/* Join stays off until Messages runs: say why, and how to fix it. */}
-      {isWeb2Mode ? (
+      {!walletBuilt ? (
         <EmptyState compact art={<ChatArt mode="list" scale={0.7} />} title={t('msg_no_wallet_title')} body={t('msg_no_wallet_body')}>
           <Button label={t('home_wallet_title')} size="medium" haptic="tap" onPress={() => router.push('/wallet')} />
         </EmptyState>

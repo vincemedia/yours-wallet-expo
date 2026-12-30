@@ -172,7 +172,7 @@ export function Button({
           borderRadius: small ? 22 : 17,
           justifyContent: 'center',
           paddingHorizontal: small ? 13 : 15,
-          minHeight: small ? 36 : 50,
+          minHeight: small ? 40 : 50,
           backgroundColor: c.raised,
           opacity: disabled ? 0.42 : pressed ? 0.7 : 1
         },
@@ -181,7 +181,7 @@ export function Button({
     >
       {primary && <Gradient horizontal />}
       {Icon && <Icon size={small ? 16 : 19} color={ink} />}
-      <T size={small ? 13 : 15} weight="bold" color={ink}>
+      <T size={small ? 13 : 15} style={{ flexShrink: 1, textAlign: 'center' }} weight="bold" color={ink}>
         {label}
       </T>
     </Pressable>
@@ -210,13 +210,13 @@ export function IconButton({
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => ({
-        height: 38,
-        width: 38,
+        height: 40,
+        width: 40,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: selected ? c.accent : c.raised,
         opacity: disabled ? 0.35 : pressed ? 0.65 : 1,
-        borderRadius: 19
+        borderRadius: 20
       })}
     >
       <Icon size={18} color={selected ? c.green : c.text} />

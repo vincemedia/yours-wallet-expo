@@ -328,7 +328,7 @@ export function DeckBox({
   onOpen: (item: Card) => void
   collection: () => void
   finish: string
-  save: (material: string) => void
+  save?: (material: string) => void
 }) {
   const [expanded, expand] = useState(false),
     [open, lift] = useState(false),
@@ -398,7 +398,11 @@ export function DeckBox({
             </T>
           </View>
         </View>
-        {open && cards.length ? view : <Button small label="Collection" icon={ArrowUpRight} onPress={collection} />}
+        {open && cards.length ? (
+          view
+        ) : (
+          <Button small label={save ? 'Collection' : 'End preview'} icon={ArrowUpRight} onPress={collection} />
+        )}
       </View>
       <Modal
         visible={expanded}
@@ -420,15 +424,17 @@ export function DeckBox({
             <View style={spread}>
               {item ? (
                 <IconButton icon={ArrowLeft} label="Back to box" onPress={() => select(null)} />
-              ) : (
+              ) : save ? (
                 <IconButton icon={SwatchBook} label="Deck finish" onPress={() => edit(!editing)} />
+              ) : (
+                <View style={{ width: 38 }} />
               )}
               <T color="white" weight="bold" size={18} numberOfLines={1} style={{ flex: 1, textAlign: 'center' }}>
                 {deck.name}
               </T>
               <IconButton icon={X} label="Close inspection" onPress={close} />
             </View>
-            {editing && !item && <Pills labels={['Matte', 'Gloss', 'Metallic']} value={finish} choose={save} />}
+            {save && editing && !item && <Pills labels={['Matte', 'Gloss', 'Metallic']} value={finish} choose={save} />}
             <View style={{ flex: 1, justifyContent: 'center', alignItems: 'stretch' }}>
               {item ? (
                 <View
@@ -497,7 +503,7 @@ export function DeckRow({
   deck: Deck
   selected: boolean
   change: () => void
-  preview: () => void
+  preview?: () => void
   hidden: boolean
 }) {
   const c = useColors(),
@@ -505,100 +511,107 @@ export function DeckRow({
     sets = groupCards(deck.cards).length
   const amount = deck.summary
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={deck.name + ' deck'}
-      accessibilityHint="Tap to activate. Hold to preview."
-      accessibilityState={{ selected }}
-      onPress={change}
-      onLongPress={preview}
-      style={({ pressed }) => [
-        row,
-        {
-          paddingHorizontal: 14,
-          paddingVertical: 12,
-          borderRadius: 20,
-          gap: 12,
-          backgroundColor: selected || pressed ? c.raised : c.surface
-        }
-      ]}
-    >
-      <View>
-        <Art
-          card={deck.cards.find(i => i.id === deck.avatar) ?? deck.cards[0]}
-          radius={22}
-          style={{ width: 42, height: 42 }}
-        />
-        {selected && (
-          <View
-            style={{
-              position: 'absolute',
-              bottom: -3,
-              right: -4,
-              borderRadius: 12,
-              width: 22,
-              height: 22,
-              borderWidth: 2,
-              borderColor: c.raised,
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: '#5fe493'
-            }}
-          >
-            <Check size={13} strokeWidth={3} color="#010101" />
-          </View>
-        )}
-      </View>
-      <View style={{ flex: 1, gap: 3 }}>
-        <T weight="heavy" numberOfLines={1} size={16}>
-          {deck.pinned ? '★ ' : ''}
-          {deck.name}
-        </T>
-        {!!deck.network && (
-          <T size={12} color={c.muted}>
-            {deck.network === 'main' ? 'Mainnet' : 'Testnet'}
-            {deck.locked && !selected
-              ? ' · Locked'
-              : deck.sats !== undefined && !hidden
-                ? ' · ' + deck.sats.toLocaleString() + ' sats'
-                : ''}
-          </T>
-        )}
-        <View style={[row, { gap: 5 }]}>
-          {!!amount?.progress && (
-            <Svg width={13} height={13}>
-              <Circle cx={6.5} cy={6.5} r={5} stroke={c.line} strokeWidth={2} />
-              <Circle
-                cx={6.5}
-                cy={6.5}
-                r={5}
-                stroke={c.green}
-                strokeWidth={2}
-                strokeDasharray={[31.42 * amount.progress, 32]}
-                rotation={-90}
-                origin="6.5,6.5"
-              />
-            </Svg>
+    <View style={[row, { padding: 12, borderRadius: 20, backgroundColor: selected ? c.raised : c.surface }]}>
+      <Pressable
+        accessibilityRole={preview && !selected ? 'button' : undefined}
+        accessibilityLabel={selected ? deck.name + ', active deck' : 'Preview ' + deck.name}
+        disabled={selected || !preview}
+        onPress={preview}
+        style={({ pressed }) => [row, { flex: 1, minHeight: 44, opacity: pressed ? 0.65 : 1 }]}
+      >
+        <View>
+          <Art
+            card={deck.cards.find(i => i.id === deck.avatar) ?? deck.cards[0]}
+            radius={22}
+            style={{ width: 42, height: 42 }}
+          />
+          {selected && (
+            <View
+              style={{
+                position: 'absolute',
+                bottom: -3,
+                right: -4,
+                borderRadius: 12,
+                width: 22,
+                height: 22,
+                borderWidth: 2,
+                borderColor: c.raised,
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: '#5fe493'
+              }}
+            >
+              <Check size={13} strokeWidth={3} color="#010101" />
+            </View>
           )}
-          <T size={12} color={c.muted} numberOfLines={1}>
-            {!selected && !deck.at && !amount
-              ? deck.locked
-                ? 'Unlock to view'
-                : 'Tap to load'
-              : n + ' collectible' + (n === 1 ? '' : 's') + ' · ' + sets + ' set' + (sets === 1 ? '' : 's')}
-          </T>
         </View>
-      </View>
-      {amount && (
-        <View style={{ alignItems: 'flex-end', gap: 3 }}>
-          <T size={14} weight="bold">
-            {hidden ? '••••' : amount.value}
+        <View style={{ flex: 1, gap: 3 }}>
+          <T weight="heavy" numberOfLines={1} size={16}>
+            {deck.pinned ? '★ ' : ''}
+            {deck.name}
           </T>
-          <T size={12} color={amount.change < 0 ? '#f88888' : c.green}>
-            {hidden ? '••' : (amount.change >= 0 ? '+' : '') + (amount.change * 100).toFixed(1) + '%'}
-          </T>
+          {!!deck.network && (
+            <T size={12} color={c.muted}>
+              {deck.network === 'main' ? 'Mainnet' : 'Testnet'}
+              {deck.locked && !selected
+                ? ' · Locked'
+                : deck.sats !== undefined && !hidden
+                  ? ' · ' + deck.sats.toLocaleString() + ' sats'
+                  : ''}
+            </T>
+          )}
+          <View style={[row, { gap: 5 }]}>
+            {!!amount?.progress && (
+              <Svg width={13} height={13}>
+                <Circle cx={6.5} cy={6.5} r={5} stroke={c.line} strokeWidth={2} />
+                <Circle
+                  cx={6.5}
+                  cy={6.5}
+                  r={5}
+                  stroke={c.green}
+                  strokeWidth={2}
+                  strokeDasharray={[31.42 * amount.progress, 32]}
+                  rotation={-90}
+                  origin="6.5,6.5"
+                />
+              </Svg>
+            )}
+            <T size={12} color={c.muted} numberOfLines={1}>
+              {!selected && !deck.at && !amount
+                ? deck.locked
+                  ? 'Unlock to view'
+                  : 'Switch to load'
+                : n + ' collectible' + (n === 1 ? '' : 's') + ' · ' + sets + ' set' + (sets === 1 ? '' : 's')}
+            </T>
+          </View>
+          {amount && (
+            <View style={[row, { gap: 6, flexWrap: 'wrap' }]}>
+              <T size={12} weight="bold">
+                {hidden ? '••••' : amount.value}
+              </T>
+              {!hidden && (
+                <T size={12} color={amount.change < 0 ? '#de6464' : c.green}>
+                  {(amount.change >= 0 ? '+' : '') + (amount.change * 100).toFixed(1) + '%'}
+                </T>
+              )}
+            </View>
+          )}
         </View>
+      </Pressable>
+      {selected ? (
+        <T color={c.green} size={13} weight="bold" style={{ paddingHorizontal: 8 }}>
+          Active
+        </T>
+      ) : (
+        <Button
+          small
+          primary
+          label="Switch"
+          accessibilityLabel={'Switch to ' + deck.name}
+          onPress={change}
+          style={{ minHeight: 44 }}
+        />
       )}
-    </Pressable>
+    </View>
   )
 }
