@@ -3,7 +3,7 @@ import { useColorScheme } from 'react-native'
 import * as SystemUI from 'expo-system-ui'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { ThemeContext, darkColors, lightColors, type ThemeMode } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
-import { dark, light } from './UI'
+import { Palette, dark, light } from './UI'
 
 export function YoursTheme({ children }: { children: ReactNode }) {
   const [mode, set] = useState<ThemeMode>('dark')
@@ -12,7 +12,7 @@ export function YoursTheme({ children }: { children: ReactNode }) {
   useEffect(() => {
     void AsyncStorage.getItem('yours:appearance')
       .then(saved => {
-        if (saved === 'light' || saved === 'dark') set(saved)
+        if (saved === 'light' || saved === 'dark' || saved === 'system') set(saved)
       })
       .catch(() => {})
   }, [])
@@ -32,6 +32,17 @@ export function YoursTheme({ children }: { children: ReactNode }) {
         backgroundSecondary: c.surface,
         backgroundTertiary: c.raised,
         backgroundElevated: c.raised,
+        surfaceRaised: c.raised,
+        surfaceRaisedPressed: c.accent,
+        surfaceRaisedBorder: c.line,
+        surfaceSunken: c.surface,
+        surfaceSunkenBorder: c.line,
+        surfaceRowExpanded: c.surface,
+        sheetBase: c.surface,
+        sheetTop: c.surface,
+        fillSecondary: c.raised,
+        fillTertiary: c.line,
+        textTertiary: c.muted,
         chromeSolid: c.surface,
         chromeField: c.raised,
         sheetBackground: c.surface,
@@ -51,5 +62,9 @@ export function YoursTheme({ children }: { children: ReactNode }) {
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(value.colors.background).catch(() => {})
   }, [value])
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  return (
+    <ThemeContext.Provider value={value}>
+      <Palette.Provider value={isDark ? dark : light}>{children}</Palette.Provider>
+    </ThemeContext.Provider>
+  )
 }

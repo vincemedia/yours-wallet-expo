@@ -27,7 +27,7 @@ import { getProfilesState } from '@bsv/expo-wallet-toolbox/core/profiles/profile
 import { yoursPaths, relayXPath, twetchPath, extensionAddresses } from '@bsv/expo-wallet-toolbox/core/yoursRecovery'
 import { confirmSecretAuth } from '@bsv/expo-wallet-toolbox/ui/components/ui/secretAuthGate'
 import { useSecureWindow } from '@/utils/secureClipboard'
-import { T, Button, dark, font, IconButton, Small, row } from '@/components/yours/UI'
+import { T, Button, useColors, font, IconButton, Small, row } from '@/components/yours/UI'
 import { Field } from '@/components/yours/Browse'
 
 export default function ImportWallet() {
@@ -36,6 +36,7 @@ export default function ImportWallet() {
 }
 
 function ImportForm() {
+  const c = useColors()
   useSecureWindow(true)
   const {
     activeProfile,
@@ -225,7 +226,7 @@ function ImportForm() {
     }
   }
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: dark.bg }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
           key={preview ? 'review' : 'entry'}
@@ -251,7 +252,7 @@ function ImportForm() {
                   : 'Restore ' + type + ' wallet'}
           </T>
           {walletBuilt && (
-            <T color={dark.muted}>
+            <T color={c.muted}>
               This adds an independent wallet with its own backup. Removing the installation’s wallet removes all its
               phrases.
             </T>
@@ -273,7 +274,7 @@ function ImportForm() {
                 editable={!working && !saved}
                 accessibilityLabel="Recovery phrase"
                 placeholder="Enter your recovery phrase"
-                placeholderTextColor={dark.muted}
+                placeholderTextColor={c.muted}
                 autoCapitalize="none"
                 autoCorrect={false}
                 autoComplete="off"
@@ -285,12 +286,12 @@ function ImportForm() {
                   padding: 16,
                   fontSize: 17,
                   fontFamily: font.normal,
-                  color: dark.text,
-                  backgroundColor: dark.raised,
+                  color: c.text,
+                  backgroundColor: c.raised,
                   borderRadius: 18
                 }}
               />
-              <T color={dark.muted}>
+              <T color={c.muted}>
                 Enter your words in order, separated by spaces. Check that nobody can see your screen.
               </T>
               {type === 'Extension' && (
@@ -325,15 +326,15 @@ function ImportForm() {
                   onValueChange={setSync}
                   disabled={working}
                   accessibilityLabel="Find extension collectibles"
-                  trackColor={{ true: dark.green }}
+                  trackColor={{ true: c.green }}
                 />
               </View>
-              <T color={dark.muted}>
+              <T color={c.muted}>
                 {sync
                   ? 'Collection will sign in to 1Sat storage with your wallet identity and check your public addresses. Your words stay on this device. Extension cards are view only.'
                   : 'You can turn this on later in Collection.'}
               </T>
-              <T color={dark.muted}>Your old coins stay in the extension. Restoring here does not transfer funds.</T>
+              <T color={c.muted}>Your old coins stay in the extension. Restoring here does not transfer funds.</T>
             </>
           )}
           {!!error && <T color="#fdb5ac">{error}</T>}
@@ -343,7 +344,7 @@ function ImportForm() {
           {saved && !working && <Button label="Return to wallet" onPress={() => router.dismissTo('/')} />}
           {working ? (
             <View style={row}>
-              <ActivityIndicator color={dark.green} />
+              <ActivityIndicator color={c.green} />
               <T>
                 {backupRestore.phase === 'restoring'
                   ? 'Restoring history · ' + backupRestore.chunks + ' / ' + backupRestore.total

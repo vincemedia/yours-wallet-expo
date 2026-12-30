@@ -12610,17 +12610,51 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/core/theme/ThemeContext.tsx b
    ...tokenDarkColors,
  
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/core/theme/tokens.ts b/node_modules/@bsv/expo-wallet-toolbox/core/theme/tokens.ts
-index 93e76e7..2091882 100644
+index 93e76e7a..482137b3 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/core/theme/tokens.ts
 +++ b/node_modules/@bsv/expo-wallet-toolbox/core/theme/tokens.ts
-@@ -82,7 +82,9 @@ export const typography = {
-   subhead: { fontFamily: 'Nunito', fontSize: 15, fontWeight: '400' as const, lineHeight: 20 },
-   footnote: { fontFamily: 'Nunito', fontSize: 13, fontWeight: '400' as const, lineHeight: 18 },
-   caption1: { fontFamily: 'Nunito', fontSize: 12, fontWeight: '400' as const, lineHeight: 16 },
+@@ -39,8 +39,8 @@ export const spacing = {
+  */
+ export const radii = {
+   sm: 8,
+-  md: 12,
+-  lg: 14,
+-  xl: 24,
++  md: 14,
++  lg: 18,
++  xl: 26,
+   pill: 999
+ } as const
+@@ -71,18 +71,20 @@ export const radii = {
+  * these three in step with that plugin's list.
+  */
+ export const typography = {
+-  display: { fontFamily: 'Nunito', fontSize: 44, fontWeight: '700' as const, lineHeight: 52, letterSpacing: -0.5 },
+-  largeTitle: { fontFamily: 'Nunito', fontSize: 34, fontWeight: '700' as const, lineHeight: 41 },
+-  title1: { fontFamily: 'Nunito', fontSize: 28, fontWeight: '700' as const, lineHeight: 34 },
+-  title2: { fontFamily: 'Nunito', fontSize: 22, fontWeight: '700' as const, lineHeight: 28 },
+-  title3: { fontFamily: 'Nunito', fontSize: 20, fontWeight: '600' as const, lineHeight: 25 },
+-  headline: { fontFamily: 'Nunito', fontSize: 17, fontWeight: '600' as const, lineHeight: 22 },
+-  body: { fontFamily: 'Nunito', fontSize: 17, fontWeight: '400' as const, lineHeight: 22 },
+-  callout: { fontFamily: 'Nunito', fontSize: 16, fontWeight: '400' as const, lineHeight: 21 },
+-  subhead: { fontFamily: 'Nunito', fontSize: 15, fontWeight: '400' as const, lineHeight: 20 },
+-  footnote: { fontFamily: 'Nunito', fontSize: 13, fontWeight: '400' as const, lineHeight: 18 },
+-  caption1: { fontFamily: 'Nunito', fontSize: 12, fontWeight: '400' as const, lineHeight: 16 },
 -  caption2: { fontFamily: 'Nunito', fontSize: 11, fontWeight: '400' as const, lineHeight: 13 }
-+  caption2: { fontFamily: 'Nunito', fontSize: 11, fontWeight: '400' as const, lineHeight: 13 },
++  display: { fontFamily: 'OutfitExtra', fontSize: 44, fontWeight: 'normal' as const, lineHeight: 52, letterSpacing: -0.5 },
++  largeTitle: { fontFamily: 'OutfitExtra', fontSize: 34, fontWeight: 'normal' as const, lineHeight: 41 },
++  title1: { fontFamily: 'OutfitExtra', fontSize: 28, fontWeight: 'normal' as const, lineHeight: 34 },
++  title2: { fontFamily: 'OutfitExtra', fontSize: 22, fontWeight: 'normal' as const, lineHeight: 28 },
++  title3: { fontFamily: 'OutfitSemi', fontSize: 20, fontWeight: 'normal' as const, lineHeight: 25 },
++  headline: { fontFamily: 'OutfitSemi', fontSize: 17, fontWeight: 'normal' as const, lineHeight: 22 },
++  body: { fontFamily: 'Outfit', fontSize: 17, fontWeight: '400' as const, lineHeight: 22 },
++  callout: { fontFamily: 'Outfit', fontSize: 16, fontWeight: '400' as const, lineHeight: 21 },
++  subhead: { fontFamily: 'Outfit', fontSize: 15, fontWeight: '400' as const, lineHeight: 20 },
++  footnote: { fontFamily: 'Outfit', fontSize: 13, fontWeight: '400' as const, lineHeight: 18 },
++  caption1: { fontFamily: 'Outfit', fontSize: 12, fontWeight: '400' as const, lineHeight: 16 },
++  caption2: { fontFamily: 'Outfit', fontSize: 11, fontWeight: '400' as const, lineHeight: 13 },
 +  /** A section title over a group or list: sentence case, never transformed to capitals. */
-+  sectionHeader: { fontFamily: 'Nunito', fontSize: 17, fontWeight: '600' as const, lineHeight: 22, letterSpacing: -0.2 }
++  sectionHeader: { fontFamily: 'OutfitSemi', fontSize: 17, fontWeight: 'normal' as const, lineHeight: 22, letterSpacing: -0.2 }
  } as const
  
  /* --------------------------------- Colors -------------------------------- */
@@ -17609,10 +17643,10 @@ index 0000000..9361ae2
 +export default BrandMark
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/Button.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/Button.tsx
 new file mode 100644
-index 0000000..4d12e9f
+index 00000000..4d3e8e38
 --- /dev/null
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/Button.tsx
-@@ -0,0 +1,223 @@
+@@ -0,0 +1,220 @@
 +/**
 + * The one button: mobile optimised, visually comparable with BSV Desktop.
 + *
@@ -17688,10 +17722,10 @@ index 0000000..4d12e9f
 +> = {
 +  large: { height: 52, paddingX: spacing.xxl, fontSize: 17, lineHeight: 22, icon: 20, gap: spacing.sm },
 +  medium: { height: 44, paddingX: spacing.xl, fontSize: 15, lineHeight: 20, icon: 18, gap: spacing.sm },
-+  small: { height: 32, paddingX: 14, fontSize: 15, lineHeight: 20, icon: 16, gap: 6 }
++  small: { height: 44, paddingX: 14, fontSize: 15, lineHeight: 20, icon: 16, gap: 6 }
 +}
 +
-+export const BUTTON_RADIUS = 12
++export const BUTTON_RADIUS = 17
 +
 +/** `#RGB` / `#RRGGBB` at an alpha; anything else (already rgba, a name) comes back unchanged. */
 +export function withAlpha(color: string, alpha: number): string {
@@ -17792,18 +17826,15 @@ index 0000000..4d12e9f
 +        {leadingNode ? (
 +          <View style={[styles.leading, { width: metrics.icon, height: metrics.icon }]}>{leadingNode}</View>
 +        ) : null}
-+        {/* A fixed size, never fitted: `adjustsFontSizeToFit` let iOS shrink the label to a few points
-+            (and leave it sitting low in its line box) whenever a row of buttons measured it narrow. A
-+            label that is too long is cut with an ellipsis instead; Dynamic Type still scales it, capped. */}
 +        <Text
 +          style={[
 +            styles.label,
 +            { color, fontSize: metrics.fontSize, lineHeight: metrics.lineHeight, minHeight: metrics.lineHeight }
 +          ]}
-+          numberOfLines={1}
++          numberOfLines={2}
 +          ellipsizeMode="tail"
 +          adjustsFontSizeToFit={false}
-+          maxFontSizeMultiplier={1.4}
++          maxFontSizeMultiplier={2}
 +        >
 +          {label}
 +        </Text>
@@ -17827,7 +17858,7 @@ index 0000000..4d12e9f
 +  content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexShrink: 1, minWidth: 0 },
 +  leading: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
 +  label: {
-+    fontWeight: '600',
++    fontFamily: 'OutfitSemi',
 +    fontStyle: 'normal',
 +    textAlign: 'center',
 +    textAlignVertical: 'center',
@@ -20925,7 +20956,7 @@ index 0000000..f4ca6a7
 +})
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader.tsx
 new file mode 100644
-index 0000000..4ae4584
+index 00000000..93f922c3
 --- /dev/null
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader.tsx
 @@ -0,0 +1,219 @@
@@ -21138,7 +21169,7 @@ index 0000000..4ae4584
 +  sideEnd: { justifyContent: 'flex-end' },
 +  sideContent: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 +  center: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center' },
-+  title: { ...typography.headline, fontWeight: '600', textAlign: 'center' },
++  title: { ...typography.title3, textAlign: 'center' },
 +  iconBtn: {
 +    width: HEADER_BUTTON_SIZE,
 +    height: HEADER_BUTTON_SIZE,

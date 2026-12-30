@@ -9,11 +9,12 @@ import { getProfilesState } from '@bsv/expo-wallet-toolbox/core/profiles/profile
 import { generateMnemonicWallet } from '@bsv/expo-wallet-toolbox/core/mnemonicWallet'
 import { backupAttestation } from '@bsv/expo-wallet-toolbox/core/services/vault/backupAttestation'
 import { confirmSecretAuth } from '@bsv/expo-wallet-toolbox/ui/components/ui/secretAuthGate'
-import { T, IconButton, Button, dark } from '@/components/yours/UI'
+import { T, IconButton, Button, useColors } from '@/components/yours/UI'
 import { Pills } from '@/components/yours/Browse'
 import { saveIndependentWallet } from '@/components/yours/independentWallet'
 
 export default function IndependentWallet() {
+  const c = useColors()
   const {
     activeProfile,
     selectedNetwork,
@@ -79,7 +80,7 @@ export default function IndependentWallet() {
     }
   }
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: dark.bg }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
       <View style={{ padding: 24, gap: 18 }}>
         <IconButton icon={ArrowLeft} label="Back" disabled={busy} onPress={() => router.back()} />
         <T size={30} weight="heavy">
@@ -92,7 +93,7 @@ export default function IndependentWallet() {
         <View collapsable={false} pointerEvents={busy ? 'none' : 'auto'}>
           <Pills labels={['Mainnet', 'Testnet']} value={network} choose={choose} />
         </View>
-        <T color={dark.muted}>
+        <T color={c.muted}>
           {network === 'Mainnet'
             ? 'Mainnet uses real BSV. Back up before receiving any funds.'
             : 'Testnet uses practice coins only.'}

@@ -12,10 +12,11 @@ import { Pills } from '@/components/yours/Browse'
 import launchStore from '@/stores/launchStore'
 import securityStore from '@/stores/securityStore'
 import { Bamboo } from '@/components/yours/Bamboo'
-import { T, Button, dark } from '@/components/yours/UI'
+import { T, Button, useColors } from '@/components/yours/UI'
 import { Demo, Live, Previews } from '@/components/yours/Wallet'
 
 export default observer(function Home() {
+  const c = useColors()
   const { secretsReady, hasStoredIdentity, unlock } = useLocalStorage()
   const { walletBuilt, walletBuilding, rebuildWallet, selectedNetwork, finalizeConfig, configStatus } = useWallet()
   const selectNetwork = (label: string) => {
@@ -67,8 +68,8 @@ export default observer(function Home() {
     if (!waiting) launchStore.markBrowserReady()
   }, [waiting])
   const loading = (
-    <View style={{ flex: 1, backgroundColor: dark.bg, justifyContent: 'center' }}>
-      <ActivityIndicator color={dark.green} />
+    <View style={{ flex: 1, backgroundColor: c.bg, justifyContent: 'center' }}>
+      <ActivityIndicator color={c.green} />
     </View>
   )
   if (waiting || securityStore.locked || (setup && configStatus === 'initial')) return loading
@@ -78,7 +79,7 @@ export default observer(function Home() {
   if (identity === 'empty' && !setup) return <Demo exit={() => setSetup(true)} />
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: dark.bg }}
+      style={{ flex: 1, backgroundColor: c.bg }}
       contentContainerStyle={{
         flexGrow: 1,
         justifyContent: 'center',
@@ -93,7 +94,7 @@ export default observer(function Home() {
           <T size={32} weight="heavy">
             Yours Wallet
           </T>
-          <T color={dark.muted} size={18}>
+          <T color={c.muted} size={18}>
             Keep your collectibles and Bitcoin SV together in your own deck.
           </T>
           <Pills
@@ -101,7 +102,7 @@ export default observer(function Home() {
             value={networkName(selectedNetwork)}
             choose={selectNetwork}
           />
-          <T color={dark.muted}>
+          <T color={c.muted}>
             {selectedNetwork === 'main'
               ? 'Mainnet uses real BSV. Back up your recovery phrase offline before receiving funds.'
               : 'Testnet uses practice coins with no cash value. Use a separate recovery phrase.'}

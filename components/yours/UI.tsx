@@ -1,5 +1,14 @@
 import React, { createContext, useContext, type ReactNode } from 'react'
-import { Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type ViewStyle } from 'react-native'
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+  type StyleProp,
+  type TextProps,
+  type ViewStyle
+} from 'react-native'
 import { Image } from 'expo-image'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { ChevronRight, type LucideIcon } from 'lucide-react-native'
@@ -172,7 +181,7 @@ export function Button({
           borderRadius: small ? 22 : 17,
           justifyContent: 'center',
           paddingHorizontal: small ? 13 : 15,
-          minHeight: small ? 40 : 50,
+          minHeight: small ? 44 : 50,
           backgroundColor: c.raised,
           opacity: disabled ? 0.42 : pressed ? 0.7 : 1
         },
@@ -239,6 +248,8 @@ export function Row({
   onPress?: () => void
 }) {
   const c = useColors()
+  const { fontScale, width } = useWindowDimensions()
+  const stacked = fontScale > 1.2 || width < 360
   return (
     <Pressable
       onPress={onPress}
@@ -257,17 +268,22 @@ export function Row({
         </View>
       ) : null}
       <View style={{ flex: 1 }}>
-        <T numberOfLines={2} weight="bold">
+        <T numberOfLines={stacked ? undefined : 2} weight="bold">
           {title}
         </T>
         {detail && (
-          <T size={12} color={c.muted} numberOfLines={2}>
+          <T size={12} color={c.muted} numberOfLines={stacked ? undefined : 2}>
             {detail}
           </T>
         )}
+        {stacked && !!amount && (
+          <T weight="bold" size={13}>
+            {amount}
+          </T>
+        )}
       </View>
-      {amount && (
-        <T weight="bold" size={13}>
+      {!stacked && amount && (
+        <T weight="bold" size={13} style={{ maxWidth: '45%' }}>
           {amount}
         </T>
       )}

@@ -859,7 +859,7 @@ export default function MnemonicScreen() {
           </BalancedText>
           <BalancedText style={[s.saveSubtitle, { color: colors.textSecondary }]}>{t('save_words_subtitle')}</BalancedText>
 
-          {!!backupMaterial?.sharedIndex && <Text style={{color:colors.textPrimary}}>Shared phrase · profile {backupMaterial.sharedIndex + 1}. Restore the first wallet, then recover this profile at the same position.</Text>}
+          {!!backupMaterial?.sharedIndex && <Text style={{color:colors.textPrimary}}>Shared phrase · original deck index {backupMaterial.sharedIndex}. Use this index with Yours mobile in the extension. On mobile, restore the first wallet and recreate this deck at the original index.</Text>}
           {backupMaterial?.paths ? <View style={{gap:6,padding:12}}>
             <Text style={{color:colors.textPrimary}}>Extension backup · Keep these paths with your words. Use Import from Yours extension to restore. The saved JSON includes these paths. Keep it private.</Text>
             {Object.entries(backupMaterial.paths).map(([field,path])=><Text key={field} selectable style={{color:colors.textPrimary}}>{field} · {path}</Text>)}

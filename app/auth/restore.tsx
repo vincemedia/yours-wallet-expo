@@ -4,21 +4,22 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { router } from 'expo-router'
 import { ArrowLeft, FileKey, Laptop, QrCode, Puzzle, Layers, SlidersHorizontal, Wallet } from 'lucide-react-native'
 import { useWallet } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
-import { T, Small, Row, IconButton, dark } from '@/components/yours/UI'
+import { T, Small, Row, IconButton, useColors } from '@/components/yours/UI'
 import { networkName } from '@/components/yours/network'
 
 export default function Restore() {
+  const c = useColors()
   const { selectedNetwork, walletBuilt } = useWallet()
   const open = (source: string) => () => router.push({ pathname: '/auth/yours', params: { source } })
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: dark.bg }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
       <ScrollView contentContainerStyle={{ padding: 22, gap: 12 }}>
         <IconButton icon={ArrowLeft} label="Back" onPress={() => router.back()} />
         <Small>{networkName(selectedNetwork)}</Small>
         <T size={30} weight="heavy">
           {walletBuilt ? 'Import independent wallet' : 'Restore a wallet'}
         </T>
-        <T color={dark.muted}>Where did you create your wallet? The same words can open different addresses.</T>
+        <T color={c.muted}>Where did you create your wallet? The same words can open different addresses.</T>
         <Small>Browser extension</Small>
         <Row
           icon={Puzzle}
@@ -57,7 +58,7 @@ export default function Restore() {
             />
           </>
         )}
-        <T color={dark.muted}>
+        <T color={c.muted}>
           Keep the original wallet and encrypted backups until you have checked your balances, transactions and
           collectibles.
         </T>

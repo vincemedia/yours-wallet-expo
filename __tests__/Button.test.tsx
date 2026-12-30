@@ -30,12 +30,13 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled()
   })
 
-  it('uses desktop heights: large 52, medium 44, small 32, radius 12', () => {
+  it('keeps touch targets at least 44 points high with the Yours radius', () => {
     for (const size of ['large', 'medium', 'small'] as const) {
       const screen = wrap(<Button label="Go" size={size} />)
       const style = flat(screen.getByRole('button'))
       expect(style.minHeight).toBe(BUTTON_SIZES[size].height)
-      expect(style.borderRadius).toBe(12)
+      expect(style.minHeight).toBeGreaterThanOrEqual(44)
+      expect(style.borderRadius).toBe(17)
       screen.unmount()
     }
   })
@@ -44,7 +45,7 @@ describe('Button', () => {
     const screen = wrap(<Button label="Get paid" variant="secondary" />)
     const label = screen.getByText('Get paid')
     expect(flat(label).textTransform).toBeUndefined()
-    expect(flat(label).fontWeight).toBe('600')
+    expect(flat(label).fontFamily).toBe('OutfitSemi')
   })
 
   it('stretches when full width', () => {
@@ -70,7 +71,8 @@ describe('withAlpha', () => {
     const screen = wrap(<Button label="Get paid" icon="arrow-down" size="large" style={{ width: 60 }} />)
     const label = screen.getByText('Get paid')
     expect(label.props.adjustsFontSizeToFit).toBe(false)
-    expect(label.props.numberOfLines).toBe(1)
+    expect(label.props.numberOfLines).toBe(2)
+    expect(label.props.maxFontSizeMultiplier).toBe(2)
     expect(flat(label).fontSize).toBe(BUTTON_SIZES.large.fontSize)
     expect(flat(label).lineHeight).toBe(BUTTON_SIZES.large.lineHeight)
     // The icon and the label sit in one row.

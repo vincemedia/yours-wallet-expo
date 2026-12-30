@@ -5,9 +5,10 @@ import { storageMatchesNetwork } from '@bsv/expo-wallet-toolbox/core/net/chainMa
 import { useProfiles } from '@bsv/expo-wallet-toolbox/core/profiles/profileStore'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { router } from 'expo-router'
-import { T, Button, dark } from '@/components/yours/UI'
+import { T, Button, useColors } from '@/components/yours/UI'
 
 export default function Pay() {
+  const c = useColors()
   const { walletBuilt, walletBuilding, activeProfile, selectedNetwork, storage, walletUserId } = useWallet()
   const state = useProfiles()
   if (
@@ -17,7 +18,7 @@ export default function Pay() {
     !storageMatchesNetwork(storage, selectedNetwork)
   )
     return (
-      <SafeAreaView style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 16, backgroundColor: dark.bg }}>
+      <SafeAreaView style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 16, backgroundColor: c.bg }}>
         <T size={23} weight="heavy">
           {walletBuilding ? 'Opening your wallet…' : 'Wallet unavailable'}
         </T>
