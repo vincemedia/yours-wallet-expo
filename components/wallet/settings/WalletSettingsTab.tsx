@@ -2,19 +2,14 @@
  * The wallet's Settings tab (app/wallet/settings.tsx), structured like desktop's
  * Settings / Wallet settings (pages/Dashboard/Settings, pages/Dashboard/WalletSettings):
  *
- *   Security check-up  "N of M done", the next step, a row per check (shared with the
+ *   Security check-up  "N of M done" and a row per check (shared with the
  *                      Browser's check-up sheet: components/settings/SecurityCheckupCard)
  *   Wallet             profile, backup and recovery, your Identifier, trust network,
  *                      connected apps, sites with wallet access
  *   Payments           display currency, automatic payments
  *   Advanced           network, wallet diagnosis, wallet data files, and everything
  *                      else on the existing /wallet-config screen
- *   App settings       one row: the app's settings sheet (components/browser/BrowserSettings)
- *
- * This profile's settings only. App-wide ones (app lock, Face ID for payments, hide in app
- * switcher, logs) are the same for every profile, so they live in the app's settings sheet.
- * Later work adds its rows to these sections (approval controls, backup checks); keep
- * each section's rows in its own block below.
+ *   Device security  shared app lock, payment approval and privacy controls
  */
 import { openFeedback } from '@/components/feedback/invitation'
 import { openStarPage } from '@/components/feedback/github'
@@ -42,7 +37,6 @@ import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
 import { useExportWalletData } from '@bsv/expo-wallet-toolbox/ui/hooks/useExportWalletData'
 import { importWalletDatabase } from '@bsv/expo-wallet-toolbox/ui/importDatabases'
 import { SecurityCheckupCard } from '@/components/settings/SecurityCheckupCard'
-import { openAppSettings } from '@/components/browser/appSettingsLink'
 import { ActionMenuHost } from '@/components/browser/ActionMenu'
 import { useAutoPay } from '@/components/wallet/settings/autoPay'
 import { getBackupUrl } from '@bsv/expo-wallet-toolbox/core/toolboxConfig'
@@ -163,7 +157,7 @@ function WalletSettingsTabBase() {
   }
 
   const activeProfileRecord = profiles.find(p => p.index === activeProfile) ?? { index: activeProfile }
-  const settingsTitle = hasWallet
+  const settingsTitle = i18n.language.startsWith('en') ? 'Wallet preferences' : hasWallet
     ? t('wallet_settings_title', { name: profileLabel(activeProfileRecord, t) })
     : t('nav_settings')
   const liveProfileCount = profiles.filter(p => !p.deleted).length
@@ -191,7 +185,7 @@ function WalletSettingsTabBase() {
       'blocked'
     ],
     payments: ['currency', 'autopay', 'requests'],
-    advanced: ['network', 'walletcheck', 'export', 'import', 'advanced']
+    advanced: ['network', ...(__DEV__ ? ['walletcheck'] : []), 'export', 'import', 'advanced']
   }
   const shownIn = (section: keyof typeof sectionRows) =>
     sectionRows[section].filter(key => !matched || matched.has(key))
@@ -209,7 +203,7 @@ function WalletSettingsTabBase() {
       <ScrollView
         onScroll={onScroll}
         scrollEventThrottle={scrollEventThrottle}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -486,14 +480,13 @@ function WalletSettingsTabBase() {
             {showFeedback && <ListRow label={feedback.title} icon="chatbubble-outline" onPress={openFeedback} isLast />}
           </GroupedSection>
         )}
-        {/* ── App settings ── the app-wide ones: lock, privacy, language, the browser */}
         {searching ? null : (
           <GroupedSection>
             <ListRow
-              label={t('app_settings_title')}
-              subtitle={t('app_settings_row_subtitle')}
+              label="Device security"
+              subtitle="App lock, payment approval and privacy"
               icon="options-outline"
-              onPress={openAppSettings}
+              onPress={() => go('/wallet/security')}
               isLast
             />
           </GroupedSection>

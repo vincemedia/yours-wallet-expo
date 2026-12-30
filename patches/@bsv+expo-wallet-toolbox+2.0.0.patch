@@ -31409,7 +31409,7 @@ index bb0c89d..e654d1c 100644
 +  skip: { marginTop: spacing.lg }
  })
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/screens/WalletConfigScreen.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/screens/WalletConfigScreen.tsx
-index eb0953d..32c65f3 100644
+index eb0953d..7cf4ecb 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/screens/WalletConfigScreen.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/screens/WalletConfigScreen.tsx
 @@ -1,5 +1,5 @@
@@ -31863,7 +31863,7 @@ index eb0953d..32c65f3 100644
                  <ListRow
                    label={t('storage_row')}
                    icon="server-outline"
-@@ -987,32 +965,9 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+@@ -987,67 +965,16 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
                    onPress={handleStorage}
                    trailing={storageBusy ? <ActivityIndicator size="small" /> : undefined}
                  />
@@ -31890,14 +31890,16 @@ index eb0953d..32c65f3 100644
 -                  showChevron={false}
 -                  trailing={isImporting ? <ActivityIndicator size="small" /> : undefined}
 -                />
-                 <ListRow
+-                <ListRow
++                {__DEV__ && <ListRow
                    testID="settings-logs"
 -                  label="Debugging"
 +                  label={t('wset_logs_title')}
                    icon="terminal-outline"
                    onPress={() => router.push('/logs' as any)}
                    isLast
-@@ -1020,34 +975,6 @@ export function WalletConfigScreen({ hideLogout = false, title }: { hideLogout?:
+-                />
++                />}
                </GroupedSection>
              </View>
  

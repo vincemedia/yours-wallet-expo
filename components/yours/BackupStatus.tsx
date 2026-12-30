@@ -3,7 +3,7 @@ import { router, useFocusEffect } from 'expo-router'
 import { useWallet } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
 import { getBackupUploadState, type BackupUploadState } from '@bsv/expo-wallet-toolbox/core/backup/status'
 import { backupAttestation } from '@bsv/expo-wallet-toolbox/core/services/vault/backupAttestation'
-import { KeyRound, ShieldCheck, Cloud, LockKeyhole } from 'lucide-react-native'
+import { KeyRound, ShieldCheck, Cloud } from 'lucide-react-native'
 import { Row, Small, T, useColors } from './UI'
 import { networkName } from './network'
 
@@ -70,7 +70,7 @@ export function BackupStatus() {
                 ? 'Previous upload recorded · Check status'
                 : 'No upload recorded on this device'
         }
-        onPress={() => router.push('/wallet-check')}
+        onPress={() => router.push('/wallet-config?section=backup')}
       />
       {backupRestore.phase === 'no-backup' && (
         <T color={c.muted}>No history backup was found. Check your old wallet before relying on this balance.</T>
@@ -79,12 +79,6 @@ export function BackupStatus() {
         Keep each independent wallet’s own backup and paths. Shared decks use the first wallet’s phrase. A phrase alone
         may miss change outputs.
       </T>
-      <Row
-        icon={LockKeyhole}
-        title="Device security"
-        detail="App lock and payment approval"
-        onPress={() => router.push('/settings')}
-      />
     </>
   )
 }

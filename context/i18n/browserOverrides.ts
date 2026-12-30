@@ -18,6 +18,8 @@
  */
 export const browserOverrideResources: Record<string, Record<string, string>> = {
   en: {
+    profile_label: 'Deck {{number}}',
+    profiles_manage: 'Manage decks',
     // the wallet-relay screen (a website on a computer signs in by QR code), not Sign-ins
     connections: "Sign in on desktop",
     // wallet screens, in the browser's sentence case

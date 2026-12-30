@@ -689,7 +689,10 @@ const BrowserSettingsBase: React.FC = () => {
   ]
   const q = query.trim().toLowerCase()
   const results = q
-    ? entries.filter(e => [e.label, e.subtitle, e.section, e.terms].some(f => f && f.toLowerCase().includes(q)))
+    ? entries.filter(e =>
+        (__DEV__ || (e.key !== 'wcheck' && e.key !== 'wlogs')) &&
+        [e.label, e.subtitle, e.section, e.terms].some(f => f && f.toLowerCase().includes(q))
+      )
     : []
 
   const searchField = (
@@ -1133,8 +1136,8 @@ const BrowserSettingsBase: React.FC = () => {
 
       {/* ── About ── */}
       <GroupedSection header={t('settings_about_section')}>
-        <ListRow label={t('app_version')} value={packageJson.version} icon="information-circle-outline" />
-        <ListRow label={t('wset_logs_title')} icon="terminal-outline" onPress={() => openWalletSettings(WALLET_SETTINGS_ROUTES.logs)} isLast />
+        <ListRow label={t('app_version')} value={packageJson.version} icon="information-circle-outline" isLast={!__DEV__} />
+        {__DEV__ && <ListRow label={t('wset_logs_title')} icon="terminal-outline" onPress={() => openWalletSettings(WALLET_SETTINGS_ROUTES.logs)} isLast />}
       </GroupedSection>
     </ScrollView>
   )
