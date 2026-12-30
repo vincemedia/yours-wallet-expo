@@ -1,0 +1,44 @@
+# Start on Collection with a dedicated mainnet QA wallet below 1,000 sats.
+# A public testnet fixture must be refused. Never activate the submit button.
+appId: com.vincemedia.yourswallet
+---
+- extendedWaitUntil:
+    visible: "MAINNET.*"
+    timeout: 35000
+- tapOn:
+    point: "68%,91%"
+- assertVisible: "[0-9]{1,3} sats"
+- tapOn: "Send"
+- assertVisible: "From .*"
+- tapOn:
+    id: pay-recipient
+- inputText: "mrCDrCybB6J1vRfbwM5hemdJz73FwDBC8r"
+- hideKeyboard
+- assertVisible: "This address does not match.*"
+- assertVisible:
+    id: pay-continue
+    enabled: false
+- tapOn:
+    id: pay-back
+- tapOn: "Send"
+- tapOn:
+    id: pay-recipient
+- inputText: "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"
+- hideKeyboard
+- tapOn:
+    id: pay-continue
+- tapOn: "1[., ]?000 sats"
+- tapOn:
+    id: pay-continue
+- assertVisible: "Review"
+- assertVisible: "Insufficient spendable BSV.*"
+- assertVisible:
+    id: pay-send
+    enabled: false
+- tapOn:
+    id: pay-back
+- tapOn:
+    id: pay-back
+- tapOn:
+    id: pay-back
+- assertVisible: "MAINNET.*"

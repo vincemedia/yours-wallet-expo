@@ -1,0 +1,30 @@
+# Start at Collection in the demo.
+appId: com.vincemedia.yourswallet
+---
+- tapOn:
+    point: "68%,91%"
+- tapOn: "Deck history"
+- assertVisible: "Today"
+- tapOn: "Previous day"
+- assertVisible: "Yesterday"
+- tapOn: "Previous day"
+- assertVisible: "2 days ago"
+- tapOn: "7D"
+- assertVisible: "Today"
+- swipe:
+    start: "79%,41%"
+    end: "21%,41%"
+    duration: 750
+- assertVisible: "[1-6] days ago"
+- tapOn: "30D"
+- assertVisible: "Today"
+- tapOn: "Deck history"
+- tapOn: ".*Bitcoin SV.*"
+- tapOn: "90D"
+- tapOn: "Previous day"
+- assertVisible: "Yesterday"
+- tapOn: "Next day"
+- assertVisible: "Today"
+- tapOn: "Back"
+- tapOn:
+    point: "50%,91%"

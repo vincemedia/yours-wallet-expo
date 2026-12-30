@@ -1,0 +1,1754 @@
+[
+  {
+    "slug": "pixel-foxes",
+    "outpoint": "1611d956f397caa80b56bc148b4bce87b54f39b234aeca4668b4d5a7785eb9fa_0",
+    "name": "Pixel Foxes",
+    "description": "A million foxes drawn on a 24 by 24 grid and written to the chain one at a time. Seven traits each, no two the same, and no central server that can forget them.",
+    "app": "Bubblemint",
+    "cover": {
+      "image": "/collectibles/pixel-foxes-cover.webp",
+      "thumb": "/collectibles/pixel-foxes-cover-thumb.webp",
+      "width": 960,
+      "height": 960
+    },
+    "coverHash": "c28b4f88054c3da9",
+    "royalties": null,
+    "palette": {
+      "stops": [
+        "#e3b308",
+        "#241a07",
+        "#f8f7f7"
+      ],
+      "average": "#d0a433",
+      "luminance": 0.4074
+    },
+    "distinctArtwork": 20,
+    "supply": 1000000,
+    "traitPools": {
+      "background": [
+        [
+          "Pastel Deep Gold ",
+          121
+        ],
+        [
+          "sky",
+          119
+        ],
+        [
+          "Light Purple",
+          113
+        ],
+        [
+          "Musk",
+          111
+        ],
+        [
+          "Pastel Persimmon ",
+          107
+        ],
+        [
+          "Orange",
+          105
+        ],
+        [
+          "pond",
+          105
+        ],
+        [
+          "ocean",
+          104
+        ],
+        [
+          "lemon",
+          102
+        ],
+        [
+          "chad orange",
+          102
+        ],
+        [
+          "lime",
+          102
+        ],
+        [
+          "neon pink",
+          101
+        ],
+        [
+          "Pastel Pink",
+          101
+        ],
+        [
+          "salmon",
+          101
+        ],
+        [
+          "pastel_red",
+          101
+        ],
+        [
+          "blue",
+          100
+        ],
+        [
+          "fren blue",
+          100
+        ],
+        [
+          "Pastel Sand ",
+          99
+        ],
+        [
+          "Pastel Pistachio ",
+          97
+        ],
+        [
+          "grape",
+          95
+        ],
+        [
+          "Bright Pastel Orange ",
+          94
+        ],
+        [
+          "Mossy",
+          93
+        ],
+        [
+          "field of red",
+          91
+        ],
+        [
+          "Twetch Deez",
+          91
+        ],
+        [
+          "avacado",
+          89
+        ],
+        [
+          "lake",
+          87
+        ],
+        [
+          "spring_water",
+          87
+        ],
+        [
+          "pink",
+          85
+        ],
+        [
+          "Thats probably Peach",
+          84
+        ],
+        [
+          "mango",
+          78
+        ],
+        [
+          "Black Swan",
+          51
+        ],
+        [
+          "Frog Green",
+          50
+        ],
+        [
+          "Noir",
+          2
+        ],
+        [
+          "Green Smoke",
+          1
+        ]
+      ],
+      "fox": [
+        [
+          "Night Fox",
+          827
+        ],
+        [
+          "Taupe Fox",
+          460
+        ],
+        [
+          "Grey Fox",
+          458
+        ],
+        [
+          "Black Fox",
+          452
+        ],
+        [
+          "Fish Fox",
+          301
+        ],
+        [
+          "Arctic Fox",
+          274
+        ],
+        [
+          "Zombie Fox",
+          101
+        ],
+        [
+          "Ice Fox",
+          90
+        ],
+        [
+          "Silver Fox",
+          89
+        ],
+        [
+          "Gold Fox",
+          17
+        ]
+      ],
+      "body": [
+        [
+          "Yellow Shirt",
+          208
+        ],
+        [
+          "White Shirt",
+          194
+        ],
+        [
+          "Orange Shirt",
+          192
+        ],
+        [
+          "Grey Shirt",
+          189
+        ],
+        [
+          "Red Shirt",
+          184
+        ],
+        [
+          "Purple Shirt",
+          179
+        ],
+        [
+          "Blue Shirt",
+          164
+        ],
+        [
+          "Purple Hoodie",
+          115
+        ],
+        [
+          "Violet Coat",
+          99
+        ],
+        [
+          "Skull Shirt",
+          95
+        ],
+        [
+          "Blue Hoodie",
+          95
+        ],
+        [
+          "Common Cozy",
+          92
+        ],
+        [
+          "Grey Coat",
+          91
+        ],
+        [
+          "Space Invaders Shirt",
+          91
+        ],
+        [
+          "Uncommon Cozy",
+          88
+        ],
+        [
+          "Red Coat",
+          86
+        ],
+        [
+          "Rust Hoodie",
+          84
+        ],
+        [
+          "Bow",
+          73
+        ],
+        [
+          "Suit Black Tie",
+          69
+        ],
+        [
+          "Grey Flannel",
+          68
+        ],
+        [
+          "Blue Flannel",
+          65
+        ],
+        [
+          "Brown Leather Coat",
+          62
+        ],
+        [
+          "no_shirt",
+          62
+        ],
+        [
+          "Rare Cozy",
+          61
+        ],
+        [
+          "Suit Blue Tie",
+          56
+        ],
+        [
+          "Suit Red Tie",
+          53
+        ],
+        [
+          "Black Leather Coat",
+          50
+        ],
+        [
+          "Red Flannel",
+          49
+        ],
+        [
+          "Epic Cozy",
+          45
+        ],
+        [
+          "Denim Coat",
+          38
+        ],
+        [
+          "Supreme Shirt",
+          26
+        ],
+        [
+          "Legendary Cozy",
+          15
+        ],
+        [
+          "Gold Chain",
+          13
+        ],
+        [
+          "Body Armor",
+          7
+        ],
+        [
+          "CEO",
+          6
+        ],
+        [
+          "Exotic Cozy",
+          5
+        ]
+      ],
+      "mouth": [
+        [
+          "Mouth",
+          881
+        ],
+        [
+          "Tounge",
+          363
+        ],
+        [
+          "Coffee Stained Teeth",
+          346
+        ],
+        [
+          "Smile",
+          345
+        ],
+        [
+          "Purple Bubble Gum",
+          216
+        ],
+        [
+          "Pink Bubble Gum",
+          200
+        ],
+        [
+          "Cigarette",
+          152
+        ],
+        [
+          "Wood Pipe",
+          150
+        ],
+        [
+          "Electric Cigarette",
+          146
+        ],
+        [
+          "Cigar",
+          145
+        ],
+        [
+          "Gold Grill",
+          66
+        ],
+        [
+          "Diamond Grill",
+          59
+        ]
+      ],
+      "head item": [
+        [
+          "No Head Item",
+          364
+        ],
+        [
+          "Orange Mohawk",
+          119
+        ],
+        [
+          "Brown Mohawk",
+          116
+        ],
+        [
+          "Red and White Headband",
+          114
+        ],
+        [
+          "Purple Mohawk",
+          110
+        ],
+        [
+          "Red Mohawk",
+          109
+        ],
+        [
+          "Green Baseball Cap",
+          102
+        ],
+        [
+          "Blue and White Head Band",
+          101
+        ],
+        [
+          "Purple Baseball Cap",
+          100
+        ],
+        [
+          "Durag",
+          99
+        ],
+        [
+          "Blonde Mohawk",
+          96
+        ],
+        [
+          "Red Baseball Cap",
+          96
+        ],
+        [
+          "Black Mohawk",
+          93
+        ],
+        [
+          "Blue Baseball Cap",
+          91
+        ],
+        [
+          "White Bowler Hat",
+          77
+        ],
+        [
+          "Brown Cowboy Hat",
+          74
+        ],
+        [
+          "Rust Beanie",
+          73
+        ],
+        [
+          "Violet Beanie",
+          71
+        ],
+        [
+          "Red Bandana Rambo",
+          70
+        ],
+        [
+          "Black Headphones",
+          68
+        ],
+        [
+          "Red Bandana",
+          68
+        ],
+        [
+          "Purple Bandana Rambo",
+          66
+        ],
+        [
+          "Purple Beanie",
+          64
+        ],
+        [
+          "Blue Bandana",
+          61
+        ],
+        [
+          "Bowler Hat",
+          58
+        ],
+        [
+          "Red Headphones",
+          57
+        ],
+        [
+          "Sky Blue Beanie",
+          55
+        ],
+        [
+          "Blue Bandana Rambo",
+          55
+        ],
+        [
+          "Black Cowboy Hat",
+          54
+        ],
+        [
+          "Black Beanie",
+          53
+        ],
+        [
+          "White Cowboy Hat",
+          51
+        ],
+        [
+          "Sombrero",
+          43
+        ],
+        [
+          "Propeller Hat",
+          41
+        ],
+        [
+          "Fez",
+          27
+        ],
+        [
+          "Gold Earring",
+          24
+        ],
+        [
+          "Shemagh",
+          20
+        ],
+        [
+          "Police Hat",
+          20
+        ],
+        [
+          "Crown",
+          20
+        ],
+        [
+          "Chef Hat",
+          19
+        ],
+        [
+          "Gold Durag",
+          19
+        ],
+        [
+          "Milkman Hat",
+          18
+        ],
+        [
+          "Shemagh White",
+          18
+        ],
+        [
+          "Detective Hat",
+          7
+        ],
+        [
+          "Green Beret",
+          4
+        ],
+        [
+          "Twetch Hat",
+          4
+        ]
+      ],
+      "eyes": [
+        [
+          "Right",
+          215
+        ],
+        [
+          "Big Sigh",
+          208
+        ],
+        [
+          "Eyes",
+          208
+        ],
+        [
+          "Sigh",
+          202
+        ],
+        [
+          "Down to the Right",
+          198
+        ],
+        [
+          "Left",
+          184
+        ],
+        [
+          "Down",
+          183
+        ],
+        [
+          "Squint",
+          183
+        ],
+        [
+          "Orange Sun Glasses",
+          124
+        ],
+        [
+          "Pink Vipers",
+          115
+        ],
+        [
+          "Green Vipers",
+          105
+        ],
+        [
+          "Glasses",
+          100
+        ],
+        [
+          "Yellow Sun Glasses",
+          100
+        ],
+        [
+          "Red Sun Glasses",
+          99
+        ],
+        [
+          "Pink Eye Squint",
+          99
+        ],
+        [
+          "Blue Vipers",
+          98
+        ],
+        [
+          "Red Vipers",
+          95
+        ],
+        [
+          "Purple Sunglasses",
+          93
+        ],
+        [
+          "VR Glasses",
+          69
+        ],
+        [
+          "Pearlescent Vipers",
+          61
+        ],
+        [
+          "Transition Glasses",
+          58
+        ],
+        [
+          "Cyclops Green",
+          30
+        ],
+        [
+          "Eye Patch Sight",
+          27
+        ],
+        [
+          "Gold Vipers",
+          24
+        ],
+        [
+          "Eye Patch Squint",
+          24
+        ],
+        [
+          "Eyepatch",
+          22
+        ],
+        [
+          "Blue Laser Eyes",
+          22
+        ],
+        [
+          "Black 3D Glasses",
+          21
+        ],
+        [
+          "Need Coffee",
+          20
+        ],
+        [
+          "Eye Patch Big Sigh Redt",
+          18
+        ],
+        [
+          "Laser Eyes",
+          17
+        ],
+        [
+          "White 3D Glasses",
+          16
+        ],
+        [
+          "Cyclops Red",
+          10
+        ],
+        [
+          "Frog Vision Goggles",
+          9
+        ],
+        [
+          "Detective Glasses",
+          7
+        ],
+        [
+          "Alien Eyes",
+          5
+        ]
+      ],
+      "item": [
+        [
+          "none",
+          2919
+        ],
+        [
+          "Staff",
+          54
+        ],
+        [
+          "AR 15",
+          52
+        ],
+        [
+          "Gold Bowie Knife",
+          44
+        ]
+      ]
+    },
+    "items": [
+      {
+        "outpoint": "8c574b70aefa071483988f0ef69a95886331e5a770bd2d7423f7f26d3db8e22a_86",
+        "num": "0842995:696:86",
+        "height": 960,
+        "name": "Pixel Foxes #1024175",
+        "mintNumber": "1024175",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "sky"
+          },
+          {
+            "name": "fox",
+            "value": "Black Fox"
+          },
+          {
+            "name": "body",
+            "value": "Suit Black Tie"
+          },
+          {
+            "name": "mouth",
+            "value": "Diamond Grill"
+          },
+          {
+            "name": "head item",
+            "value": "Purple Bandana Rambo"
+          },
+          {
+            "name": "eyes",
+            "value": "Red Vipers"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-77ac9fba6b.webp",
+        "thumb": "/collectibles/pixel-foxes-77ac9fba6b-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#6eccda",
+            "#8e03c7",
+            "#e14e44"
+          ],
+          "average": "#587083",
+          "luminance": 0.1543
+        }
+      },
+      {
+        "outpoint": "d8973067f6c4313ae4b344cac88138ee477c33c0fc316b0169231d3a4c104817_52",
+        "num": "0842994:2670:52",
+        "height": 960,
+        "name": "Pixel Foxes #1023341",
+        "mintNumber": "1023341",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "lime"
+          },
+          {
+            "name": "fox",
+            "value": "Taupe Fox"
+          },
+          {
+            "name": "body",
+            "value": "White Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Cigar"
+          },
+          {
+            "name": "head item",
+            "value": "No Head Item"
+          },
+          {
+            "name": "eyes",
+            "value": "Eyes"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-2973a81ff6.webp",
+        "thumb": "/collectibles/pixel-foxes-2973a81ff6-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#32d482",
+            "#61503c",
+            "#948879"
+          ],
+          "average": "#59a175",
+          "luminance": 0.2931
+        }
+      },
+      {
+        "outpoint": "af75e56f4560b3bb81a120505278b5bf8eb406874f42caf4ad946b47357c05b5_67",
+        "num": "0842994:2470:67",
+        "height": 960,
+        "name": "Pixel Foxes #1023156",
+        "mintNumber": "1023156",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "Pastel Deep Gold "
+          },
+          {
+            "name": "fox",
+            "value": "Taupe Fox"
+          },
+          {
+            "name": "body",
+            "value": "Epic Cozy"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "No Head Item"
+          },
+          {
+            "name": "eyes",
+            "value": "Eye Patch Sight"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-1d583cf385.webp",
+        "thumb": "/collectibles/pixel-foxes-1d583cf385-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#e4c668",
+            "#604f3d",
+            "#878782"
+          ],
+          "average": "#9a8959",
+          "luminance": 0.2587
+        }
+      },
+      {
+        "outpoint": "dfb01b2403db242706983763bc2e9a33ed64a0206ebd59c0bc49b5c12e478155_87",
+        "num": "0842994:2363:87",
+        "height": 960,
+        "name": "Pixel Foxes #1023076",
+        "mintNumber": "1023076",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "pond"
+          },
+          {
+            "name": "fox",
+            "value": "Night Fox"
+          },
+          {
+            "name": "body",
+            "value": "Blue Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "Blonde Mohawk"
+          },
+          {
+            "name": "eyes",
+            "value": "Gold Vipers"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-ae7fcc8b8b.webp",
+        "thumb": "/collectibles/pixel-foxes-ae7fcc8b8b-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#6698fd",
+            "#f19303",
+            "#2344d3"
+          ],
+          "average": "#7c89a9",
+          "luminance": 0.2538
+        }
+      },
+      {
+        "outpoint": "b2d6eb978518af67ea34acadb7eb9cc58d119710c8474b200e2b2ae91435e5f4_14",
+        "num": "0842994:2168:14",
+        "height": 960,
+        "name": "Pixel Foxes #1022803",
+        "mintNumber": "1022803",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "salmon"
+          },
+          {
+            "name": "fox",
+            "value": "Night Fox"
+          },
+          {
+            "name": "body",
+            "value": "no_shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "No Head Item"
+          },
+          {
+            "name": "eyes",
+            "value": "Pink Eye Squint"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-88550eac9b.webp",
+        "thumb": "/collectibles/pixel-foxes-88550eac9b-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#f87066",
+            "#f08e03",
+            "#0d0805"
+          ],
+          "average": "#dd835d",
+          "luminance": 0.328
+        }
+      },
+      {
+        "outpoint": "f07472934d4625fab18fefd9ca36c891c1d6d0efedb946c95344d3ac7ab82f81_2",
+        "num": "0842994:2060:2",
+        "height": 960,
+        "name": "Pixel Foxes #1022691",
+        "mintNumber": "1022691",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "pastel_red"
+          },
+          {
+            "name": "fox",
+            "value": "Ice Fox"
+          },
+          {
+            "name": "body",
+            "value": "White Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Cigar"
+          },
+          {
+            "name": "head item",
+            "value": "Red Bandana"
+          },
+          {
+            "name": "eyes",
+            "value": "Yellow Sun Glasses"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-5f0661b0b9.webp",
+        "thumb": "/collectibles/pixel-foxes-5f0661b0b9-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#aa3b3c",
+            "#dbf5f5",
+            "#9cdbdb"
+          ],
+          "average": "#986a66",
+          "luminance": 0.182
+        }
+      },
+      {
+        "outpoint": "252ed037cb15fda459829606bc1e7169dbcee61435d3736fdf6c0fc22dd1f16e_33",
+        "num": "0842994:1849:33",
+        "height": 960,
+        "name": "Pixel Foxes #1022522",
+        "mintNumber": "1022522",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "pastel_red"
+          },
+          {
+            "name": "fox",
+            "value": "Fish Fox"
+          },
+          {
+            "name": "body",
+            "value": "Brown Leather Coat"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "Shemagh"
+          },
+          {
+            "name": "eyes",
+            "value": "Eyes"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-366fcf6b24.webp",
+        "thumb": "/collectibles/pixel-foxes-366fcf6b24-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#ae403f",
+            "#84ebe4",
+            "#38a29b"
+          ],
+          "average": "#8f6d68",
+          "luminance": 0.18
+        }
+      },
+      {
+        "outpoint": "b0fe57a3f1d9df360f1785b31854b5e01a99907f1d0335a9a5ac73ca19776bf3_21",
+        "num": "0842994:179:21",
+        "height": 960,
+        "name": "Pixel Foxes #1021710",
+        "mintNumber": "1021710",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "lime"
+          },
+          {
+            "name": "fox",
+            "value": "Silver Fox"
+          },
+          {
+            "name": "body",
+            "value": "Common Cozy"
+          },
+          {
+            "name": "mouth",
+            "value": "Electric Cigarette"
+          },
+          {
+            "name": "head item",
+            "value": "Blue and White Head Band"
+          },
+          {
+            "name": "eyes",
+            "value": "Need Coffee"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-2543b2c357.webp",
+        "thumb": "/collectibles/pixel-foxes-2543b2c357-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#32d482",
+            "#08adfb",
+            "#15171b"
+          ],
+          "average": "#60ae8b",
+          "luminance": 0.3514
+        }
+      },
+      {
+        "outpoint": "81367d8eb25bfe743e0062ee810cf589d8f100822f7cdd53b39bbcf9e8fe61da_97",
+        "num": "0842993:2074:97",
+        "height": 960,
+        "name": "Pixel Foxes #1021586",
+        "mintNumber": "1021586",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "Pastel Sand "
+          },
+          {
+            "name": "fox",
+            "value": "Fish Fox"
+          },
+          {
+            "name": "body",
+            "value": "Yellow Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "Blue Bandana Rambo"
+          },
+          {
+            "name": "eyes",
+            "value": "Left"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-872c2dbe87.webp",
+        "thumb": "/collectibles/pixel-foxes-872c2dbe87-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#c7cfc0",
+            "#36a19b",
+            "#1005c8"
+          ],
+          "average": "#96a79b",
+          "luminance": 0.37
+        }
+      },
+      {
+        "outpoint": "1f3e90dc6183006aa9b1c2012fbffc89b6ac5b5b6af0fff9c5529f552f488ccf_99",
+        "num": "0842993:1972:99",
+        "height": 960,
+        "name": "Pixel Foxes #1021488",
+        "mintNumber": "1021488",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "pastel_red"
+          },
+          {
+            "name": "fox",
+            "value": "Night Fox"
+          },
+          {
+            "name": "body",
+            "value": "Red Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "Purple Beanie"
+          },
+          {
+            "name": "eyes",
+            "value": "Down"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-101288abfe.webp",
+        "thumb": "/collectibles/pixel-foxes-101288abfe-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#ab3f41",
+            "#f29005",
+            "#560586"
+          ],
+          "average": "#ab5958",
+          "luminance": 0.1666
+        }
+      },
+      {
+        "outpoint": "ac75ca5079ba68803736b96ced0af27821a39bd506b6109ceda76a6919cfca29_64",
+        "num": "0842993:473:64",
+        "height": 960,
+        "name": "Pixel Foxes #1020953",
+        "mintNumber": "1020953",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "Pastel Sand "
+          },
+          {
+            "name": "fox",
+            "value": "Grey Fox"
+          },
+          {
+            "name": "body",
+            "value": "Suit Black Tie"
+          },
+          {
+            "name": "mouth",
+            "value": "Purple Bubble Gum"
+          },
+          {
+            "name": "head item",
+            "value": "Violet Beanie"
+          },
+          {
+            "name": "eyes",
+            "value": "Transition Glasses"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-6d705c1433.webp",
+        "thumb": "/collectibles/pixel-foxes-6d705c1433-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#d8ccbe",
+            "#a30d93",
+            "#bd76f2"
+          ],
+          "average": "#9d858e",
+          "luminance": 0.2652
+        }
+      },
+      {
+        "outpoint": "aebb9e1c40fe080a91e32b715e0761b75e318b525559bb0004b1d39fcdd6bba9_9",
+        "num": "0842993:368:9",
+        "height": 960,
+        "name": "Pixel Foxes #1020798",
+        "mintNumber": "1020798",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "Pastel Sand "
+          },
+          {
+            "name": "fox",
+            "value": "Arctic Fox"
+          },
+          {
+            "name": "body",
+            "value": "Common Cozy"
+          },
+          {
+            "name": "mouth",
+            "value": "Cigar"
+          },
+          {
+            "name": "head item",
+            "value": "Green Baseball Cap"
+          },
+          {
+            "name": "eyes",
+            "value": "Right"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-51dde28cd5.webp",
+        "thumb": "/collectibles/pixel-foxes-51dde28cd5-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#d4c5b3",
+            "#066605",
+            "#31b53e"
+          ],
+          "average": "#a2a995",
+          "luminance": 0.3887
+        }
+      },
+      {
+        "outpoint": "66a60fc50e9e05064560bacb2a42bdf8e9db1a24861d68e42428cbaea9e2248b_18",
+        "num": "0842993:175:18",
+        "height": 960,
+        "name": "Pixel Foxes #1020607",
+        "mintNumber": "1020607",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "Thats probably Peach"
+          },
+          {
+            "name": "fox",
+            "value": "Black Fox"
+          },
+          {
+            "name": "body",
+            "value": "Orange Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Tounge"
+          },
+          {
+            "name": "head item",
+            "value": "Red Baseball Cap"
+          },
+          {
+            "name": "eyes",
+            "value": "Purple Sunglasses"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-716dd3d6c8.webp",
+        "thumb": "/collectibles/pixel-foxes-716dd3d6c8-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#f5895c",
+            "#d72326",
+            "#e6a71e"
+          ],
+          "average": "#a85a3c",
+          "luminance": 0.1602
+        }
+      },
+      {
+        "outpoint": "88e5e6ae2fe6dc63bfc1d654bd907c3a0893fdad1ff21a87ad007cea6107eaeb_79",
+        "num": "0842992:151:79",
+        "height": 960,
+        "name": "Pixel Foxes #1020468",
+        "mintNumber": "1020468",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "chad orange"
+          },
+          {
+            "name": "fox",
+            "value": "Night Fox"
+          },
+          {
+            "name": "body",
+            "value": "Purple Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Cigar"
+          },
+          {
+            "name": "head item",
+            "value": "Red and White Headband"
+          },
+          {
+            "name": "eyes",
+            "value": "Red Sun Glasses"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-7a9a2c16df.webp",
+        "thumb": "/collectibles/pixel-foxes-7a9a2c16df-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#f98631",
+            "#9e1914",
+            "#ac22f7"
+          ],
+          "average": "#c26f51",
+          "luminance": 0.2376
+        }
+      },
+      {
+        "outpoint": "896f17865ddb7cce1a8c25cf08c105707cfef8217c94cf8bf86d4094c9c1ec20_82",
+        "num": "0842990:1600:82",
+        "height": 960,
+        "name": "Pixel Foxes #1019770",
+        "mintNumber": "1019770",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "neon pink"
+          },
+          {
+            "name": "fox",
+            "value": "Grey Fox"
+          },
+          {
+            "name": "body",
+            "value": "Orange Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "Sky Blue Beanie"
+          },
+          {
+            "name": "eyes",
+            "value": "Purple Sunglasses"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-aa8860be8b.webp",
+        "thumb": "/collectibles/pixel-foxes-aa8860be8b-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#fc6f8d",
+            "#e7a81f",
+            "#8fb6a2"
+          ],
+          "average": "#be7d7c",
+          "luminance": 0.2751
+        }
+      },
+      {
+        "outpoint": "22abd3bce53176883f874cdab53eaefadc9a89d6e9014567f5c1ab0b1c9350e1_22",
+        "num": "0842990:1552:22",
+        "height": 960,
+        "name": "Pixel Foxes #1019610",
+        "mintNumber": "1019610",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "Twetch Deez"
+          },
+          {
+            "name": "fox",
+            "value": "Ice Fox"
+          },
+          {
+            "name": "body",
+            "value": "Purple Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "Green Baseball Cap"
+          },
+          {
+            "name": "eyes",
+            "value": "Blue Vipers"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-437188da01.webp",
+        "thumb": "/collectibles/pixel-foxes-437188da01-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#212c2d",
+            "#9423d4",
+            "#c4f6f7"
+          ],
+          "average": "#495a6a",
+          "luminance": 0.0967
+        }
+      },
+      {
+        "outpoint": "c2a87b07199aa0b2f416fe14aab6d20724b78de4dbca124248dbf2ec3abf555e_87",
+        "num": "0842735:312:87",
+        "height": 960,
+        "name": "Pixel Foxes #700807",
+        "mintNumber": "700807",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "Twetch Deez"
+          },
+          {
+            "name": "fox",
+            "value": "Night Fox"
+          },
+          {
+            "name": "body",
+            "value": "Blue Hoodie"
+          },
+          {
+            "name": "mouth",
+            "value": "Electric Cigarette"
+          },
+          {
+            "name": "head item",
+            "value": "Gold Earring"
+          },
+          {
+            "name": "eyes",
+            "value": "Glasses"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-484fb5e2e7.webp",
+        "thumb": "/collectibles/pixel-foxes-484fb5e2e7-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#ef8e03",
+            "#23242e",
+            "#050a8b"
+          ],
+          "average": "#564e4e",
+          "luminance": 0.0774
+        }
+      },
+      {
+        "outpoint": "14e2b6a4866266b78d2723579f7ad1806d063bc5d7791aec6c9e6784aa4c886c_48",
+        "num": "0842735:254:48",
+        "height": 960,
+        "name": "Pixel Foxes #700568",
+        "mintNumber": "700568",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "Pastel Persimmon "
+          },
+          {
+            "name": "fox",
+            "value": "Taupe Fox"
+          },
+          {
+            "name": "body",
+            "value": "Violet Coat"
+          },
+          {
+            "name": "mouth",
+            "value": "Cigar"
+          },
+          {
+            "name": "head item",
+            "value": "Red and White Headband"
+          },
+          {
+            "name": "eyes",
+            "value": "Need Coffee"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-de41cd3694.webp",
+        "thumb": "/collectibles/pixel-foxes-de41cd3694-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#ee9866",
+            "#ad075b",
+            "#5f4d3a"
+          ],
+          "average": "#ae705d",
+          "luminance": 0.217
+        }
+      },
+      {
+        "outpoint": "02c677bc55f8bb269068aaa2df71a35d01ad733031f3cfc7f0583656a643a1aa_71",
+        "num": "0842735:215:71",
+        "height": 960,
+        "name": "Pixel Foxes #700491",
+        "mintNumber": "700491",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "field of red"
+          },
+          {
+            "name": "fox",
+            "value": "Black Fox"
+          },
+          {
+            "name": "body",
+            "value": "Rust Hoodie"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "Red Bandana"
+          },
+          {
+            "name": "eyes",
+            "value": "Down"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-f22f71e2ff.webp",
+        "thumb": "/collectibles/pixel-foxes-f22f71e2ff-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#e97271",
+            "#8d3b02",
+            "#b4191c"
+          ],
+          "average": "#9d504b",
+          "luminance": 0.1346
+        }
+      },
+      {
+        "outpoint": "785302c8acc7fadb2eb399f3ecbf53df4054dc9b5c1e2fb78434bbd333e9f61b_2",
+        "num": "0842733:3708:2",
+        "height": 960,
+        "name": "Pixel Foxes #697314",
+        "mintNumber": "697314",
+        "rarityLabel": null,
+        "traits": [
+          {
+            "name": "background",
+            "value": "salmon"
+          },
+          {
+            "name": "fox",
+            "value": "Black Fox"
+          },
+          {
+            "name": "body",
+            "value": "Blue Shirt"
+          },
+          {
+            "name": "mouth",
+            "value": "Mouth"
+          },
+          {
+            "name": "head item",
+            "value": "Purple Mohawk"
+          },
+          {
+            "name": "eyes",
+            "value": "Down to the Right"
+          },
+          {
+            "name": "item",
+            "value": "none"
+          }
+        ],
+        "image": "/collectibles/pixel-foxes-28cd8782ba.webp",
+        "thumb": "/collectibles/pixel-foxes-28cd8782ba-thumb.webp",
+        "width": 960,
+        "palette": {
+          "stops": [
+            "#f87066",
+            "#2242d2",
+            "#3c3535"
+          ],
+          "average": "#965560",
+          "luminance": 0.1385
+        }
+      }
+    ]
+  }
+]

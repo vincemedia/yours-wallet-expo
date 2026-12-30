@@ -1,0 +1,25 @@
+# The name opens a profile. Its adjacent Message action opens that conversation.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: ".*DEMO.*Sample funds.*"
+- tapOn:
+    point: "31%,91%"
+- assertVisible: "Conversations"
+- assertVisible: ".*Followers.*"
+- tapOn: "New chat"
+- assertVisible: "Message Jeynik"
+- tapOn: "View Jeynik, .*"
+- tapOn: "Follow"
+- tapOn: "Back"
+- tapOn: "Discover"
+- tapOn: ".*1 Following.*"
+- tapOn: "Unfollow Jeynik"
+- assertVisible: "No collectors here yet."
+- tapOn: "People"
+- tapOn: "Message Jeynik"
+- assertVisible: "Message or /command"
+- tapOn: "Back"
+- assertVisible: "Find a collector"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

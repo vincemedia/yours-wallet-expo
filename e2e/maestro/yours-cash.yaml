@@ -1,0 +1,62 @@
+# Fresh demo. Verify the preview, settled balances, and receipt across two decks.
+appId: com.vincemedia.yourswallet
+---
+- tapOn:
+    point: "68%,91%"
+- assertVisible: ".*10,169.78"
+- assertVisible: ".*in coins.*in collectibles"
+- tapOn: "Toggle balance"
+- assertNotVisible: ".*10,169.78"
+- tapOn: "Toggle balance"
+- tapOn: "Swap"
+- assertVisible: ".*2140 FREE available"
+- tapOn: "Reverse assets"
+- tapOn: "Amount"
+- inputText: "1"
+- assertVisible: "Receive 18.57 FREE"
+- tapOn: ".*11.734 BSV available"
+- scrollUntilVisible:
+    element: "Review swap"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Review swap"
+- assertVisible: "(?s).*Swap 1 BSV for 18.57 FREE.*"
+- tapOn: "Confirm"
+- assertVisible: "Received 18.57 FREE"
+- tapOn: "Back"
+- assertVisible: ".*2,158.57 FREE.*"
+- assertVisible: ".*10.734 BSV.*"
+- tapOn: "Send"
+- tapOn: "FIRE"
+- tapOn: "Amount in FIRE"
+- inputText: "0.75"
+- assertVisible: "Enter a whole number of FIRE."
+- tapOn: "BSV"
+- tapOn: "Amount in BSV"
+- inputText: "50"
+- assertVisible: "Insufficient BSV balance."
+- eraseText
+- inputText: "0.1"
+- tapOn: "Recipient or sample handle"
+- inputText: "Trading"
+- tapOn: ".*10.734 BSV available"
+- scrollUntilVisible:
+    element: "Review send"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Review send"
+- assertVisible: "Send 0.1 BSV to Trading."
+- tapOn: "Confirm"
+- assertVisible: "Sent to Trading"
+- tapOn: "Back"
+- assertVisible: ".*10.634 BSV.*"
+- tapOn:
+    point: "86%,91%"
+- tapOn: "Trading deck"
+- assertVisible: "Open Trading deck box"
+- tapOn:
+    point: "68%,91%"
+- assertVisible: ".*0.5218 BSV.*"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

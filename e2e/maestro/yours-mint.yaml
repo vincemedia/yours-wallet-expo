@@ -1,0 +1,42 @@
+# Start at Collection in a fresh demo with the Expo developer overlay dismissed.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: ".*DEMO.*Sample funds.*"
+- tapOn:
+    point: "13%,91%"
+- tapOn: "Launchpad"
+- assertVisible: "257 left"
+- tapOn: "Mint a pack"
+- assertNotVisible: "Confirm demo action"
+- assertVisible: ".*11.734 BSV available"
+- tapOn: "One more"
+- assertVisible: "0.256 BSV"
+- tapOn: "One fewer"
+- tapOn: "Mint and open"
+- assertVisible: "Open pack"
+- tapOn: "Back"
+- assertVisible: "256 left"
+- tapOn: "Mint a pack"
+- assertVisible: ".*11.606 BSV available"
+- tapOn:
+    point: "50%,22%"
+- scrollUntilVisible:
+    element: "Open sealed pack.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Open sealed pack.*"
+- tapOn: "Open pack"
+- assertVisible: "(?i)card 1 of 10"
+- tapOn: "Next card"
+- assertVisible: "(?i)card 2 of 10"
+- tapOn: "See all cards"
+- assertVisible: "(?i)10 cards collected"
+- tapOn: "Done"
+- assertVisible: "256 left"
+- tapOn: "Mint a pack"
+- assertVisible: ".*11.606 BSV available"
+- tapOn:
+    point: "50%,22%"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

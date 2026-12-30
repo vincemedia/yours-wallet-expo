@@ -1,0 +1,39 @@
+# A draft and a cancelled review must leave the balance alone.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: ".*DEMO.*Sample funds.*"
+- tapOn:
+    point: "31%,91%"
+- tapOn: "People"
+- tapOn: "Find a collector"
+- inputText: "Jey"
+- tapOn: "Message Jeynik"
+- tapOn: "Message or /command"
+- inputText: "/ask 0.01"
+- tapOn: "Send message"
+- assertVisible: "Request 0.01 BSV · Jeynik."
+- tapOn: "Cancel"
+- tapOn: "Send message"
+- tapOn: "Confirm"
+- extendedWaitUntil:
+    visible: "Agreed. Deal settled."
+    timeout: 16000
+- assertVisible: "accepted"
+- tapOn:
+    point: "68%,91%"
+- assertVisible: ".*11.744 BSV.*"
+- tapOn:
+    point: "31%,91%"
+- tapOn: "Messages"
+- tapOn: "Jeynik, .*Agreed. Deal settled.*"
+- tapOn: "Message or /command"
+- inputText: "/pay 0.00000001"
+- tapOn: "Send message"
+- assertVisible: "Send 0.00000001 BSV · Jeynik."
+- tapOn: "Confirm"
+- assertVisible: "Sent 0.00000001 BSV"
+- tapOn: "Back"
+- assertVisible: "Jeynik, .*Sent 0.00000001 BSV.*"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

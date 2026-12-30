@@ -1,0 +1,33 @@
+# An empty portfolio is valid. Keep the chosen theme across demo decks.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: ".*3 packs.*"
+- tapOn:
+    point: "68%,91%"
+- tapOn: "Settings"
+- tapOn: ".*Light mode.*"
+- tapOn:
+    point: "86%,91%"
+- tapOn: "New deck"
+- tapOn: "Deck name"
+- inputText: "Empty"
+- tapOn:
+    text: "New deck"
+    index: 1
+- assertVisible: "Open Empty deck box"
+- tapOn: "Settings"
+- assertVisible: ".*Dark mode.*"
+- tapOn:
+    point: "13%,91%"
+- tapOn: ".*Blind swap.*"
+- assertVisible: "Collect a card before joining the swap pile."
+- tapOn: "Back"
+- tapOn: "Trades"
+- tapOn: ".*Propose a trade.*"
+- tapOn: "Find a collector"
+- inputText: "Jey"
+- tapOn: "Trade with Jeynik"
+- assertVisible: "Both sides need a different collectible available to trade."
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

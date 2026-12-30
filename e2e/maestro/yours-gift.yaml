@@ -1,0 +1,45 @@
+# The preview can be cancelled. Only a confirmed gift enters the receiving deck.
+appId: com.vincemedia.yourswallet
+---
+- tapOn: "Open album"
+- assertVisible: ".*HELD"
+- tapOn:
+    point: "24%,60%"
+- assertVisible: "Vapor Pepe"
+- scrollUntilVisible:
+    element: "Send"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Send"
+- tapOn: "Wrap as a gift"
+- tapOn: ".*Trading.*"
+- tapOn: "Review send"
+- assertVisible: "Sealed gift preview"
+- tapOn: "Cancel"
+- tapOn: "Review send"
+- assertVisible: "Review gift"
+- assertVisible: "Sealed gift preview"
+- tapOn: "Confirm"
+- assertVisible: "Sent to Trading"
+- tapOn:
+    point: "86%,91%"
+- tapOn: "Trading deck"
+- assertVisible: "Open Trading deck box"
+- tapOn:
+    point: "50%,91%"
+- tapOn: ".*2 packs.*"
+- swipe:
+    start: "35%,31%"
+    end: "45%,31%"
+    duration: 600
+- assertVisible: "Open pack"
+- swipe:
+    start: "31%,31%"
+    end: "76%,31%"
+    duration: 700
+- assertVisible: "Vapor Pepe"
+- tapOn: "Back"
+- assertVisible: ".*1 pack.*"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

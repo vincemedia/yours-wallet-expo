@@ -1,0 +1,22 @@
+# Opening details must preserve the browsing state of the parent page.
+appId: com.vincemedia.yourswallet
+---
+- tapOn:
+    point: "50%,91%"
+- tapOn: "Open album"
+- assertVisible: ".*HELD"
+- tapOn:
+    point: "24%,60%"
+- assertVisible: "Back"
+- tapOn: "Back"
+- assertVisible: ".*HELD"
+- assertNotVisible: "Open album"
+- tapOn:
+    point: "31%,91%"
+- tapOn: "People"
+- tapOn: "Message Jeynik"
+- assertVisible: "Message or /command"
+- tapOn: "Back"
+- assertVisible: "Find a collector"
+- tapOn:
+    point: "50%,91%"

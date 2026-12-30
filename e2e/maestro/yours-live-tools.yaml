@@ -1,0 +1,33 @@
+# Start on a dedicated, unlocked mainnet QA deck with its full history loaded.
+# Resets the display unit to Auto. No sends or recovery material.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: "MAINNET.*"
+- tapOn:
+    point: "68%,91%"
+- tapOn: "Portfolio"
+- tapOn: "7D"
+- assertVisible: ".*Spendable.*"
+- tapOn: "Auto"
+- tapOn: "Back"
+- tapOn: "Requests"
+- assertVisible: "Saved requests"
+- tapOn: "Back"
+- tapOn:
+    point: "50%,91%"
+- tapOn: ".*My collection.*"
+- tapOn: "Duplicates"
+- assertVisible: ".*Repeated edition.*"
+- tapOn: "Favorites"
+- tapOn: "Back"
+- tapOn:
+    point: "14%,91%"
+- tapOn: "Sales"
+- tapOn: "Wants"
+- assertVisible: ".*GorillaPool every three minutes.*"
+- tapOn: "Back"
+- tapOn:
+    point: "86%,91%"
+- tapOn: "Customize deck"
+- assertVisible: ".*recovery phrase.*"
+- tapOn: "Back"

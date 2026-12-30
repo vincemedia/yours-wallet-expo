@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:02,840
+[Ambient drum and bass]
+Your BSV. Your cards.
+
+2
+00:00:02,841 --> 00:00:07,101
+Yours Wallet brings Bitcoin SV and
+digital collectibles into one app.
+
+3
+00:00:07,102 --> 00:00:11,363
+Each wallet has its own deck,
+balance and collection.
+
+4
+00:00:11,364 --> 00:00:15,624
+In the demo, send 0.1 BSV from Flexfolio
+to Trading. Review and confirm.
+
+5
+00:00:15,625 --> 00:00:18,465
+Tap Trading to switch decks.
+
+6
+00:00:18,466 --> 00:00:22,726
+One payment, two receipts. Flexfolio sent
+0.1 BSV and Trading received it.
+
+7
+00:00:22,727 --> 00:00:26,988
+Flip through your album.
+Tap a card for a closer look.
+
+8
+00:00:26,989 --> 00:00:31,249
+Wrap a card as a gift for Trading.
+It arrives as a sealed pack.
+
+9
+00:00:31,250 --> 00:00:34,090
+[Music softens]
+What’s inside?
+
+10
+00:00:34,091 --> 00:00:36,931
+Drag across the seal to open the pack.
+
+11
+00:00:36,932 --> 00:00:39,772
+[Beat returns]
+The card is yours.
+
+12
+00:00:39,773 --> 00:00:42,613
+Browse sets in the Catalog.
+
+13
+00:00:42,614 --> 00:00:45,454
+Find a collector who has a card you want.
+
+14
+00:00:45,455 --> 00:00:48,294
+Talk trades in a demo chat.
+
+15
+00:00:48,295 --> 00:00:52,556
+Try the demo without funds
+or a recovery phrase.
+
+16
+00:00:52,557 --> 00:00:54,687
+Exit demo to create or restore a wallet.
+
+17
+00:00:54,688 --> 00:00:56,817
+Mainnet uses real BSV.
+Choose Testnet for practice.
+
+18
+00:00:56,818 --> 00:01:01,789
+Yours Wallet. Start with the demo.
+[Music fades]

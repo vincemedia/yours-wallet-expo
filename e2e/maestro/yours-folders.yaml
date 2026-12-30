@@ -1,0 +1,23 @@
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: ".*DEMO.*Sample funds.*"
+- tapOn:
+    point: "50%,91%"
+- tapOn: "New folder"
+- tapOn: "Folder name"
+- inputText: "Keepers"
+- tapOn: "Create folder"
+- tapOn: ".*Keepers.*"
+- tapOn: "Choose cards"
+- tapOn:
+    text: ".*Add to folder.*"
+    index: 0
+- assertVisible: "(?i).*in folder.*"
+- tapOn: "Settings"
+- tapOn: "Show as available for trade"
+- assertVisible: "Remove from trade showcase"
+- tapOn: "Cards"
+- assertVisible: "(?i).*1 card.*"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

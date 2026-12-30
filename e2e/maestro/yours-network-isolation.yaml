@@ -1,0 +1,34 @@
+# Dedicated two-wallet QA install. Start in Wallet 2 on Mainnet with activity.
+# The separate testnet Deck 1 must be empty. This flow never submits a payment.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: "MAINNET.*Wallet 2"
+- tapOn:
+    point: "68%,91%"
+- assertVisible: ".*0.00000035 BSV.*"
+- tapOn: "Toggle balance"
+- assertNotVisible: ".*0.00000035 BSV.*"
+- assertNotVisible: "(0|50) sats"
+- tapOn: "Toggle balance"
+- tapOn:
+    point: "86%,91%"
+- tapOn: "Deck 1 deck"
+- extendedWaitUntil:
+    visible: "TESTNET.*Deck 1"
+    timeout: 60000
+- tapOn:
+    point: "68%,91%"
+- assertVisible: "Get test coins.*"
+- assertVisible: "0 sats"
+- assertVisible: "No activity yet"
+- assertNotVisible: ".*0.00000035 BSV.*"
+- tapOn:
+    point: "86%,91%"
+- tapOn: "Wallet 2 deck"
+- extendedWaitUntil:
+    visible: "MAINNET.*Wallet 2"
+    timeout: 60000
+- tapOn:
+    point: "68%,91%"
+- assertNotVisible: "Get test coins.*"
+- assertVisible: ".*0.00000035 BSV.*"

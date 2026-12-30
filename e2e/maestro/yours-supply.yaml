@@ -1,0 +1,20 @@
+appId: com.vincemedia.yourswallet
+---
+- tapOn:
+    point: "13%,91%"
+- tapOn: "Search sets, cards and traits"
+- inputText: "Pixel Foxes"
+- tapOn: ".*Floor 0.00042 BSV.*"
+- assertVisible: "7 of 1,000,000 collected"
+- tapOn: "Missing"
+- assertNotVisible: "Fill .*listed gaps.*"
+- tapOn: "Binder"
+- scrollUntilVisible:
+    element: "Open album"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Open album"
+- assertVisible: "0 / 9 HELD"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

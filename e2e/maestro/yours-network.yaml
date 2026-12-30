@@ -1,0 +1,26 @@
+# Fresh demo, normal build, no network override or developer overlays.
+# Stop at each restore form without entering credentials. Leave Mainnet selected.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: ".*DEMO.*Sample funds.*"
+- tapOn: "Exit demo.*"
+- assertVisible: "Mainnet uses real BSV.*"
+- tapOn: "Restore a wallet"
+- assertVisible: "Recovery phrase or key.*"
+- assertVisible: "Scan backup shares.*"
+- tapOn: "Import from Yours extension.*"
+- assertVisible: "(?i)mainnet"
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "Testnet"
+- assertVisible: "Testnet uses practice coins.*"
+- tapOn: "Restore a wallet"
+- assertVisible: "Recovery phrase or key.*"
+- assertVisible: "Scan backup shares.*"
+- tapOn: "Import from Yours extension.*"
+- assertVisible: "(?i)testnet"
+- tapOn: "Back"
+- tapOn: "Back"
+- tapOn: "Mainnet"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

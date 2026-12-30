@@ -1,0 +1,7 @@
+appId: com.vincemedia.yourswallet
+---
+# The address bar is a controlled input. Maestro's keystrokes do not stay in
+# the field, so Enter submits nothing and the host is never visible.
+# yours-wallet://e2e calls the same tab opener as an http link, and only the
+# loopback fixture origin is accepted.
+- openLink: ${'yours-wallet://e2e?url=' + encodeURIComponent(TARGET_URL)}

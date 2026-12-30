@@ -1,0 +1,15 @@
+appId: com.vincemedia.yourswallet
+---
+- tapOn:
+    point: "50%,91%"
+- swipe:
+    start: "86%,68%"
+    end: "15%,68%"
+    duration: 750
+- assertVisible: ".*HELD"
+- swipe:
+    start: "15%,68%"
+    end: "86%,68%"
+    duration: 750
+- assertVisible: "Open album"
+- runFlow: yours-back.yaml

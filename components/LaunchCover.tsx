@@ -1,0 +1,99 @@
+import React, { useEffect, useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import Animated, {
+  Easing,
+  runOnJS,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming
+} from 'react-native-reanimated'
+import { Bamboo } from '@/components/yours/Bamboo'
+import * as SplashScreen from 'expo-splash-screen'
+import { observer } from 'mobx-react-lite'
+import securityStore from '@/stores/securityStore'
+import launchStore from '@/stores/launchStore'
+
+// Kept up until this cover has drawn the same picture, so the hand-over can't be seen
+SplashScreen.preventAutoHideAsync().catch(() => {})
+SplashScreen.setOptions({ duration: 0, fade: false })
+
+/** Long enough that the logo reads as a moment, not a flicker; short enough never to be in the way */
+const MIN_MS = 600
+/** Ready or not (the lock aside), the browser shows after this */
+const MAX_MS = 4000
+
+/**
+ * The launch: the native splash's logo, taken over here and growing and retracting while the browser gets
+ * ready (its tabs restored and the browser drawn) and, with App lock on, until it is unlocked, so nothing private shows
+ * first. Then the logo fades and shrinks a little, the background fades, and the interface comes in
+ * staggered (components/LaunchReveal). With Reduce motion the logo holds still.
+ */
+export const LaunchCover = observer(function LaunchCover() {
+  const reduced = useReducedMotion()
+  const [gone, setGone] = useState(false)
+  const [minPassed, setMinPassed] = useState(false)
+  const [maxPassed, setMaxPassed] = useState(false)
+
+  const logo = useSharedValue(1)
+  const backdrop = useSharedValue(1)
+
+  useEffect(() => {
+    const min = setTimeout(() => setMinPassed(true), MIN_MS)
+    const max = setTimeout(() => setMaxPassed(true), MAX_MS)
+    return () => {
+      clearTimeout(min)
+      clearTimeout(max)
+    }
+  }, [])
+
+  // With App lock on, the logo stays behind the fingerprint prompt. If the prompt is dismissed (or
+  // never comes), the lock screen underneath takes over, with its own Unlock button: it guards what
+  // shows, so the logo mustn't sit on top of it.
+  const [sawPrompt, setSawPrompt] = useState(false)
+  if (securityStore.authInFlight && !sawPrompt) setSawPrompt(true)
+  const lockSettled = !securityStore.locked || (!securityStore.authInFlight && (sawPrompt || maxPassed))
+  const ready = securityStore.loaded && lockSettled && minPassed && (launchStore.browserReady || maxPassed)
+  useEffect(() => {
+    if (!ready) return
+    logo.value = withTiming(0, { duration: 220, easing: Easing.in(Easing.quad) })
+    // the interface starts coming in as the background goes
+    backdrop.value = withDelay(
+      160,
+      withTiming(0, { duration: 280, easing: Easing.out(Easing.quad) }, finished => {
+        if (finished) runOnJS(setGone)(true)
+      })
+    )
+    const timer = setTimeout(() => launchStore.reveal(), 160)
+    return () => clearTimeout(timer)
+  }, [ready, logo, backdrop])
+
+  const logoStyle = useAnimatedStyle(() => ({
+    opacity: logo.value,
+    transform: [{ scale: reduced ? 1 : 0.92 + logo.value * 0.08 }]
+  }))
+  const backdropStyle = useAnimatedStyle(() => ({ opacity: backdrop.value }))
+
+  if (gone) return null
+  return (
+    <Animated.View
+      pointerEvents={ready ? 'none' : 'auto'}
+      style={[StyleSheet.absoluteFill, styles.cover, { backgroundColor: '#010101' }, backdropStyle]}
+      // the native splash goes once this has drawn the same logo in the same place
+      onLayout={() => SplashScreen.hideAsync().catch(() => {})}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+    >
+      <View style={styles.centre}>
+        <Animated.View style={logoStyle}><Bamboo animate /></Animated.View>
+      </View>
+    </Animated.View>
+  )
+})
+
+const styles = StyleSheet.create({
+  // above everything, the lock screen included: it is the first thing seen
+  cover: { zIndex: 1000, elevation: 1000 },
+  centre: { flex: 1, alignItems: 'center', justifyContent: 'center' }
+})

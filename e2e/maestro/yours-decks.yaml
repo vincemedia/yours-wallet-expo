@@ -1,0 +1,23 @@
+# Begin on the fresh Flexfolio demo collection.
+appId: com.vincemedia.yourswallet
+---
+- tapOn:
+    point: "86%,91%"
+- assertVisible: "Open Flexfolio deck box"
+- assertNotVisible: "Switch"
+- tapOn: "Open Flexfolio deck box"
+- tapOn: "View cards"
+- assertVisible: "Next collectible"
+- tapOn: "Next collectible"
+- assertVisible: ".*2 of 23.*"
+- tapOn: "Close inspection"
+- tapOn: "Trading deck"
+- assertVisible: "Open Trading deck box"
+- tapOn: "Watch List deck"
+- assertVisible: "Open Watch List deck box"
+- tapOn: "Flexfolio deck"
+- assertVisible: "Open Flexfolio deck box"
+- tapOn: "Expand deck box"
+- tapOn: "Deck finish"
+- tapOn: "Metallic"
+- tapOn: "Close inspection"

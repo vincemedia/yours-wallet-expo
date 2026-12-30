@@ -1,0 +1,41 @@
+# Demo only. End by discarding the sample transaction.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: ".*DEMO.*Sample funds.*"
+- tapOn:
+    point: "13%,91%"
+- tapOn: ".*Blind swap.*"
+- scrollUntilVisible:
+    element: "Blind swap · .*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Blind swap · .*"
+- tapOn: "Confirm"
+- assertVisible: "Inspect card"
+- tapOn: "Inspect card"
+- assertVisible: "Back"
+- tapOn: "Back"
+- assertVisible: "Swap again"
+- tapOn: "Back"
+# Scroll the first collection clear of the floating navigation on smaller screens.
+- swipe:
+    start: "52%,77%"
+    end: "52%,54%"
+    duration: 850
+- waitForAnimationToEnd
+- tapOn: ".*Floor 2.4 BSV.*"
+- tapOn: "Binder"
+- tapOn: "Market"
+- tapOn: "About"
+- tapOn: "Back"
+# Back restores the scrolled Catalog. Bring the mode selector below the header.
+- scrollUntilVisible:
+    element: "Marketplace"
+    direction: UP
+- waitForAnimationToEnd
+- tapOn: "Marketplace"
+- tapOn: "Offers received"
+- assertVisible: "Select all"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

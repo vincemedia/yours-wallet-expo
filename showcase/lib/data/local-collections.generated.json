@@ -1,0 +1,1381 @@
+[
+  {
+    "slug": "counterfeit-rares",
+    "outpoint": "local:counterfeit-rares",
+    "name": "Counterfeit Rares",
+    "description": "The Copédex, the encyclopepedia of Counterfeit Rare Pepe trading cards, plus the lifetime membership cards of the club that keeps it. Every one counterfeit, every one serialised, none of them sanctioned by anybody.",
+    "app": "Rare Pepe Club",
+    "cover": {
+      "image": "/collectibles/counterfeit-rares-cover.webp",
+      "thumb": "/collectibles/counterfeit-rares-cover-thumb.webp",
+      "width": 465,
+      "height": 600
+    },
+    "coverHash": "e67f486983bf47d6",
+    "royalties": null,
+    "palette": {
+      "stops": [
+        "#b55acc",
+        "#7493a0",
+        "#5e5370"
+      ],
+      "average": "#856c94",
+      "luminance": 0.1797
+    },
+    "distinctArtwork": 25,
+    "items": [
+      {
+        "outpoint": "local:counterfeit-rares:vapor-pepe",
+        "num": null,
+        "height": 600,
+        "mintNumber": "1",
+        "name": "Vapor Pepe",
+        "serial": "3213121",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://copedex.com",
+        "attained": "2025-10-24",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Membership",
+            "value": "Lifetime"
+          },
+          {
+            "name": "Domain",
+            "value": "rarepepe.club"
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-vapor-pepe.webp",
+        "thumb": "/collectibles/counterfeit-rares-vapor-pepe-thumb.webp",
+        "width": 465,
+        "palette": {
+          "stops": [
+            "#b55acc",
+            "#7493a0",
+            "#5e5370"
+          ],
+          "average": "#856c94",
+          "luminance": 0.1797
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:green-herring",
+        "num": null,
+        "height": 600,
+        "mintNumber": "2",
+        "name": "Green Herring",
+        "serial": "3213122",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://copedex.com",
+        "attained": "2025-10-24",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Membership",
+            "value": "Lifetime"
+          },
+          {
+            "name": "Domain",
+            "value": "rarepepe.club"
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-green-herring.webp",
+        "thumb": "/collectibles/counterfeit-rares-green-herring-thumb.webp",
+        "width": 465,
+        "palette": {
+          "stops": [
+            "#efc707",
+            "#927307",
+            "#2e8014"
+          ],
+          "average": "#76750b",
+          "luminance": 0.1674
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:cypher-pepe-2028",
+        "num": null,
+        "height": 600,
+        "mintNumber": "3",
+        "name": "Cypher Pepe 2028",
+        "serial": "3213123",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://copedex.com",
+        "attained": "2025-10-24",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Membership",
+            "value": "Lifetime"
+          },
+          {
+            "name": "Domain",
+            "value": "rarepepe.club"
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-cypher-pepe-2028.webp",
+        "thumb": "/collectibles/counterfeit-rares-cypher-pepe-2028-thumb.webp",
+        "width": 465,
+        "palette": {
+          "stops": [
+            "#2e2c70",
+            "#4931a0",
+            "#5c590f"
+          ],
+          "average": "#403c50",
+          "luminance": 0.0451
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:coomedian",
+        "num": null,
+        "height": 600,
+        "mintNumber": "4",
+        "name": "Coomedian",
+        "serial": "3213124",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://copedex.com",
+        "attained": "2025-10-24",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Membership",
+            "value": "Lifetime"
+          },
+          {
+            "name": "Domain",
+            "value": "rarepepe.club"
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-coomedian.webp",
+        "thumb": "/collectibles/counterfeit-rares-coomedian-thumb.webp",
+        "width": 465,
+        "palette": {
+          "stops": [
+            "#40441b",
+            "#121504",
+            "#f1f0ed"
+          ],
+          "average": "#8d8c7d",
+          "luminance": 0.2637
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:pepe-homo",
+        "num": null,
+        "height": 600,
+        "mintNumber": "5",
+        "name": "Pepe Homo",
+        "serial": "3213125",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://copedex.com",
+        "attained": "2025-10-24",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Membership",
+            "value": "Lifetime"
+          },
+          {
+            "name": "Domain",
+            "value": "rarepepe.club"
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-pepe-homo.webp",
+        "thumb": "/collectibles/counterfeit-rares-pepe-homo-thumb.webp",
+        "width": 465,
+        "palette": {
+          "stops": [
+            "#4f4d22",
+            "#291916",
+            "#6c6352"
+          ],
+          "average": "#534938",
+          "luminance": 0.0659
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:peputervision",
+        "num": null,
+        "height": 1200,
+        "mintNumber": "6",
+        "name": "PEPUTERVISION",
+        "serial": "3213126",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-25",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "visionary"
+          },
+          {
+            "name": "Ability",
+            "value": "Look through your opponents deck. Now do the right thing."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Computer vision technology",
+              "description": "\"Don't be evil\" is a phrase used in Poople's corporate code of kek, which it also formerly preceded as a motto."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-peputervision.webp",
+        "thumb": "/collectibles/counterfeit-rares-peputervision-thumb.webp",
+        "width": 857,
+        "palette": {
+          "stops": [
+            "#a6a28d",
+            "#2eb326",
+            "#7c7d66"
+          ],
+          "average": "#919c8b",
+          "luminance": 0.3229
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:romanpepetrade",
+        "num": null,
+        "height": 800,
+        "mintNumber": "7",
+        "name": "ROMANPEPETRADE",
+        "serial": "3213127",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-26",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "SENATUS POPULUSQUE ROMANUS"
+          },
+          {
+            "name": "Element",
+            "value": "Barter"
+          },
+          {
+            "name": "Ability",
+            "value": "Play Roman Pepe Trade to counter xenophobia and maximalism, allowing greater transaction volume at lower fees for you and your opponent."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Roman pepper trade",
+              "description": ""
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-romanpepetrade.webp",
+        "thumb": "/collectibles/counterfeit-rares-romanpepetrade-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#c3b523",
+            "#99a690",
+            "#545e38"
+          ],
+          "average": "#97997d",
+          "luminance": 0.3158
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:theoryofpepe",
+        "num": null,
+        "height": 800,
+        "mintNumber": "8",
+        "name": "THEORYOFPEPE",
+        "serial": "3213128",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-26",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "0 Sat"
+          },
+          {
+            "name": "Element",
+            "value": "Satoshi"
+          },
+          {
+            "name": "Ability",
+            "value": "What most people don't seem to understand is that Theory of Bitcoin can be plaid as an input to another transaction."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Theory of bitcoin, interview series",
+              "description": "sCrypt is a high-level smart contract language for Bitcoin SV. Bitcoin supports smart contracts with its Forth-like stack-based Script language, but writing smart contracts in native Script is cumbersome and error-prone."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-theoryofpepe.webp",
+        "thumb": "/collectibles/counterfeit-rares-theoryofpepe-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#0c3db9",
+            "#b8bdc2",
+            "#555e47"
+          ],
+          "average": "#8e9293",
+          "luminance": 0.2904
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:iverkektin",
+        "num": null,
+        "height": 800,
+        "mintNumber": "9",
+        "name": "IVERKEKTIN",
+        "serial": "3213129",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-26",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "R0 5.7"
+          },
+          {
+            "name": "Element",
+            "value": "paste"
+          },
+          {
+            "name": "Ability",
+            "value": "Play Iverkektin to treat target horse or human against worms or river blindness. Shuffle 1.87 Iverkektin cards into your opponents deck."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Ivermectin, horse paste",
+              "description": ""
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 100
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-iverkektin.webp",
+        "thumb": "/collectibles/counterfeit-rares-iverkektin-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#517516",
+            "#e3e0da",
+            "#dbce1c"
+          ],
+          "average": "#aba78e",
+          "luminance": 0.3896
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:bostonpepenamics",
+        "num": null,
+        "height": 800,
+        "mintNumber": "10",
+        "name": "BOSTONPEPENAMICS",
+        "serial": "3213130",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-26",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Superhuman"
+          },
+          {
+            "name": "Element",
+            "value": "DARPA"
+          },
+          {
+            "name": "Ability",
+            "value": "When Boston Pepenamics comes into play all non-Chinese players make a DC16 employment check. +3 productivity and -3 cost for human opponent."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Boston dynamics, robots controlled by bitcoin",
+              "description": "You’re Fired!"
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-bostonpepenamics.webp",
+        "thumb": "/collectibles/counterfeit-rares-bostonpepenamics-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#345476",
+            "#485726",
+            "#e9e8e0"
+          ],
+          "average": "#898e88",
+          "luminance": 0.2693
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:bukelecash",
+        "num": null,
+        "height": 1200,
+        "mintNumber": "11",
+        "name": "BUKELECASH",
+        "serial": "3213131",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2024-01-15",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Legendary"
+          },
+          {
+            "name": "Element",
+            "value": "Money"
+          },
+          {
+            "name": "Attack",
+            "value": 8
+          },
+          {
+            "name": "Defence",
+            "value": 6
+          },
+          {
+            "name": "Ability",
+            "value": "Generate infinite wealth through meme magic"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Finance Meme Crypto",
+              "description": "When the market crashes, BUKELECASH rises from the ashes like a phoenix made of pure profit."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-bukelecash.webp",
+        "thumb": "/collectibles/counterfeit-rares-bukelecash-thumb.webp",
+        "width": 857,
+        "palette": {
+          "stops": [
+            "#d8bd69",
+            "#e3e2da",
+            "#3857b3"
+          ],
+          "average": "#969184",
+          "luminance": 0.2903
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:spvpepe",
+        "num": null,
+        "height": 800,
+        "mintNumber": "12",
+        "name": "SPVPEPE",
+        "serial": "3213132",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2024-01-16",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Epic"
+          },
+          {
+            "name": "Element",
+            "value": "Logic"
+          },
+          {
+            "name": "Attack",
+            "value": 5
+          },
+          {
+            "name": "Defence",
+            "value": 9
+          },
+          {
+            "name": "Ability",
+            "value": "Verify the authenticity of any Pepe instantly"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Verification Tech Meme",
+              "description": "In a world of fake Pepes, only the true verification master can separate the wheat from the chaff."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-spvpepe.webp",
+        "thumb": "/collectibles/counterfeit-rares-spvpepe-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#3a4e54",
+            "#47730a",
+            "#e8e8e1"
+          ],
+          "average": "#7a847c",
+          "luminance": 0.2254
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:astropepe",
+        "num": null,
+        "height": 1200,
+        "mintNumber": "13",
+        "name": "ASTROPEPE",
+        "serial": "3213133",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2024-01-17",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Mythic"
+          },
+          {
+            "name": "Element",
+            "value": "Cosmic"
+          },
+          {
+            "name": "Attack",
+            "value": 7
+          },
+          {
+            "name": "Defence",
+            "value": 7
+          },
+          {
+            "name": "Ability",
+            "value": "Harness the power of cosmic memes"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Space Ancient Wisdom",
+              "description": "From the depths of space comes wisdom older than the internet itself."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-astropepe.webp",
+        "thumb": "/collectibles/counterfeit-rares-astropepe-thumb.webp",
+        "width": 857,
+        "palette": {
+          "stops": [
+            "#84752e",
+            "#473f29",
+            "#b6b3a4"
+          ],
+          "average": "#807b6b",
+          "luminance": 0.2015
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:metakek",
+        "num": null,
+        "height": 1120,
+        "mintNumber": "14",
+        "name": "METAKEK",
+        "serial": "3213134",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2024-01-18",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Rare"
+          },
+          {
+            "name": "Element",
+            "value": "Meta"
+          },
+          {
+            "name": "Attack",
+            "value": 6
+          },
+          {
+            "name": "Defence",
+            "value": 4
+          },
+          {
+            "name": "Ability",
+            "value": "Break the fourth wall of meme reality"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Meta Humor Philosophy",
+              "description": "When memes become aware of themselves, chaos and enlightenment dance together."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-metakek.webp",
+        "thumb": "/collectibles/counterfeit-rares-metakek-thumb.webp",
+        "width": 800,
+        "palette": {
+          "stops": [
+            "#2e6f7a",
+            "#548e36",
+            "#0c181f"
+          ],
+          "average": "#69837b",
+          "luminance": 0.211
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:keklotus",
+        "num": null,
+        "height": 800,
+        "mintNumber": "15",
+        "name": "KEKLOTUS",
+        "serial": "3213135",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2024-01-19",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Epic"
+          },
+          {
+            "name": "Element",
+            "value": "Zen"
+          },
+          {
+            "name": "Attack",
+            "value": 4
+          },
+          {
+            "name": "Defence",
+            "value": 8
+          },
+          {
+            "name": "Ability",
+            "value": "Achieve meme enlightenment through laughter"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Zen Buddhism Humor",
+              "description": "In the garden of internet culture, the KEK lotus blooms with pure comedic energy."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-keklotus.webp",
+        "thumb": "/collectibles/counterfeit-rares-keklotus-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#3e6a1a",
+            "#b7b756",
+            "#7b774b"
+          ],
+          "average": "#888f68",
+          "luminance": 0.2635
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:pepepaycheck",
+        "num": null,
+        "height": 800,
+        "mintNumber": "16",
+        "name": "PEPEPAYCHECK",
+        "serial": "3213136",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2024-01-20",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Common"
+          },
+          {
+            "name": "Element",
+            "value": "Work"
+          },
+          {
+            "name": "Attack",
+            "value": 3
+          },
+          {
+            "name": "Defence",
+            "value": 5
+          },
+          {
+            "name": "Ability",
+            "value": "Turn memes into steady income"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Work Life Finance",
+              "description": "Even Pepe needs to pay the bills. The grind never stops, not even for meme royalty."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-pepepaycheck.webp",
+        "thumb": "/collectibles/counterfeit-rares-pepepaycheck-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#546438",
+            "#ebeae5",
+            "#8a8d77"
+          ],
+          "average": "#999d8e",
+          "luminance": 0.3338
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:boredpepeyatclub",
+        "num": null,
+        "height": 1200,
+        "mintNumber": "17",
+        "name": "BOREDPEPEYATCLUB",
+        "serial": "3213137",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2024-01-21",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Legendary"
+          },
+          {
+            "name": "Element",
+            "value": "Social"
+          },
+          {
+            "name": "Attack",
+            "value": 9
+          },
+          {
+            "name": "Defence",
+            "value": 3
+          },
+          {
+            "name": "Ability",
+            "value": "Exclusive access to elite meme circles"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Elite Social Status",
+              "description": "When you're part of the most exclusive club in meme history, boredom becomes a luxury."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-boredpepeyatclub.webp",
+        "thumb": "/collectibles/counterfeit-rares-boredpepeyatclub-thumb.webp",
+        "width": 857,
+        "palette": {
+          "stops": [
+            "#3c7410",
+            "#e6e5df",
+            "#41443c"
+          ],
+          "average": "#78846e",
+          "luminance": 0.2189
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:kektopunks",
+        "num": null,
+        "height": 800,
+        "mintNumber": "18",
+        "name": "KEKTOPUNKS",
+        "serial": "3213138",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2024-01-22",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Rare"
+          },
+          {
+            "name": "Element",
+            "value": "Rebellion"
+          },
+          {
+            "name": "Attack",
+            "value": 5
+          },
+          {
+            "name": "Defence",
+            "value": 6
+          },
+          {
+            "name": "Ability",
+            "value": "Rebel against mainstream meme culture"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Punk Rebellion Counter-culture",
+              "description": "Not all heroes wear capes. Some wear pixelated accessories and fight the system with laughter."
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-kektopunks.webp",
+        "thumb": "/collectibles/counterfeit-rares-kektopunks-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#7fa2ac",
+            "#688260",
+            "#0862f2"
+          ],
+          "average": "#7b8c87",
+          "luminance": 0.2527
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:peperollups",
+        "num": null,
+        "height": 800,
+        "mintNumber": "19",
+        "name": "PEPEROLLUPS",
+        "serial": "3213139",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-29",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "3 years of development time"
+          },
+          {
+            "name": "Element",
+            "value": "Rizla"
+          },
+          {
+            "name": "Ability",
+            "value": "Roll a a D10. On 6-10, introduce scalability to every other chain than Pepethereum. On 1-5, use PepePlasmaCash to increase someone's balance without their consent."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Rollups ethereal layer 2 technology",
+              "description": ""
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-peperollups.webp",
+        "thumb": "/collectibles/counterfeit-rares-peperollups-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#3d610d",
+            "#101607",
+            "#676e5a"
+          ],
+          "average": "#768062",
+          "luminance": 0.206
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:kekashi69",
+        "num": null,
+        "height": 800,
+        "mintNumber": "20",
+        "name": "KEKASHI69",
+        "serial": "3213140",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-30",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "1469"
+          },
+          {
+            "name": "Element",
+            "value": "🦈"
+          },
+          {
+            "name": "Ability",
+            "value": "Keep on throwin' that PepeCash, yeah, yeah, yeah, yeah. 2140 BTC burned to fund that stash, yeah, yeah, yeah, yeah."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Tekashi69",
+              "description": ""
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-kekashi69.webp",
+        "thumb": "/collectibles/counterfeit-rares-kekashi69-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#465111",
+            "#87543c",
+            "#365288"
+          ],
+          "average": "#7c7b71",
+          "luminance": 0.1999
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:softpepe",
+        "num": null,
+        "height": 800,
+        "mintNumber": "21",
+        "name": "SOFTPEPE",
+        "serial": "3213141",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-30",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "001 PepeRock"
+          },
+          {
+            "name": "Element",
+            "value": "PIP148"
+          },
+          {
+            "name": "Ability",
+            "value": "Target player defines \"economic majority”. When User Activated Soft Pepe comes into play \"economic majority\" may choose the type of stone the protocol is set in."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "User activated soft fork, social engineering, coup, boycott",
+              "description": ""
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-softpepe.webp",
+        "thumb": "/collectibles/counterfeit-rares-softpepe-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#635530",
+            "#2e5380",
+            "#e3e3de"
+          ],
+          "average": "#888982",
+          "luminance": 0.2529
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:peperock",
+        "num": null,
+        "height": 800,
+        "mintNumber": "22",
+        "name": "PEPEROCK",
+        "serial": "3213142",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-09-30",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "150 PepeGlass / 30000 PepeSand"
+          },
+          {
+            "name": "Element",
+            "value": "Virgin"
+          },
+          {
+            "name": "Ability",
+            "value": "Launched in 2021, PepeRock™ was one ofthe first crypto collectible NFT-typeprojects on Pepethereum™PepeRock™ hard counters PepeScissors™"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Rock nft, expensive nft that looks ugly and like a rock",
+              "description": ""
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 100
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-peperock.webp",
+        "thumb": "/collectibles/counterfeit-rares-peperock-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#427709",
+            "#404c2e",
+            "#e4e4de"
+          ],
+          "average": "#717d60",
+          "luminance": 0.1937
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:pudgypepe",
+        "num": null,
+        "height": 800,
+        "mintNumber": "23",
+        "name": "PUDGYPEPE",
+        "serial": "3213143",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-10-01",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Phat"
+          },
+          {
+            "name": "Element",
+            "value": "XXL"
+          },
+          {
+            "name": "Ability",
+            "value": "Swedish Fish eating contest winner\\-d $SUSHI whale. Short Litecoin. Increase your opponent's Cholesterol by 10%."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Pudgy penguins, cute nuts",
+              "description": ""
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-pudgypepe.webp",
+        "thumb": "/collectibles/counterfeit-rares-pudgypepe-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#09272c",
+            "#0745ea",
+            "#446b37"
+          ],
+          "average": "#6c8081",
+          "luminance": 0.2066
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:danklootforpepe",
+        "num": null,
+        "height": 800,
+        "mintNumber": "24",
+        "name": "DANKLOOTFORPEPE",
+        "serial": "3213144",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-10-01",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "‘’"
+          },
+          {
+            "name": "Ability",
+            "value": "Dank Loot is pepe gear generated and stored on chain. Rareness, stats, images, and other functionality are intentionally omitted for others to interpret. Use Dank Loot to flex any way you want."
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "Invisible assets, dream world assets",
+              "description": "Nakamoto Card 1B Gold-Plated Fine Silver Casascius Round Lambo 690000 PepeCash Rhodium Ring Rare Feels"
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-danklootforpepe.webp",
+        "thumb": "/collectibles/counterfeit-rares-danklootforpepe-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#fafafa",
+            "#030303",
+            "#313131"
+          ],
+          "average": "#616161",
+          "luminance": 0.1198
+        }
+      },
+      {
+        "outpoint": "local:counterfeit-rares:debtceilingpepe",
+        "num": null,
+        "height": 800,
+        "mintNumber": "25",
+        "name": "DEBTCEILINGPEPE",
+        "serial": "3213145",
+        "issuer": "Counterfeit Rares",
+        "venue": "Rare Pepe Club",
+        "contract": "1CgMstr9xY3nG4uM6vN7zA8qS5cV9eW2f9",
+        "url": "https://www.copedex.com",
+        "attained": "2021-10-02",
+        "rarityLabel": "Counterfeit",
+        "traits": [
+          {
+            "name": "Rareness",
+            "value": "Counterfeit"
+          },
+          {
+            "name": "Grade",
+            "value": "Never"
+          },
+          {
+            "name": "Ability",
+            "value": "Play Pepe Debt Ceiling to shuffle your hand into your deck. Burn your deck or draw a new hand next year"
+          },
+          {
+            "name": "Theme",
+            "details": {
+              "name": "National debt going up, inflation",
+              "description": "$29,115,947,627,846"
+            }
+          },
+          {
+            "name": "Printed",
+            "value": 50
+          }
+        ],
+        "image": "/collectibles/counterfeit-rares-debtceilingpepe.webp",
+        "thumb": "/collectibles/counterfeit-rares-debtceilingpepe-thumb.webp",
+        "width": 620,
+        "palette": {
+          "stops": [
+            "#426704",
+            "#e6e4de",
+            "#7b7778"
+          ],
+          "average": "#7a7e71",
+          "luminance": 0.2042
+        }
+      }
+    ]
+  }
+]

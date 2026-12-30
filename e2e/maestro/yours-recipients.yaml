@@ -1,0 +1,28 @@
+appId: com.vincemedia.yourswallet
+---
+- tapOn:
+    point: "68%,91%"
+- tapOn: "Send"
+- tapOn: "Amount in BSV"
+- inputText: "1"
+- tapOn: "Recipient or sample handle"
+- inputText: "jey"
+- assertVisible: "(?i)matching recipients"
+- tapOn: ".*Jeynik.*"
+- assertVisible: ".*Sample contact.*"
+- tapOn: "Review send"
+- assertVisible: "Send 1 BSV to Jeynik."
+- assertVisible: ".*Sample contact.*"
+- tapOn: "Cancel"
+- tapOn: "Change"
+- tapOn: "Recipient or sample handle"
+- inputText: "outside@example.org"
+- tapOn: ".*11.734 BSV available"
+- assertVisible: "External recipient.*"
+- tapOn: "Review send"
+- assertVisible: ".*Nothing leaves the demo.*"
+- tapOn: "Cancel"
+- tapOn: "Back"
+- assertVisible: ".*11.734 BSV.*"
+- tapOn:
+    point: "50%,91%"

@@ -1,0 +1,31 @@
+# Begin on Cash in an empty disposable testnet wallet named Deck 1.
+# No recovery material, transfers, or storage resets. The rate assertion requires network access.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: "TESTNET.*"
+- assertVisible: ".*WhatsOnChain.*"
+- tapOn: "Settings"
+- assertVisible: "Browser.*"
+- tapOn: ".*Try demo.*"
+- assertVisible: ".*DEMO.*Sample funds.*"
+- assertVisible: ".*3 packs.*"
+- tapOn: "Exit demo.*"
+- assertVisible: "TESTNET.*"
+- tapOn:
+    point: "86%,91%"
+- assertVisible: "Open Deck 1 deck box"
+- tapOn: "Open Deck 1 deck box"
+- assertVisible: "No visible collectibles"
+- tapOn: "Settings"
+- tapOn: "Browser.*"
+- assertVisible: "Customise start page"
+- tapOn:
+    point: "30%,93%"
+- extendedWaitUntil:
+    visible: "TESTNET.*"
+    timeout: 30000
+- tapOn:
+    point: "68%,91%"
+- assertVisible: "0 BSV"
+- assertVisible: ".*WhatsOnChain.*"
+- assertNotVisible: ".*10,169.78.*"

@@ -1,0 +1,14 @@
+# Start at the Collection tab on a clean installation with developer overlays dismissed.
+# No storage reset, real wallet operations, or recovery material in this flow.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: ".*DEMO.*Sample funds.*"
+- tapOn: ".*3 packs.*"
+- tapOn: "Open pack"
+- assertVisible: "Pixel Foxes #1022522"
+- tapOn: "Back"
+- assertVisible: ".*2 packs.*"
+- tapOn: "Exit demo.*"
+- assertVisible: "Restore a wallet"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

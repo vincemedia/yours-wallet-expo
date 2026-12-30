@@ -1,0 +1,39 @@
+# Use only on disposable testnet installs with two independent empty wallets.
+# Begin in Wallet 2. This creates a local folder there and never signs a payment.
+appId: com.vincemedia.yourswallet
+---
+- assertVisible: "TESTNET.*Wallet 2"
+- tapOn:
+    point: "50%,91%"
+- tapOn: "New folder"
+- tapOn: "Folder name"
+- inputText: "Second only"
+- tapOn: "Create folder"
+- assertVisible: ".*Second only.*"
+- tapOn:
+    point: "86%,91%"
+- tapOn: "Deck 1 deck"
+- extendedWaitUntil:
+    visible: "Open Deck 1 deck box"
+    timeout: 60000
+- tapOn:
+    point: "50%,91%"
+- tapOn: "Grid"
+- tapOn: "Folders"
+- assertVisible: "Create folder|New folder"
+- assertNotVisible: ".*Second only.*"
+- tapOn:
+    point: "86%,91%"
+- tapOn: "Wallet 2 deck"
+- extendedWaitUntil:
+    visible: "Open Wallet 2 deck box"
+    timeout: 60000
+- tapOn:
+    point: "50%,91%"
+- tapOn: "Grid"
+- tapOn: "Folders"
+- assertVisible: ".*Second only.*"
+- tapOn:
+    point: "68%,91%"
+- assertVisible: "0 BSV"
+- assertNotVisible: ".*10,169.78.*"

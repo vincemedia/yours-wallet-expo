@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
+  <application>
+    <provider
+      android:name="expo.modules.securesurface.FeedbackImageProvider"
+      android:authorities="${applicationId}.feedbackimage"
+      android:exported="false"
+      android:grantUriPermissions="true" />
+  </application>
+</manifest>

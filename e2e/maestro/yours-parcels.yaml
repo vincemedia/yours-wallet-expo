@@ -1,0 +1,22 @@
+# The first activity result is a different pack from the top of Collection.
+appId: com.vincemedia.yourswallet
+---
+- tapOn:
+    point: "68%,91%"
+- tapOn: "All activity"
+- tapOn: "Search activity"
+- inputText: "unopened"
+- assertVisible: ".*A pack, unopened.*max.*"
+- assertNotVisible: ".*PUDGYPEPE.*"
+- tapOn: ".*A pack, unopened.*max.*"
+- tapOn: "Open pack"
+- assertVisible: "PUDGYPEPE"
+- tapOn: "Back"
+- assertVisible: ".*A pack, unopened.*Geir.*"
+- assertNotVisible: ".*A pack, unopened.*max.*"
+- tapOn:
+    point: "50%,91%"
+- assertVisible: ".*2 packs.*"
+- tapOn: "Exit demo.*"
+- tapOn: "Try the demo again"
+- assertVisible: ".*3 packs.*"

@@ -1,0 +1,19 @@
+// Pass to Gradle with --init-script after Expo generates the Android project.
+// Produce a separate, unsigned package. The preview signing key stays outside Gradle.
+gradle.beforeProject { project ->
+    if (project.path == ':app') {
+        project.pluginManager.withPlugin('com.android.application') {
+            project.androidComponents.finalizeDsl { android ->
+                android.buildTypes.getByName('release').with {
+                    applicationIdSuffix = '.preview'
+                    versionNameSuffix = '-preview.4'
+                    signingConfig = null
+                }
+                android.sourceSets.getByName('release').res.srcDir(
+                    new File(project.rootDir, '../scripts/android-preview/res')
+                )
+                android.defaultConfig.versionCode = 4
+            }
+        }
+    }
+}
