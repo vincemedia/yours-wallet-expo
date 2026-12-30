@@ -6,13 +6,13 @@ gradle.beforeProject { project ->
             project.androidComponents.finalizeDsl { android ->
                 android.buildTypes.getByName('release').with {
                     applicationIdSuffix = '.preview'
-                    versionNameSuffix = '-preview.5'
+                    versionNameSuffix = '-preview.6'
                     signingConfig = null
                 }
                 android.sourceSets.getByName('release').res.srcDir(
                     new File(project.rootDir, '../scripts/android-preview/res')
                 )
-                android.defaultConfig.versionCode = 5
+                android.defaultConfig.versionCode = 6
             }
         }
     }
