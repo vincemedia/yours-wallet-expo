@@ -1,3 +1,4 @@
+import { ExtensionSummary } from './ExtensionSummary'
 import type { useExtensionInventory } from './useExtensionInventory'
 import { router } from 'expo-router'
 import { Discovery } from './Discovery'
@@ -89,6 +90,9 @@ export function Legacy({ extension }: { extension?: Extension }) {
   return (
     <>
       <ExtensionStatus extension={extension} settings />
+      {extension && (
+        <ExtensionSummary key={activeProfile + selectedNetwork} profile={activeProfile} chain={selectedNetwork} />
+      )}
       <Small>{woc.network} · Read only</Small>
       <T>Your extension balance stays separate from Cash. Check the original addresses before moving anything.</T>
       {!addresses && (

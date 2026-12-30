@@ -38,3 +38,49 @@ export function readExtensionStorage(
     )
   )
 }
+
+import { readOutputs, storedBalance, tokenTotals } from './storageAmounts'
+
+export async function readExtensionSummary(
+  wallet: ProtoWallet,
+  identityKey: string,
+  chain: ExtensionChain,
+  signal: AbortSignal
+) {
+  const reader = new InventoryReader(wallet, chain, signal)
+  const outputs = (basket: string) =>
+    readOutputs(
+      offset =>
+        reader.listOutputs(
+          { identityKey },
+          Validation.validateListOutputsArgs({
+            basket,
+            offset,
+            limit: 100,
+            includeTags: true,
+            includeCustomInstructions: basket === 'bsv21'
+          })
+        ),
+      signal
+    )
+  // Never internalize, pay storage invoices, or combine this with mobile balances.
+  const balance = await outputs('default')
+    .then(storedBalance)
+    .catch(() => undefined)
+  const tokens = await outputs('bsv21')
+    .then(tokenTotals)
+    .catch(() => undefined)
+  const history = await reader
+    .listActions({ identityKey }, Validation.validateListActionsArgs({ labels: [], limit: 20, offset: 0 }))
+    .then(({ actions, totalActions }) => {
+      if (!Number.isSafeInteger(totalActions) || actions.length > 20 || actions.length > totalActions) throw Error()
+      const rows = actions.map(({ txid, satoshis, isOutgoing }) => {
+        if (!/^[0-9a-f]{64}$/i.test(txid) || !Number.isSafeInteger(satoshis) || typeof isOutgoing !== 'boolean')
+          throw Error()
+        return { txid, sats: Math.abs(satoshis), outgoing: isOutgoing }
+      })
+      return { rows, totalActions }
+    })
+    .catch(() => undefined)
+  return { balance, tokens, history }
+}
