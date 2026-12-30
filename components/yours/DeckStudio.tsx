@@ -1,9 +1,10 @@
+import { router } from 'expo-router'
 import React, { useState } from 'react'
 import { Alert, Pressable, View } from 'react-native'
 import * as DocumentPicker from 'expo-document-picker'
 import { File, Paths } from 'expo-file-system'
 import { randomUUID } from 'expo-crypto'
-import { Check, Pin, Lock, Image as Picture, Wallet } from 'lucide-react-native'
+import { Check, Pin, Lock, Image as Picture, Wallet, UserRound, Layers } from 'lucide-react-native'
 import { Utils } from '@bsv/sdk'
 import { addressNetwork } from '@bsv/expo-wallet-toolbox/core/pay/rails'
 import {
@@ -141,6 +142,18 @@ export function DeckStudio({
           save({ photo: undefined, art: undefined, pattern: undefined, tint: undefined })
           saveFinish('Gloss')
         }}
+      />
+      <Row
+        icon={UserRound}
+        title="Profile and avatar"
+        detail="Name, picture and public identifier"
+        onPress={() => router.push('/profile')}
+      />
+      <Row
+        icon={Layers}
+        title="Manage all decks"
+        detail="Reorder, hide or show decks"
+        onPress={() => router.push('/manage-profiles')}
       />
       <Small>Deck order</Small>
       <Row

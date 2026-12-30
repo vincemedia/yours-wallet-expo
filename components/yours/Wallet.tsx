@@ -56,6 +56,7 @@ export type WalletView = {
     apply: (action: DemoAction) => boolean
   }
   live?: {
+    collection: ReturnType<typeof useCollectibles>
     extension?: ReturnType<typeof useExtensionInventory>
     offline: boolean
     options?: Options
@@ -200,6 +201,7 @@ export function Live({ previews, preview }: { previews: Previews; preview: () =>
   const paymentRequests = requests.filter(r => r.expiresAt > now).length
   const profiles = useProfiles()
   const [hidden, hide] = useHideBalance()
+  const collection = useCollectibles()
   const {
     items,
     hidden: hiddenItems,
@@ -212,7 +214,7 @@ export function Live({ previews, preview }: { previews: Previews; preview: () =>
     error,
     at: collectionAt,
     onOpen
-  } = useCollectibles()
+  } = collection
   const [balance, setBalance] = useState<Snapshot>()
   const [quoteData, setPrice] = useState<{ price: number; at: number }>()
   const price = quoteData?.price
@@ -370,6 +372,7 @@ export function Live({ previews, preview }: { previews: Previews; preview: () =>
         }
       }}
       live={{
+        collection,
         extension,
         offline: connection.isConnected === false || connection.isInternetReachable === false,
         options,

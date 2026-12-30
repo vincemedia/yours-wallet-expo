@@ -1,3 +1,6 @@
+import Sheet from '@bsv/expo-wallet-toolbox/ui/components/ui/Sheet'
+import { HoldingActions, RestoreOrdinal } from './HoldingActions'
+import { TokenRows } from './TokenRows'
 import { LiveCommunity } from './LiveCommunity'
 import { cashDisplay, Annotation, Ledger, SavedRequests, useFiat } from './CashLedger'
 import { MediaView } from './MediaView'
@@ -27,7 +30,6 @@ import {
   ScrollView,
   BackHandler,
   RefreshControl,
-  Alert,
   Keyboard,
   KeyboardAvoidingView,
   Platform
@@ -124,6 +126,8 @@ export type Page = {
     | 'card'
     | 'booster'
     | 'pack'
+    | 'access'
+    | 'devices'
     | 'settings'
     | 'legacy'
     | 'send'
@@ -163,6 +167,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
   const theme = (next: boolean) => (demo ? demo.theme(next) : setThemeMode(next ? 'light' : 'dark'))
   const base = day ? light : dark
   const [tab, select] = useState(initialTab)
+  const [notice, notify] = useState<{ title: string; body?: string; action?: string; done?: () => void }>()
   const [review, setReview] = useState<Review>()
   const [stack, setStack] = useState<(Page & { position?: PagePosition })[]>([])
   const viewingHistory = stack.some(p => p.kind === 'activity' || p.kind === 'portfolio')
@@ -242,7 +247,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
     if (demo) demo.apply({ kind: 'finish', id })
     else if (storageKey) {
       setMaterial(id)
-      void AsyncStorage.setItem(storageKey + ':finish', id).catch(() => Alert.alert('Could not save finish'))
+      void AsyncStorage.setItem(storageKey + ':finish', id).catch(() => notify({ title: 'Could not save finish' }))
     }
   }
   useEffect(() => {
@@ -252,7 +257,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
         .then(value => {
           if (ok && value) save(JSON.parse(value))
         })
-        .catch(() => Alert.alert('Could not load folders'))
+        .catch(() => notify({ title: 'Could not load folders' }))
     return () => {
       ok = false
     }
@@ -261,7 +266,9 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
     if (!demo) save(next)
     if (demo) demo.apply({ kind: 'folders', id: active.id, folders: next, rename })
     if (storageKey)
-      void AsyncStorage.setItem(storageKey, JSON.stringify(next)).catch(() => Alert.alert('Could not save folders'))
+      void AsyncStorage.setItem(storageKey, JSON.stringify(next)).catch(() =>
+        notify({ title: 'Could not save folders' })
+      )
   }
   const reset = useCallback(() => {
     edit('')
@@ -320,7 +327,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
       tabStore.newTab(url)
       router.push('/browser')
     } catch {
-      Alert.alert('Couldn’t open browser', 'Please try again.')
+      notify({ title: 'Couldn’t open browser', body: 'Please try again.' })
     } finally {
       openingSite.current = false
     }
@@ -472,7 +479,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
         full={page?.kind === 'activity'}
         open={openActivity}
       />
-      {live && <Button label="All transactions" onPress={liveRoute('/wallet')} />}
+      {live && page?.kind !== 'activity' && <Button label="All activity" onPress={activity} />}
     </>
   )
   const switchTo = (deck: Deck) => (
@@ -798,7 +805,9 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                           setAdding(true)
                           void live
                             .addShared()
-                            .catch(() => Alert.alert('Could not open the new deck', 'Check Decks before trying again.'))
+                            .catch(() =>
+                              notify({ title: 'Could not open the new deck', body: 'Check Decks before trying again.' })
+                            )
                             .finally(() => setAdding(false))
                         }
                   }
@@ -916,6 +925,59 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
               </>
             )
           )
+        case 'access':
+          return (
+            live && (
+              <>
+                <Small>Connections</Small>
+                <Row
+                  icon={Globe}
+                  title="Signed-in apps"
+                  detail="Review or disconnect sites"
+                  onPress={liveRoute('/connections')}
+                />
+                <Row
+                  icon={LockKeyhole}
+                  title="Wallet access"
+                  detail="Permissions and spending limits"
+                  onPress={liveRoute('/wallet-access')}
+                />
+                <Row icon={EyeOff} title="Blocked apps" onPress={liveRoute('/blocked-apps')} />
+                <Row icon={History} title="Approval history" onPress={liveRoute('/approvals')} />
+                <Row
+                  icon={Users}
+                  title="Who can request payments"
+                  onPress={liveRoute('/payment-request-permissions')}
+                />
+              </>
+            )
+          )
+        case 'devices':
+          return (
+            live && (
+              <>
+                <Small>Devices and trust</Small>
+                <Row
+                  icon={Layers}
+                  title="Your devices"
+                  detail="Review computers and copy a wallet"
+                  onPress={liveRoute('/your-devices')}
+                />
+                <Row
+                  icon={QrCode}
+                  title="Pair a device"
+                  detail="Connect to a trusted computer"
+                  onPress={() => scan(true)}
+                />
+                <Row
+                  icon={ShieldCheck}
+                  title="Trust settings"
+                  detail="Review who can verify identities"
+                  onPress={liveRoute('/trust')}
+                />
+              </>
+            )
+          )
         case 'settings':
           return (
             <>
@@ -927,6 +989,12 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                     detail="App lock, payment approval and privacy"
                     icon={LockKeyhole}
                     onPress={liveRoute('/wallet/security' as Href)}
+                  />
+                  <Row
+                    icon={Layers}
+                    title="Devices and trust"
+                    detail="Pair, copy or review devices"
+                    onPress={() => go({ kind: 'devices', title: 'Devices and trust' })}
                   />
                   <BackupStatus />
                 </>
@@ -946,11 +1014,32 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                   <Row
                     icon={ShieldCheck}
                     title="Connected apps"
-                    detail="Review permissions and sign-ins"
-                    onPress={liveRoute('/connections')}
+                    detail="Sign-ins, spending limits and blocked apps"
+                    onPress={() => go({ kind: 'access', title: 'Connected apps' })}
+                  />
+                  <Row
+                    icon={History}
+                    title="Transaction tools"
+                    detail="Pending payments and technical details"
+                    onPress={liveRoute('/wallet')}
+                  />
+                  <Row
+                    icon={Wallet}
+                    title="Asset details"
+                    detail="Tokens, hidden collectibles and approvals"
+                    onPress={liveRoute('/assets')}
                   />
                   <Small>Decks and wallets</Small>
-                  <Row icon={UserRound} title="Profile and avatar" onPress={liveRoute('/profile')} />
+                  {options ? (
+                    <Row
+                      icon={UserRound}
+                      title="Customize deck"
+                      detail="Profile, avatar, appearance and order"
+                      onPress={() => go({ kind: 'studio', title: 'Customize deck' })}
+                    />
+                  ) : (
+                    <Row icon={UserRound} title="Profile and avatar" onPress={liveRoute('/profile')} />
+                  )}
                   {live.profiles && (
                     <>
                       <Row
@@ -977,7 +1066,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                   <Row
                     icon={Settings}
                     title="Wallet preferences"
-                    detail="Payments, devices, trust and advanced settings"
+                    detail="Security checkup, currency and advanced options"
                     onPress={liveRoute('/wallet/settings')}
                   />
                 </>
@@ -1166,9 +1255,14 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 {card.extension && (
                   <View style={{ gap: 6, padding: 14, borderRadius: 18, backgroundColor: c.raised }}>
                     <Small>Yours extension · View only</Small>
-                    <T>
-                      Use the original extension to transfer this collectible. Refresh Collection to check for changes.
-                    </T>
+                    {live && own && !foreign && live.extension?.mobile === false ? (
+                      <RestoreOrdinal key={card.id} collection={live.collection} id={card.id} close={back} />
+                    ) : (
+                      <T>
+                        Use the original extension to transfer this collectible. Refresh Collection to check for
+                        changes.
+                      </T>
+                    )}
                   </View>
                 )}
                 {live && own && !foreign && <MediaView key={card.id} card={card} />}
@@ -1233,16 +1327,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                       />
                     )}
                     {live && own && card.live && (
-                      <Button
-                        label="View details and transfer"
-                        primary
-                        onPress={liveRoute(
-                          ('/collectibles/' +
-                            encodeURIComponent(card.group) +
-                            '?item=' +
-                            encodeURIComponent(card.id)) as Href
-                        )}
-                      />
+                      <HoldingActions key={card.id} collection={live.collection} id={card.id} close={back} />
                     )}
                     {account && (
                       <>
@@ -1595,11 +1680,12 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
               <Row icon={Users} title="Address book" detail="Wallet contacts" onPress={liveRoute('/wallet/contacts')} />
             </>
           )}
-          {live && <Button label="Tokens and assets" onPress={liveRoute('/assets')} />}
+
           <View style={spread}>
             <Small>Assets</Small>
             <Button small label="All activity" icon={History} onPress={activity} />
           </View>
+          {live && <TokenRows hidden={hidden} />}
           {coins.map(a => (
             <Row
               key={a.id}
@@ -1674,16 +1760,14 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 onPress={
                   demo
                     ? () =>
-                        Alert.alert(
-                          'Leave the demo?',
-                          demo.returning
+                        notify({
+                          title: 'Leave the demo?',
+                          body: demo.returning
                             ? 'Your sample activity will be cleared when you return to your wallet.'
                             : 'Restore a real wallet in secure setup. Demo changes will be cleared.',
-                          [
-                            { text: 'Cancel' },
-                            { text: demo.returning ? 'Back to wallet' : 'Set up wallet', onPress: demo.exit }
-                          ]
-                        )
+                          action: demo.returning ? 'Back to wallet' : 'Set up wallet',
+                          done: demo.exit
+                        })
                     : liveRoute('/auth/restore')
                 }
               />
@@ -1883,10 +1967,10 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 label="About decks"
                 icon={Info}
                 onPress={() =>
-                  Alert.alert(
-                    'Decks',
-                    'Tap a row to preview its collection. Choose Switch to make it active. Changing decks does not move funds.'
-                  )
+                  notify({
+                    title: 'Decks',
+                    body: 'Tap a row to preview its collection. Choose Switch to make it active. Changing decks does not move funds.'
+                  })
                 }
               />
             )}
@@ -2065,6 +2149,24 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
           {live && scanning && <ScanCode visible onClose={() => scan(false)} onOpenUrl={url => void openSite(url)} />}
         </View>
       </KeyboardAvoidingView>
+      {notice && (
+        <Sheet visible fitContent heightPercent={0.85} onClose={() => notify(undefined)} title={notice.title}>
+          <ScrollView contentContainerStyle={{ gap: 14, padding: 20, paddingBottom: bottom + 20 }}>
+            {notice.body && <T>{notice.body}</T>}
+            {notice.done && (
+              <Button
+                primary
+                label={notice.action!}
+                onPress={() => {
+                  notify(undefined)
+                  notice.done?.()
+                }}
+              />
+            )}
+            <Button label={notice.done ? 'Cancel' : 'Done'} onPress={() => notify(undefined)} />
+          </ScrollView>
+        </Sheet>
+      )}
       {demo && review && (
         <ReviewSheet
           review={review}

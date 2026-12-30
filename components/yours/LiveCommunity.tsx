@@ -1,3 +1,4 @@
+import { openPayForRequest } from '@bsv/expo-wallet-toolbox/ui/screens/PaymentRequestsScreen'
 import React, { useCallback, useState } from 'react'
 import { View } from 'react-native'
 import { router, useFocusEffect } from 'expo-router'
@@ -206,7 +207,7 @@ function Requests({ hidden }: { hidden: boolean }) {
           detail={r.description || 'Review payment request'}
           icon={ArrowDownLeft}
           amount={hidden ? '••••' : r.amount.toLocaleString() + ' sats'}
-          onPress={() => router.push('/payment-requests')}
+          onPress={() => (r.expiresAt > Date.now() ? openPayForRequest(r) : void refresh())}
         />
       ))}
       {available && (!error || pending.length > 0) && (

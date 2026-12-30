@@ -250,6 +250,8 @@ function ItemPage({
   const { width, height } = useWindowDimensions()
   const title = displayName(item)
   const explorer = NETWORKS[chain]?.woc?.explorerBase
+  const [more, expand] = useState(false)
+  useEffect(() => expand(false), [item.outpoint])
   const [received, setReceived] = useState<number | undefined>()
   useEffect(() => {
     let alive = true
@@ -313,7 +315,7 @@ function ItemPage({
       {item.unlock ? (
         <View style={styles.actions}>
           <Button label={t('collect_send')} icon="paper-plane-outline" onPress={() => onSend(item)} style={styles.flex} />
-          <Button label={t('collect_burn')} icon="flame-outline" variant="destructive" onPress={() => onBurn(item)} style={styles.flex} />
+          <Button label={more ? 'Show less' : 'More'} icon="ellipsis-horizontal" variant="secondary" onPress={()=>expand(!more)} style={styles.flex} />
         </View>
       ) : (
         <View style={[styles.info, { backgroundColor: colors.fillTertiary }]}>
@@ -322,6 +324,7 @@ function ItemPage({
         </View>
       )}
 
+      {more && item.unlock && <Button label={t('collect_burn')} icon="flame-outline" variant="destructive" onPress={() => onBurn(item)} />}
       {/* Out of view, not out of the wallet: the reversible choice, beside the one that isn't */}
       {onHide ? (
         <View style={styles.hideRow}>

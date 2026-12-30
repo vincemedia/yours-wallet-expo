@@ -9,7 +9,7 @@
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { router, useFocusEffect } from 'expo-router'
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as Clipboard from 'expo-clipboard'
@@ -188,7 +188,8 @@ export function AssetsScreen() {
   const { onOpen } = collectibles
   useEffect(() => onOpen(), [onOpen])
   const collections = useMemo(() => groupCollections(collectibles.items, i18n.language), [collectibles.items, i18n.language])
-  const [open, setOpen] = useState<string | null>(null)
+  const { token } = useLocalSearchParams<{ token?: string }>()
+  const [open, setOpen] = useState<string | null>(typeof token === 'string' ? 'token:' + token : null)
   const { scrolled, onScroll, scrollEventThrottle } = useHeaderScroll()
   const toggle = (key: string) => setOpen(current => (current === key ? null : key))
   const tokens = mandala.balances ?? []

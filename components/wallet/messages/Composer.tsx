@@ -221,10 +221,10 @@ export function Composer({ placeholder, people, avatarOf, onSend, also, autoFocu
           maxLength={4000}
           maxFontSizeMultiplier={1.8}
           accessibilityLabel={t('msg_message_label')}
-          style={[typography.body, styles.input, { color: colors.textPrimary, backgroundColor: colors.fillSecondary }]}
+          style={[typography.body, styles.input, { color: colors.textPrimary, backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: focused ? colors.accent : colors.separator }]}
         />
-        <Pressable onPress={() => void send()} disabled={!ready} accessibilityRole="button" accessibilityLabel={editing ? t('msg_save') : t('msg_send')} accessibilityState={{ disabled: !ready }} hitSlop={2} style={[styles.send, { backgroundColor: ready ? colors.textPrimary : colors.fillSecondary }]}>
-          <Ionicons name={editing ? 'checkmark' : 'arrow-up'} size={20} color={ready ? colors.background : colors.textTertiary} />
+        <Pressable onPress={() => void send()} disabled={!ready} accessibilityRole="button" accessibilityLabel={editing ? t('msg_save') : t('msg_send')} accessibilityState={{ disabled: !ready }} hitSlop={2} style={[styles.send, { backgroundColor: ready ? colors.accent : colors.fillSecondary }]}>
+          <Ionicons name={editing ? 'checkmark' : 'arrow-up'} size={20} color={ready ? colors.textOnAccent : colors.textTertiary} />
         </Pressable>
       </View>
       <LinkDialog dialog={dialog} reduced={reduced} onCancel={() => setDialog(null)} onSave={saveLink} />
