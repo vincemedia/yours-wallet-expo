@@ -17,6 +17,7 @@ export type Card = {
   collection?: string
   supply?: number
   release?: string
+  extension?: { origin: string; picture?: string }
   market?: { origin: string; media: string; height?: number; sats: number; sale: boolean; picture?: string }
   live?: { holding: Holding; chain: AppChain }
 }

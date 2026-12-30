@@ -5,6 +5,7 @@ import { Alert } from 'react-native'
 export type Want = { key: string; name: string; limit?: number }
 export type SavedRequest = { address: string; sats?: number; at: number }
 export type Preferences = {
+  extensionSync?: boolean
   opened: string[]
   favorites: string[]
   pins: string[]
