@@ -37,6 +37,6 @@ appId: com.vincemedia.yourswallet
 - assertVisible: ".*11.606 BSV available"
 - tapOn:
     point: "50%,22%"
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

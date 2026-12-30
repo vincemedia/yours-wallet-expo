@@ -12,7 +12,7 @@ appId: com.vincemedia.yourswallet
 - assertVisible: ".*Second only.*"
 - tapOn:
     point: "86%,91%"
-- tapOn: "Deck 1 deck"
+- tapOn: "Switch to Deck 1"
 - extendedWaitUntil:
     visible: "Open Deck 1 deck box"
     timeout: 60000
@@ -24,7 +24,7 @@ appId: com.vincemedia.yourswallet
 - assertNotVisible: ".*Second only.*"
 - tapOn:
     point: "86%,91%"
-- tapOn: "Wallet 2 deck"
+- tapOn: "Switch to Wallet 2"
 - extendedWaitUntil:
     visible: "Open Wallet 2 deck box"
     timeout: 60000

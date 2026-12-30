@@ -34,6 +34,6 @@ appId: com.vincemedia.yourswallet
 - assertVisible: "Sent 0.00000001 BSV"
 - tapOn: "Back"
 - assertVisible: "Jeynik, .*Sent 0.00000001 BSV.*"
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

@@ -19,6 +19,6 @@ appId: com.vincemedia.yourswallet
 - assertNotVisible: "Remove ceiling"
 - tapOn: "Back"
 - assertNotVisible: ".*price match.*"
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

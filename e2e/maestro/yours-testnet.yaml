@@ -5,11 +5,12 @@ appId: com.vincemedia.yourswallet
 - assertVisible: "TESTNET.*"
 - assertVisible: ".*WhatsOnChain.*"
 - tapOn: "Settings"
-- assertVisible: "Browser.*"
+- scrollUntilVisible:
+    element: ".*Try demo.*"
 - tapOn: ".*Try demo.*"
 - assertVisible: ".*DEMO.*Sample funds.*"
 - assertVisible: ".*3 packs.*"
-- tapOn: "Exit demo.*"
+- tapOn: "Back to wallet.*"
 - assertVisible: "TESTNET.*"
 - tapOn:
     point: "86%,91%"
@@ -17,6 +18,8 @@ appId: com.vincemedia.yourswallet
 - tapOn: "Open Deck 1 deck box"
 - assertVisible: "No visible collectibles"
 - tapOn: "Settings"
+- scrollUntilVisible:
+    element: "Browser.*"
 - tapOn: "Browser.*"
 - assertVisible: "Customise start page"
 - tapOn:

@@ -36,6 +36,6 @@ appId: com.vincemedia.yourswallet
 - tapOn: "Marketplace"
 - tapOn: "Offers received"
 - assertVisible: "Select all"
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

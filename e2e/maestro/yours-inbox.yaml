@@ -31,6 +31,6 @@ appId: com.vincemedia.yourswallet
 - inputText: "Counterfeit"
 - assertVisible: "No matching listings"
 - tapOn: "Catalog"
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

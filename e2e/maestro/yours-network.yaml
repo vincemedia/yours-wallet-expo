@@ -3,7 +3,7 @@
 appId: com.vincemedia.yourswallet
 ---
 - assertVisible: ".*DEMO.*Sample funds.*"
-- tapOn: "Exit demo.*"
+- tapOn: "Set up wallet.*"
 - assertVisible: "Mainnet uses real BSV.*"
 - tapOn: "Restore a wallet"
 - assertVisible: "Recovery phrase or key.*"
@@ -22,5 +22,5 @@ appId: com.vincemedia.yourswallet
 - tapOn: "Back"
 - tapOn: "Back"
 - tapOn: "Mainnet"
-- tapOn: "Try the demo again"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

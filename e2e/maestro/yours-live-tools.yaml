@@ -10,7 +10,7 @@ appId: com.vincemedia.yourswallet
 - assertVisible: ".*Spendable.*"
 - tapOn: "Auto"
 - tapOn: "Back"
-- tapOn: "Requests"
+- tapOn: "Saved requests"
 - assertVisible: "Saved requests"
 - tapOn: "Back"
 - tapOn:

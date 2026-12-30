@@ -12,7 +12,7 @@ appId: com.vincemedia.yourswallet
 - tapOn: "Toggle balance"
 - tapOn:
     point: "86%,91%"
-- tapOn: "Deck 1 deck"
+- tapOn: "Switch to Deck 1"
 - extendedWaitUntil:
     visible: "TESTNET.*Deck 1"
     timeout: 60000
@@ -24,7 +24,7 @@ appId: com.vincemedia.yourswallet
 - assertNotVisible: ".*0.00000035 BSV.*"
 - tapOn:
     point: "86%,91%"
-- tapOn: "Wallet 2 deck"
+- tapOn: "Switch to Wallet 2"
 - extendedWaitUntil:
     visible: "MAINNET.*Wallet 2"
     timeout: 60000

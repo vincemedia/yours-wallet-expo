@@ -23,7 +23,7 @@ appId: com.vincemedia.yourswallet
 - assertVisible: "Sent to Trading"
 - tapOn:
     point: "86%,91%"
-- tapOn: "Trading deck"
+- tapOn: "Switch to Trading"
 - assertVisible: "Open Trading deck box"
 - tapOn:
     point: "50%,91%"
@@ -40,6 +40,6 @@ appId: com.vincemedia.yourswallet
 - assertVisible: "Vapor Pepe"
 - tapOn: "Back"
 - assertVisible: ".*1 pack.*"
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

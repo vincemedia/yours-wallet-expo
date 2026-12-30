@@ -29,6 +29,6 @@ appId: com.vincemedia.yourswallet
     point: "50%,91%"
 - assertVisible: ".*3 packs.*"
 # Leave the next journey with the default Catalog tab and fresh demo state.
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

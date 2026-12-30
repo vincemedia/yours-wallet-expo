@@ -18,6 +18,6 @@ appId: com.vincemedia.yourswallet
 - assertVisible: "Remove from trade showcase"
 - tapOn: "Cards"
 - assertVisible: "(?i).*1 card.*"
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"

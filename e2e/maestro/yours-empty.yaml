@@ -6,6 +6,7 @@ appId: com.vincemedia.yourswallet
     point: "68%,91%"
 - tapOn: "Settings"
 - tapOn: ".*Light mode.*"
+- tapOn: "Back"
 - tapOn:
     point: "86%,91%"
 - tapOn: "New deck"
@@ -17,6 +18,7 @@ appId: com.vincemedia.yourswallet
 - assertVisible: "Open Empty deck box"
 - tapOn: "Settings"
 - assertVisible: ".*Dark mode.*"
+- tapOn: "Back"
 - tapOn:
     point: "13%,91%"
 - tapOn: ".*Blind swap.*"
@@ -28,6 +30,6 @@ appId: com.vincemedia.yourswallet
 - inputText: "Jey"
 - tapOn: "Trade with Jeynik"
 - assertVisible: "Both sides need a different collectible available to trade."
-- tapOn: "Exit demo.*"
-- tapOn: "Try the demo again"
+- tapOn: "Set up wallet.*"
+- tapOn: "Try the demo"
 - assertVisible: ".*3 packs.*"
