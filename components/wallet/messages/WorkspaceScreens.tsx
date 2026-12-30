@@ -37,7 +37,7 @@ import { requestNamePrompt, useSelectedChip } from './messagesPrefs'
 import { useMessages, useMessagesOnScreen } from './messagesStore'
 import { useWalletStatus } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
 import { usePeople } from './names'
-import { Field, Frame, useAutoFocus } from './SpaceFrame'
+import { Field, Frame, MessageUnavailable, useAutoFocus } from './SpaceFrame'
 import { channelsIn, isAdmin, isAgent, LINK_DAYS, linkStatus, MAX_DEFAULT_CHANNELS, toggleDefault } from './spaceModel'
 import { confirmLeaveWorkspace, useBackToMessages } from './spaceActions'
 import { friendlyError } from './errors'
@@ -91,7 +91,7 @@ export function WorkspaceScreen() {
   const [typedName, setName] = useState<string | null>(null)
   const [typedAbout, setAbout] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  if (!chat || !messenger) return <Frame title={t('msg_workspace_settings')}>{null}</Frame>
+  if (!chat || !messenger) return <MessageUnavailable title={t('msg_workspace_settings')} />
   const name = typedName ?? chat.name ?? ''
   const about = typedAbout ?? chat.x?.about ?? ''
   const admin = isAdmin(chat, me)
@@ -283,7 +283,7 @@ export function InviteScreen() {
   const [tab, setTab] = useState<'people' | 'link'>(tabParam === 'link' || (!!ws && !chatParam) ? 'link' : 'people')
   const [persons, setPersons] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
-  if (!chat || !messenger) return <Frame title={t('msg_invite_people')}>{null}</Frame>
+  if (!chat || !messenger) return <MessageUnavailable title={t('msg_invite_people')} />
   const workspace = chat.kind === 'workspace'
   const invite = async () => {
     setBusy(true)

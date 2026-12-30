@@ -5,6 +5,8 @@
  */
 export const messagesResources: Record<string, Record<string, string>> = {
   en: {
+    msg_search_threads: "Search threads",
+    msg_unavailable_here: "This conversation is unavailable in this deck.",
     msg_title: "Messages",
     copy_messages_title: "Messages · {{count}} chats",
     copy_messages_joining: "Joining your chats: {{joined}} of {{chats}}",
@@ -145,6 +147,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "Cancel"
   },
   es: {
+    msg_search_threads: "Buscar hilos",
+    msg_unavailable_here: "Esta conversación no está disponible en este mazo.",
     msg_title: "Mensajes",
     copy_messages_title: "Mensajes · {{count}} chats",
     copy_messages_joining: "Uniéndote a tus chats: {{joined}} de {{chats}}",
@@ -285,6 +289,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "Cancelar"
   },
   fr: {
+    msg_search_threads: "Rechercher des fils",
+    msg_unavailable_here: "Cette conversation est indisponible dans ce deck.",
     msg_title: "Messages",
     copy_messages_title: "Messages · {{count}} discussions",
     copy_messages_joining: "Ajout à vos discussions : {{joined}} sur {{chats}}",
@@ -425,6 +431,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "Annuler"
   },
   pt: {
+    msg_search_threads: "Pesquisar tópicos",
+    msg_unavailable_here: "Esta conversa não está disponível neste baralho.",
     msg_title: "Mensagens",
     copy_messages_title: "Mensagens · {{count}} conversas",
     copy_messages_joining: "Entrando nas suas conversas: {{joined}} de {{chats}}",
@@ -565,6 +573,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "Cancelar"
   },
   zh: {
+    msg_search_threads: "搜索讨论串",
+    msg_unavailable_here: "此卡组中无法查看此对话。",
     msg_title: "消息",
     copy_messages_title: "消息 · {{count}} 个聊天",
     copy_messages_joining: "正在加入你的聊天：{{joined}} / {{chats}}",
@@ -705,6 +715,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "取消"
   },
   hi: {
+    msg_search_threads: "थ्रेड खोजें",
+    msg_unavailable_here: "इस डेक में यह बातचीत उपलब्ध नहीं है।",
     msg_title: "संदेश",
     copy_messages_title: "संदेश · {{count}} चैट",
     copy_messages_joining: "आपकी चैट में जुड़ रहे हैं: {{chats}} में से {{joined}}",
@@ -845,6 +857,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "रद्द करें"
   },
   bn: {
+    msg_search_threads: "থ্রেড খুঁজুন",
+    msg_unavailable_here: "এই ডেকে এই কথোপকথনটি পাওয়া যাচ্ছে না।",
     msg_title: "বার্তা",
     copy_messages_title: "মেসেজ · {{count}}টি চ্যাট",
     copy_messages_joining: "আপনার চ্যাটে যোগ দিচ্ছে: {{chats}}টির মধ্যে {{joined}}টি",
@@ -985,6 +999,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "বাতিল"
   },
   ar: {
+    msg_search_threads: "البحث في سلاسل المحادثات",
+    msg_unavailable_here: "هذه المحادثة غير متاحة في هذه المجموعة.",
     msg_title: "الرسائل",
     copy_messages_title: "الرسائل · {{count}} محادثة",
     copy_messages_joining: "الانضمام إلى محادثاتك: {{joined}} من {{chats}}",
@@ -1125,6 +1141,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "إلغاء"
   },
   ru: {
+    msg_search_threads: "Поиск по веткам",
+    msg_unavailable_here: "Этот чат недоступен в выбранной колоде.",
     msg_title: "Сообщения",
     copy_messages_title: "Сообщения · чатов: {{count}}",
     copy_messages_joining: "Подключаем ваши чаты: {{joined}} из {{chats}}",
@@ -1265,6 +1283,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "Отмена"
   },
   id: {
+    msg_search_threads: "Cari utas",
+    msg_unavailable_here: "Percakapan ini tidak tersedia di dek ini.",
     msg_title: "Pesan",
     copy_messages_title: "Pesan · {{count}} obrolan",
     copy_messages_joining: "Bergabung ke obrolan Anda: {{joined}} dari {{chats}}",
@@ -1405,6 +1425,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "Batal"
   },
   ja: {
+    msg_search_threads: "スレッドを検索",
+    msg_unavailable_here: "このデッキではこの会話を表示できません。",
     msg_title: "メッセージ",
     copy_messages_title: "メッセージ · {{count}} 件のチャット",
     copy_messages_joining: "チャットに参加中：{{chats}} 件中 {{joined}} 件",
@@ -1545,6 +1567,8 @@ export const messagesResources: Record<string, Record<string, string>> = {
     msg_cancel: "キャンセル"
   },
   pl: {
+    msg_search_threads: "Szukaj wątków",
+    msg_unavailable_here: "Ta rozmowa jest niedostępna w tej talii.",
     msg_title: "Wiadomości",
     copy_messages_title: "Wiadomości · czaty: {{count}}",
     copy_messages_joining: "Dołączanie do czatów: {{joined}} z {{chats}}",

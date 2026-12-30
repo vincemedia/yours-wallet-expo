@@ -11,7 +11,6 @@ import { useTranslation } from 'react-i18next'
 import * as Clipboard from 'expo-clipboard'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
-import ScreenGradient from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenGradient'
 import { HeaderIconButton, ScreenHeader } from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader'
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
 import { ChatArt } from '@/components/art/ChatArt'
@@ -26,7 +25,7 @@ import { usePersonSheet } from './PersonSheet'
 import { openInBrowser } from './openInBrowser'
 import { buildRows } from './rowItems'
 import { useChatCommands } from './useChatCommands'
-import { KEYBOARD_PADS } from './SpaceFrame'
+import { KEYBOARD_PADS, MessageUnavailable } from './SpaceFrame'
 import { useAmountText } from './useAmountText'
 import { canEditMessage, canPost, canRemoveMessage, isAdmin, isAgent } from './spaceModel'
 import { decodeMentions } from './core/format'
@@ -125,14 +124,7 @@ export function RepliesScreen() {
   )
 
   const back = () => router.back()
-  if (!chat || !messenger || !parent) {
-    return (
-      <View style={{ flex: 1, paddingTop: insets.top }}>
-        <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
-        <ScreenHeader title={t('msg_thread')} onBack={back} />
-      </View>
-    )
-  }
+  if (!chat || !messenger || !parent) return <MessageUnavailable title={t('msg_thread')} />
   const where = chatTitle(chat, nameOf, t('msg_just_you'))
   const followed = !!info?.followed
   const fail = (error: unknown) => showToast(friendlyError(error), { type: 'error' })
@@ -146,8 +138,8 @@ export function RepliesScreen() {
   )
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, paddingTop: insets.top }} behavior={KEYBOARD_PADS ? 'padding' : undefined}>
-      <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
+    <KeyboardAvoidingView style={{ flex: 1, paddingTop: insets.top, backgroundColor: colors.background }} behavior={KEYBOARD_PADS ? 'padding' : undefined}>
+
       <ScreenHeader
         onBack={back}
         center={

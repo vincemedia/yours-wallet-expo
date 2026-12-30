@@ -9,18 +9,15 @@
  *   look for others; how long to keep messages.
  */
 import React, { useEffect, useState } from 'react'
-import { I18nManager, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native'
+import { I18nManager, Pressable, StyleSheet, Switch, Text, View } from 'react-native'
 import { router, useLocalSearchParams } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { radii, spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
-import ScreenGradient from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenGradient'
 import { Button } from '@bsv/expo-wallet-toolbox/ui/components/ui/Button'
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
 import { useContactNames } from '@bsv/expo-wallet-toolbox/ui/hooks/useContactNames'
-import { WalletScreenHeader } from '@/components/wallet/WalletScreenHeader'
 import { AgentTag, Avatar, ChatAvatar, nameColour } from './Avatars'
 import { keepOptions, setKeep } from './keepMessages'
 import { useMessages } from './messagesStore'
@@ -29,7 +26,7 @@ import { usePersonSheet } from './PersonSheet'
 import { ChannelDetailsScreen } from './ChannelScreens'
 import { convertTargets, isAgent } from './spaceModel'
 import { PeoplePicker } from './PeoplePicker'
-import { Frame } from './SpaceFrame'
+import { Field, Frame, MessageUnavailable } from './SpaceFrame'
 import { confirmDestructive } from './menus'
 import { friendlyError } from './errors'
 import { ContactsArt } from '@/components/art/ContactsArt'
@@ -62,7 +59,7 @@ export function NewChatScreen() {
     <Frame title={t('msg_new_chat')} footer={<Button label={persons.length > 1 ? t('msg_start_group') : t('msg_start_chat')} haptic="tap" onPress={() => void start()} disabled={!persons.length || !messenger} loading={busy} fullWidth />}>
       <Text style={[typography.subhead, { color: colors.textSecondary }]}>{t('msg_new_chat_body')}</Text>
       <PeoplePicker onChange={setPersons}>
-        {list => list.length > 1 && <TextInput value={groupName} onChangeText={setGroupName} maxLength={80} placeholder={t('msg_group_name')} placeholderTextColor={colors.textTertiary} style={[typography.body, styles.input, { color: colors.textPrimary, backgroundColor: colors.fillSecondary }]} accessibilityLabel={t('msg_group_name')} />}
+        {list => list.length > 1 && <Field value={groupName} onChangeText={setGroupName} maxLength={80} label={t('msg_group_name')} />}
       </PeoplePicker>
     </Frame>
   )
@@ -81,7 +78,6 @@ export function ChatDetailsScreen() {
   const { chat: chatId, focus } = useLocalSearchParams<{ chat: string; focus?: string }>()
   const { t } = useTranslation()
   const { colors } = useTheme()
-  const insets = useSafeAreaInsets()
   const { messenger, snapshot } = useMessages()
   const { contacts } = useContactNames()
   const people = usePeople()
@@ -92,7 +88,7 @@ export function ChatDetailsScreen() {
   const [adding, setAdding] = useState(focus === 'add')
   const [confirmLeave, setConfirmLeave] = useState(false)
   useEffect(() => setName(chat?.name ?? ''), [chat?.id]) // eslint-disable-line react-hooks/exhaustive-deps
-  if (!chat || !messenger) return <View style={{ flex: 1, paddingTop: insets.top }}><ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} /><WalletScreenHeader title={t('msg_details')} onBack={() => router.back()} /></View>
+  if (!chat || !messenger) return <MessageUnavailable title={t('msg_details')} />
   const me = snapshot.me?.w ?? ''
   const group = chat.others.length > 1 || !!chat.name
   const candidates = contacts.filter(c => c.kind !== 'address' && !chat.persons.includes(c.identityKey))
@@ -101,76 +97,73 @@ export function ChatDetailsScreen() {
     if (name.trim() !== (chat.name ?? '')) void messenger.rename(chat.id, name).catch(fail)
   }
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
-      <WalletScreenHeader title={chatTitle(chat, nameOf, t('msg_just_you'))} onBack={() => { saveName(); router.back() }} />
-      <ScrollView contentContainerStyle={{ padding: spacing.lg, gap: spacing.lg }} keyboardShouldPersistTaps="handled">
-        <View style={{ alignItems: 'center' }}><ChatAvatar chat={chat} me={me} avatarOf={avatarOf} size={84} /></View>
-        {group && <TextInput value={name} autoFocus={focus === 'name'} onChangeText={setName} onBlur={saveName} maxLength={80} placeholder={t('msg_group_name')} placeholderTextColor={colors.textTertiary} style={[typography.body, styles.input, { color: colors.textPrimary, backgroundColor: colors.fillSecondary }]} accessibilityLabel={t('msg_group_name')} />}
-        <View style={[styles.card, { backgroundColor: colors.surfaceRaised }]}>
-          <Text style={[typography.footnote, styles.cardHeading, { color: colors.textSecondary }]}>{t('msg_people_count', { count: chat.persons.length })}</Text>
-          {chat.persons.map(person => {
-            const devices = messenger.devicesOf(person).length
-            const agent = isAgent(x => messenger.devicesOf(x), person, me)
-            const about = person === me ? undefined : () => personSheet.openPerson(person)
-            return (
-              <View key={person} style={styles.row}>
-                {/* their face and name open who they are */}
-                <Pressable onPress={about} disabled={!about} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-                  <Avatar person={person} me={me} avatarUrl={avatarOf(person)} size={36} agent={agent} />
-                </Pressable>
-                <View style={{ flex: 1 }}>
-                  <Pressable onPress={about} disabled={!about} accessibilityRole={about ? 'button' : undefined} accessibilityLabel={agent ? t('msg_agent_label', { name: nameOf(person) }) : person === me ? t('msg_you') : nameOf(person)} accessibilityHint={about ? t('msg_cmd_whois_title') : undefined} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }, pressed && { opacity: 0.6 }]}>
-                    <Text style={[typography.headline, { color: person === me ? colors.textPrimary : nameColour(kindOf(person), colors), flexShrink: 1 }]} numberOfLines={1} maxFontSizeMultiplier={1.6}>{person === me ? t('msg_you') : nameOf(person)}</Text>
-                    {agent && <AgentTag />}
+    <>
+      <Frame title={chatTitle(chat, nameOf, t('msg_just_you'))} onBack={() => { saveName(); router.back() }}>
+          <View style={{ alignItems: 'center' }}><ChatAvatar chat={chat} me={me} avatarOf={avatarOf} size={84} /></View>
+          {group && <Field value={name} autoFocus={focus === 'name'} onChangeText={setName} onBlur={saveName} maxLength={80} label={t('msg_group_name')} />}
+          <View style={[styles.card, { backgroundColor: colors.surfaceRaised }]}>
+            <Text style={[typography.footnote, styles.cardHeading, { color: colors.textSecondary }]}>{t('msg_people_count', { count: chat.persons.length })}</Text>
+            {chat.persons.map(person => {
+              const devices = messenger.devicesOf(person).length
+              const agent = isAgent(x => messenger.devicesOf(x), person, me)
+              const about = person === me ? undefined : () => personSheet.openPerson(person)
+              return (
+                <View key={person} style={styles.row}>
+                  {/* their face and name open who they are */}
+                  <Pressable onPress={about} disabled={!about} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+                    <Avatar person={person} me={me} avatarUrl={avatarOf(person)} size={36} agent={agent} />
                   </Pressable>
-                  {person !== me && selfChosen(person) && <Text style={[typography.footnote, { color: colors.textSecondary }]}>{t('msg_name_they_chose')}</Text>}
-                  {devices > 1 && <Text style={[typography.footnote, { color: colors.textSecondary }]}>{t('msg_devices_count', { count: devices })}</Text>}
-                  {person !== me && !isContact(person) && <Button label={t('msg_add_to_contacts')} variant="plain" size="medium" icon="person-add-outline" onPress={() => personSheet.namePerson(person)} accessibilityLabel={`${t('msg_add_to_contacts')}: ${nameOf(person)}`} style={{ alignSelf: 'flex-start', marginStart: -spacing.sm }} />}
+                  <View style={{ flex: 1 }}>
+                    <Pressable onPress={about} disabled={!about} accessibilityRole={about ? 'button' : undefined} accessibilityLabel={agent ? t('msg_agent_label', { name: nameOf(person) }) : person === me ? t('msg_you') : nameOf(person)} accessibilityHint={about ? t('msg_cmd_whois_title') : undefined} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }, pressed && { opacity: 0.6 }]}>
+                      <Text style={[typography.headline, { color: person === me ? colors.textPrimary : nameColour(kindOf(person), colors), flexShrink: 1 }]} numberOfLines={1} maxFontSizeMultiplier={1.6}>{person === me ? t('msg_you') : nameOf(person)}</Text>
+                      {agent && <AgentTag />}
+                    </Pressable>
+                    {person !== me && selfChosen(person) && <Text style={[typography.footnote, { color: colors.textSecondary }]}>{t('msg_name_they_chose')}</Text>}
+                    {devices > 1 && <Text style={[typography.footnote, { color: colors.textSecondary }]}>{t('msg_devices_count', { count: devices })}</Text>}
+                    {person !== me && !isContact(person) && <Button label={t('msg_add_to_contacts')} variant="plain" size="medium" icon="person-add-outline" onPress={() => personSheet.namePerson(person)} accessibilityLabel={`${t('msg_add_to_contacts')}: ${nameOf(person)}`} style={{ alignSelf: 'flex-start', marginStart: -spacing.sm }} />}
+                  </View>
+                  {person !== me && <Button label={t('msg_request')} variant="plain" size="small" icon="arrow-down-outline" onPress={() => router.push({ pathname: '/pay', params: { identityKey: person, direction: 'receive' } })} />}
                 </View>
-                {person !== me && <Button label={t('msg_request')} variant="plain" size="small" icon="arrow-down-outline" onPress={() => router.push({ pathname: '/pay', params: { identityKey: person, direction: 'receive' } })} />}
-              </View>
-            )
-          })}
-          {chat.state === 'active' && (adding ? (
-            candidates.length ? candidates.map(c => (
-              <View key={c.identityKey} style={styles.row}>
-                <Avatar person={c.identityKey} avatarUrl={c.cachedAvatarUrl || avatarOf(c.identityKey)} size={32} />
-                <Text style={[typography.body, { color: colors.textPrimary, flex: 1 }]} numberOfLines={1}>{c.name || nameOf(c.identityKey)}</Text>
-                <Button label={t('msg_add')} variant="secondary" size="small" onPress={() => void messenger.addPeople(chat.id, [c.identityKey]).then(() => showToast(t('msg_added', { name: c.name || nameOf(c.identityKey) }))).catch(fail)} />
-              </View>
-            )) : <EmptyState compact art={<ContactsArt scale={0.6} />} title={t('msg_no_more_contacts')} />
-          ) : <Button label={t('msg_add_people')} variant="plain" icon="add" onPress={() => setAdding(true)} style={{ alignSelf: 'flex-start' }} />)}
-        </View>
-        {group && chat.state === 'active' && chat.createdBy === me && convertTargets(snapshot.chats).length > 0 && (
-          <Button label={t('msg_turn_into_channel')} variant="secondary" icon="pricetag-outline" onPress={() => router.push({ pathname: '/messages/convert', params: { chat: chat.id } })} fullWidth />
-        )}
-        <View style={[styles.card, styles.row, { backgroundColor: colors.surfaceRaised }]}>
-          <View style={{ flex: 1 }}>
-            <Text style={[typography.headline, { color: colors.textPrimary }]}>{t('msg_mute')}</Text>
-            <Text style={[typography.footnote, { color: colors.textSecondary }]}>{t('msg_mute_hint')}</Text>
+              )
+            })}
+            {chat.state === 'active' && (adding ? (
+              candidates.length ? candidates.map(c => (
+                <View key={c.identityKey} style={styles.row}>
+                  <Avatar person={c.identityKey} avatarUrl={c.cachedAvatarUrl || avatarOf(c.identityKey)} size={32} />
+                  <Text style={[typography.body, { color: colors.textPrimary, flex: 1 }]} numberOfLines={1}>{c.name || nameOf(c.identityKey)}</Text>
+                  <Button label={t('msg_add')} variant="secondary" size="small" onPress={() => void messenger.addPeople(chat.id, [c.identityKey]).then(() => showToast(t('msg_added', { name: c.name || nameOf(c.identityKey) }))).catch(fail)} />
+                </View>
+              )) : <EmptyState compact art={<ContactsArt scale={0.6} />} title={t('msg_no_more_contacts')} />
+            ) : <Button label={t('msg_add_people')} variant="plain" icon="add" onPress={() => setAdding(true)} style={{ alignSelf: 'flex-start' }} />)}
           </View>
-          <Switch value={!!chat.muted} onValueChange={on => void messenger.setMuted(chat.id, on).catch(fail)} accessibilityLabel={t('msg_mute')} />
-        </View>
-        {confirmLeave ? (
-          <View style={{ gap: spacing.sm }}>
-            <Text style={[typography.subhead, { color: colors.textSecondary }]}>{t('msg_leave_confirm')}</Text>
-            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <Button label={t('msg_cancel')} variant="secondary" onPress={() => setConfirmLeave(false)} style={{ flex: 1 }} />
-              <Button label={t('msg_leave')} variant="destructive" onPress={() => void messenger.leave(chat.id).then(backToMessages).catch(fail)} style={{ flex: 1 }} />
+          {group && chat.state === 'active' && chat.createdBy === me && convertTargets(snapshot.chats).length > 0 && (
+            <Button label={t('msg_turn_into_channel')} variant="secondary" icon="pricetag-outline" onPress={() => router.push({ pathname: '/messages/convert', params: { chat: chat.id } })} fullWidth />
+          )}
+          <View style={[styles.card, styles.row, { backgroundColor: colors.surfaceRaised }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={[typography.headline, { color: colors.textPrimary }]}>{t('msg_mute')}</Text>
+              <Text style={[typography.footnote, { color: colors.textSecondary }]}>{t('msg_mute_hint')}</Text>
             </View>
+            <Switch value={!!chat.muted} onValueChange={on => void messenger.setMuted(chat.id, on).catch(fail)} accessibilityLabel={t('msg_mute')} />
           </View>
-        ) : <Button label={t('msg_leave')} variant="destructive" icon="log-out-outline" onPress={() => setConfirmLeave(true)} fullWidth />}
-      </ScrollView>
+          {confirmLeave ? (
+            <View style={{ gap: spacing.sm }}>
+              <Text style={[typography.subhead, { color: colors.textSecondary }]}>{t('msg_leave_confirm')}</Text>
+              <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+                <Button label={t('msg_cancel')} variant="secondary" onPress={() => setConfirmLeave(false)} style={{ flex: 1 }} />
+                <Button label={t('msg_leave')} variant="destructive" onPress={() => void messenger.leave(chat.id).then(backToMessages).catch(fail)} style={{ flex: 1 }} />
+              </View>
+            </View>
+          ) : <Button label={t('msg_leave')} variant="destructive" icon="log-out-outline" onPress={() => setConfirmLeave(true)} fullWidth />}
+      </Frame>
       {personSheet.element}
-    </View>
+    </>
   )
 }
 
 export function DevicesScreen() {
   const { t, i18n } = useTranslation()
   const { colors } = useTheme()
-  const insets = useSafeAreaInsets()
   const { messenger, snapshot } = useMessages()
   const [busy, setBusy] = useState(false)
   const me = snapshot.me?.d
@@ -203,10 +196,7 @@ export function DevicesScreen() {
       }
     })
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
-      <WalletScreenHeader title={t('msg_your_devices')} onBack={() => router.back()} />
-      <ScrollView contentContainerStyle={{ padding: spacing.lg, gap: spacing.lg }}>
+    <Frame title={t('msg_your_devices')}>
         <Text style={[typography.subhead, { color: colors.textSecondary }]}>{t('msg_your_devices_body')}</Text>
         <View style={[styles.card, { backgroundColor: colors.surfaceRaised }]}>
           {snapshot.devices.map(device => (
@@ -247,8 +237,7 @@ export function DevicesScreen() {
             )
           })}
         </View>
-      </ScrollView>
-    </View>
+    </Frame>
   )
 }
 

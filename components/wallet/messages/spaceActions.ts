@@ -3,7 +3,7 @@
  * with the same confirmations and words everywhere.
  */
 import { useCallback } from 'react'
-import { Alert } from 'react-native'
+import { showAlert } from '@bsv/expo-wallet-toolbox/ui/components/ui/AlertCard'
 import { router, useRootNavigationState } from 'expo-router'
 import type { TFunction } from 'i18next'
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
@@ -13,19 +13,12 @@ import { friendlyError } from './errors'
 
 const fail = (error: unknown) => showToast(friendlyError(error), { type: 'error' })
 
-/**
- * Closes the Messages screens open above the wallet (a chat, its details, workspace settings), back
- * to the wallet's Messages tab, by counting them in the root stack. `dismissTo('/wallet/messages')`
- * can't be used for this: the wallet screen is singular, so "pop to" didn't find it, and leaving a
- * workspace from its settings closed the wallet underneath instead, leaving the settings on screen.
- * On the Messages tab itself it does nothing; with no wallet underneath (opened from a link) it
- * goes to Messages.
- */
+// Community lives at the index route. The wallet stack is still used by older deep links.
 export function useBackToMessages(): () => void {
   const state = useRootNavigationState()
   return useCallback(() => {
     const names = (state?.routes ?? []).map(r => r.name)
-    const wallet = names.lastIndexOf('wallet')
+    const wallet = Math.max(names.lastIndexOf('wallet'), names.lastIndexOf('index'))
     if (wallet < 0) { router.replace('/wallet/messages'); return }
     const above = names.length - 1 - wallet
     if (above > 0) router.dismiss(above)
@@ -62,10 +55,16 @@ export function confirmLeaveChannel(messenger: Messenger, chat: Pick<ChatSummary
 export function confirmLeaveWorkspace(messenger: Messenger, chat: Pick<ChatSummary, 'id' | 'name'>, t: TFunction, after?: () => void) {
   // The only admin, with others still in it: hand over first (to Members, where admins are made).
   if (messenger.soleAdmin(chat.id)) {
-    Alert.alert(t('msg_ws_sole_admin_title'), t('msg_ws_sole_admin_body', { workspace: chat.name ?? '' }), [
-      { text: t('msg_cancel'), style: 'cancel' },
-      { text: t('msg_ws_sole_admin_action'), onPress: () => router.push({ pathname: '/messages/members', params: { chat: chat.id } }) }
-    ])
+    void showAlert({
+      title: t('msg_ws_sole_admin_title'),
+      message: t('msg_ws_sole_admin_body', { workspace: chat.name ?? '' }),
+      buttons: [
+        { text: t('msg_cancel'), style: 'cancel', key: 'cancel' },
+        { text: t('msg_ws_sole_admin_action'), key: 'members' }
+      ]
+    }).then(choice => {
+      if (choice === 'members') router.push({ pathname: '/messages/members', params: { chat: chat.id } })
+    })
     return
   }
   // Nobody else in it: deleted (from all this profile's devices), not left

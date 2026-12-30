@@ -1,3 +1,4 @@
+import { Field as SearchField } from '@/components/yours/Browse'
 /**
  * Channel screens:
  * - Browse channels (/messages/browse?ws=): a workspace's open channels, each with Join or Open.
@@ -8,49 +9,34 @@
  *   others admins or remove them.
  */
 import React, { useEffect, useMemo, useState } from 'react'
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 import { router, useLocalSearchParams } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { radii, spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
 import { Button } from '@bsv/expo-wallet-toolbox/ui/components/ui/Button'
 import { GroupedSection } from '@bsv/expo-wallet-toolbox/ui/components/ui/GroupedList'
 import { ListRow } from '@bsv/expo-wallet-toolbox/ui/components/ui/ListRow'
-import ScreenGradient from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenGradient'
 import { HeaderIconButton } from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader'
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
 import { ChatArt } from '@/components/art/ChatArt'
 import { EmptyState } from '@/components/art/EmptyState'
 import { NoMatchArt } from '@/components/art/NoMatchArt'
 import { SwitchRow } from '@/components/settings/SwitchRow'
-import { WalletScreenHeader } from '@/components/wallet/WalletScreenHeader'
 import { AgentTag, Avatar, nameColour, SpaceTile } from './Avatars'
 import { MessagesMenuHost, showMessagesMenu, confirmDestructive, type MenuItem } from './menus'
 import { useMessages } from './messagesStore'
 import { usePeople } from './names'
 import { usePersonSheet } from './PersonSheet'
 import { PeoplePicker } from './PeoplePicker'
-import { Field, Frame, useAutoFocus } from './SpaceFrame'
+import { Field, Frame, MessageUnavailable, useAutoFocus } from './SpaceFrame'
 import { channelEdit, channelPreview, isAdmin, isAgent } from './spaceModel'
 import { confirmArchive, confirmLeaveChannel, toggleMute, useBackToMessages } from './spaceActions'
 import type { ChatSummary } from './core/messenger'
 import { friendlyError } from './errors'
 
 const fail = (error: unknown) => showToast(friendlyError(error), { type: 'error' })
-
-/** A screen that needs a chat and the messenger: its header alone while they load. */
-function Waiting({ title }: { title: string }) {
-  const { colors } = useTheme()
-  const insets = useSafeAreaInsets()
-  return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
-      <WalletScreenHeader title={title} onBack={() => router.back()} />
-    </View>
-  )
-}
 
 // ── Browse ──────────────────────────────────────────────────────────────────
 
@@ -87,9 +73,8 @@ export function BrowseChannelsScreen() {
         <EmptyState art={<ChatArt mode="list" />} title={t('msg_browse_empty')} action={{ label: t('msg_create_channel'), onPress: create }} />
       ) : (
         <>
-          <View style={[styles.search, { backgroundColor: colors.fillSecondary }]}>
-            <Ionicons name="search" size={16} color={colors.textSecondary} />
-            <TextInput value={query} onChangeText={setQuery} placeholder={t('msg_browse_search')} placeholderTextColor={colors.textTertiary} autoCapitalize="none" autoCorrect={false} style={[typography.body, { flex: 1, color: colors.textPrimary, paddingVertical: spacing.sm }]} accessibilityLabel={t('msg_browse_search')} />
+          <View style={{ marginHorizontal: spacing.lg, marginBottom: spacing.md }}>
+            <SearchField search label={t('msg_browse_search')} value={query} onChange={setQuery} />
           </View>
           <FlatList
             data={shown}
@@ -182,7 +167,7 @@ export function ChannelDetailsScreen({ chat }: { chat: ChatSummary }) {
   const [typedName, setName] = useState<string | null>(null)
   const [typedTopic, setTopic] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  if (!messenger) return <Waiting title={t('msg_channel_details')} />
+  if (!messenger) return <MessageUnavailable title={t('msg_channel_details')} />
   const name = typedName ?? chat.name ?? ''
   const topic = typedTopic ?? chat.x?.topic ?? ''
   const { dirty, change } = channelEdit({ name: typedName, topic: typedTopic }, { name: chat.name, topic: chat.x?.topic })
@@ -263,7 +248,7 @@ export function MembersScreen() {
     const list = details ?? (messenger && chatId ? messenger.membersOf(chatId).map(m => ({ ...m, joined: true })) : [])
     return [...list].sort((a, b) => Number(b.admin) - Number(a.admin) || nameOf(a.person).localeCompare(nameOf(b.person)))
   }, [details, messenger, chatId, nameOf])
-  if (!chat || !messenger) return <Waiting title={t('msg_members')} />
+  if (!chat || !messenger) return <MessageUnavailable title={t('msg_members')} />
   const admin = isAdmin(chat, me)
   const workspace = chat.kind === 'workspace'
 

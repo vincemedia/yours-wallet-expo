@@ -1,13 +1,11 @@
 import { openPayForRequest } from '@bsv/expo-wallet-toolbox/ui/screens/PaymentRequestsScreen'
 import React, { useCallback, useState } from 'react'
-import { View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { router, useFocusEffect } from 'expo-router'
 import {
   ArrowDownLeft,
   CircleDollarSign,
   Mail,
-  MessageSquare,
-  MessageSquarePlus,
   Plus,
   Users
 } from 'lucide-react-native'
@@ -17,77 +15,14 @@ import type { ContactRow } from '@bsv/expo-wallet-toolbox/core/contacts/contacts
 import { usePaymentRequests, useNow } from '@bsv/expo-wallet-toolbox/ui/hooks/usePaymentRequests'
 import { useMessages } from '@/components/wallet/messages/messagesStore'
 import { chatTitle, usePersonNames } from '@/components/wallet/messages/names'
-import { dmsOf, workspacesOf } from '@/components/wallet/messages/spaceModel'
+import { MessagesScreen } from '@/components/wallet/messages/MessagesScreen'
 import { EmptyState } from '@/components/art/EmptyState'
-import { ChatArt } from '@/components/art/ChatArt'
 import { ContactsArt } from '@/components/art/ContactsArt'
 import { NoMatchArt } from '@/components/art/NoMatchArt'
 import { RequestsArt } from '@/components/art/RequestsArt'
 import { Field, Pills } from './Browse'
 import { usePageState } from './PageState'
-import { Button, Row, Small, T, spread } from './UI'
-
-function Conversations() {
-  const { snapshot } = useMessages()
-  const name = usePersonNames()
-  const chats = dmsOf(snapshot.chats)
-  const groups = workspacesOf(snapshot.chats)
-  return (
-    <>
-      <View style={spread}>
-        <T size={17} weight="heavy">
-          Conversations
-        </T>
-        <Button small icon={MessageSquarePlus} label="New chat" onPress={() => router.push('/messages/new')} />
-      </View>
-      {snapshot.status === 'error' ? (
-        <T>Messages are unavailable. Open all messages to retry.</T>
-      ) : snapshot.status !== 'ready' ? (
-        <T accessibilityLiveRegion="polite">Opening encrypted messages…</T>
-      ) : (
-        !chats.length && (
-          <EmptyState
-            compact
-            art={<ChatArt scale={0.7} />}
-            title="No conversations yet"
-            body="Start an encrypted chat with a wallet contact."
-          />
-        )
-      )}
-      {chats.slice(0, 8).map(chat => (
-        <Row
-          key={chat.id}
-          icon={chat.others.length > 1 ? Users : MessageSquare}
-          title={chatTitle(chat, name, 'Just you')}
-          detail={
-            chat.muted
-              ? 'Muted'
-              : chat.last?.kind === 'payment'
-                ? 'Payment'
-                : chat.last?.body?.slice(0, 90) || 'Encrypted conversation'
-          }
-          amount={chat.unread ? String(chat.unread) : undefined}
-          onPress={() => router.push({ pathname: '/messages/[chat]', params: { chat: chat.id } })}
-        />
-      ))}
-      <Row
-        icon={MessageSquare}
-        title="All messages"
-        detail="Groups, workspaces, channels and threads"
-        onPress={() => router.push('/wallet/messages')}
-      />
-      {groups.length > 0 && <Small>Workspaces</Small>}
-      {groups.slice(0, 5).map(ws => (
-        <Row
-          key={ws.id}
-          title={ws.name || 'Workspace'}
-          icon={Users}
-          onPress={() => router.push({ pathname: '/messages/workspace', params: { ws: ws.id } })}
-        />
-      ))}
-    </>
-  )
-}
+import { Button, Row, Small, T } from './UI'
 
 function People() {
   const store = useContactsStore()
@@ -239,7 +174,6 @@ function Requests({ hidden }: { hidden: boolean }) {
           onPress={() => router.push({ pathname: '/messages/[chat]', params: { chat: chat.id } })}
         />
       ))}
-      <Row icon={MessageSquare} title="Messages and group invites" onPress={() => router.push('/wallet/messages')} />
     </>
   )
 }
@@ -248,8 +182,21 @@ export function LiveCommunity({ hidden }: { hidden: boolean }) {
   const [tab, select] = usePageState('community', 'Messages')
   return (
     <>
-      <Pills labels={['Messages', 'People', 'Requests']} value={tab} choose={select} />
-      {tab === 'Messages' ? <Conversations /> : tab === 'People' ? <People /> : <Requests hidden={hidden} />}
+      <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
+        <Pills labels={['Messages', 'People', 'Requests']} value={tab} choose={select} />
+      </View>
+      {tab === 'Messages' ? (
+        <MessagesScreen embedded />
+      ) : (
+        <ScrollView
+          key={tab}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 18, gap: 13 }}
+        >
+          {tab === 'People' ? <People /> : <Requests hidden={hidden} />}
+        </ScrollView>
+      )}
     </>
   )
 }

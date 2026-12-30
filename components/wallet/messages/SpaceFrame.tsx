@@ -1,14 +1,17 @@
 /**
  * The frame and fields shared by the workspace and channel screens: the wallet's screen header
- * on the canvas gradient, a keyboard-aware scroll, a labelled text field, and a pinned button.
+ * on the wallet background, a keyboard-aware scroll, a labelled text field, and a pinned button.
  */
 import React, { useCallback, useRef, useState } from 'react'
 import { useFocusEffect } from 'expo-router'
-import { InteractionManager, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native'
+import { ActivityIndicator, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { radii, spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
-import ScreenGradient from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenGradient'
+import { useTranslation } from 'react-i18next'
+import { EmptyState } from '@/components/art/EmptyState'
+import { ChatArt } from '@/components/art/ChatArt'
+import { useMessages } from './messagesStore'
 import { WalletScreenHeader } from '@/components/wallet/WalletScreenHeader'
 
 /**
@@ -44,7 +47,6 @@ export function Frame({ title, trailing, onBack, footer, scroll = true, children
   const insets = useSafeAreaInsets()
   return (
     <KeyboardAvoidingView style={{ flex: 1, paddingTop: insets.top, backgroundColor: colors.canvasBase }} behavior={KEYBOARD_PADS ? 'padding' : undefined}>
-      <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
       <WalletScreenHeader title={title} trailing={trailing} onBack={onBack} />
       {scroll ? (
         <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingBottom: footer ? spacing.lg : spacing.xl + insets.bottom, gap: spacing.lg, flexGrow: 1 }} keyboardDismissMode="on-drag" automaticallyAdjustKeyboardInsets={false} keyboardShouldPersistTaps="handled">{children}</ScrollView>
@@ -85,3 +87,28 @@ export function Field({ label, hint, inputRef, ...props }: TextInputProps & { la
 const styles = StyleSheet.create({
   input: { borderWidth: 1, borderRadius: radii.lg, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, minHeight: 48 }
 })
+
+// A stale notification or invite can reference a conversation that no longer exists.
+export function MessageUnavailable({ title }: { title: string }) {
+  const { snapshot } = useMessages()
+  const { colors } = useTheme()
+  const { t } = useTranslation()
+  const loading = snapshot.status !== 'ready' && snapshot.status !== 'error'
+  return (
+    <Frame title={title}>
+      <View style={{ flex: 1, justifyContent: 'center', gap: spacing.md }} accessibilityLiveRegion="polite">
+        {loading ? (
+          <ActivityIndicator color={colors.accent} accessibilityLabel={t('msg_loading')} />
+        ) : (
+          <EmptyState
+            compact
+            art={<ChatArt mode="list" scale={0.75} />}
+            title={snapshot.status === 'error'
+              ? t('msg_error', { message: snapshot.error ?? '' })
+              : t('msg_unavailable_here')}
+          />
+        )}
+      </View>
+    </Frame>
+  )
+}

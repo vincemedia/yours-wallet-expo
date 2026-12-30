@@ -1,3 +1,4 @@
+import { showAlert } from '@bsv/expo-wallet-toolbox/ui/components/ui/AlertCard'
 /**
  * A question card: an agent asking its owner, in their one-to-one DM (askModel.ts decides when, what
  * it says and which buttons it has). "{{name}} asks", the question's first lines, when it expires or
@@ -7,7 +8,7 @@
  * each button is its own, so they can be reached.
  */
 import React, { useEffect, useState } from 'react'
-import { AccessibilityInfo, Alert, StyleSheet, Text, View } from 'react-native'
+import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
@@ -106,10 +107,13 @@ export function AskCard({ m, me, name, nameOf, tone, onLink, onLongPress, onAsk,
   }
   const press = (b: AskButton) => {
     if (!b.confirm) return void answer(b)
-    Alert.alert(t('msg_ask_always_confirm'), undefined, [
-      { text: t('msg_cancel'), style: 'cancel' },
-      { text: t('msg_ask_always_allow'), onPress: () => void answer(b) }
-    ])
+    void showAlert({
+      title: t('msg_ask_always_confirm'),
+      buttons: [
+        { text: t('msg_cancel'), style: 'cancel', key: 'cancel' },
+        { text: t('msg_ask_always_allow'), key: 'allow' }
+      ]
+    }).then(choice => { if (choice === 'allow') void answer(b) })
   }
 
   const cardText = [header, plain(source, nameOf), status, view.status === 'pending' && view.denyOnly ? t('msg_ask_deny_only') : ''].filter(Boolean).join('. ')

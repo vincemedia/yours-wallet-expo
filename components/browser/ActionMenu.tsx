@@ -12,10 +12,9 @@
  */
 import React, { useCallback, useEffect, useState } from 'react'
 import { useFocusEffect } from 'expo-router'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Pressable, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import * as Clipboard from 'expo-clipboard'
-import { Share } from 'react-native'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
 import { haptics } from '@bsv/expo-wallet-toolbox/core/hooks/useHaptics'
@@ -84,6 +83,7 @@ export function linkActions(url: string): MenuAction[] {
  */
 export function ActionMenuHost({ whileFocused = false }: { whileFocused?: boolean } = {}) {
   const { colors } = useTheme()
+  const { height } = useWindowDimensions()
   const [req, setReq] = useState<MenuRequest | null>(null)
   const [visible, setVisible] = useState(false)
 
@@ -106,7 +106,7 @@ export function ActionMenuHost({ whileFocused = false }: { whileFocused?: boolea
   return (
     <Sheet visible={visible} onClose={close} fitContent>
       {req ? (
-        <View style={styles.body}>
+        <ScrollView style={{ maxHeight: height * 0.65 }} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
           <View style={[styles.head, req.preview ? styles.headWithPreview : null]}>
             {req.preview ? (
               <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -122,13 +122,13 @@ export function ActionMenuHost({ whileFocused = false }: { whileFocused?: boolea
                 {req.title}
               </Text>
               {req.subtitle ? (
-                <Text style={[styles.subtitle, { color: colors.textSecondary }]} numberOfLines={1}>
+                <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
                   {req.subtitle}
                 </Text>
               ) : null}
             </View>
           </View>
-          {req.chips ? (
+          {req.chips?.length ? (
             <View style={styles.chips}>
               {req.chips.map(chip => (
                 <Pressable
@@ -164,7 +164,7 @@ export function ActionMenuHost({ whileFocused = false }: { whileFocused?: boolea
               />
             ))}
           </GroupedSection>
-        </View>
+        </ScrollView>
       ) : null}
     </Sheet>
   )
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   headText: { flex: 1 },
   title: { ...typography.headline },
   subtitle: { ...typography.footnote, marginTop: 2 },
-  chips: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingBottom: spacing.md },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingBottom: spacing.md },
   chip: { minWidth: 48, minHeight: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   chipText: { fontSize: 24 }
 })

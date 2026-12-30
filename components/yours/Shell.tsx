@@ -1,6 +1,7 @@
 import Sheet from '@bsv/expo-wallet-toolbox/ui/components/ui/Sheet'
 import { HoldingActions, RestoreOrdinal } from './HoldingActions'
 import { TokenRows } from './TokenRows'
+import { MessagesOverlays } from '@/components/wallet/messages/MessagesScreen'
 import { LiveCommunity } from './LiveCommunity'
 import { cashDisplay, Annotation, Ledger, SavedRequests, useFiat } from './CashLedger'
 import { MediaView } from './MediaView'
@@ -203,7 +204,10 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
   const [storedFolders, save] = useState<Folders>({})
   const folders = demo?.account.folders ?? storedFolders
   const [term, billing] = useState<'monthly' | 'yearly'>('monthly')
-  const [compact, fold] = useState(false)
+  const [scrolled, fold] = useState(false)
+  // Community owns its scroll view, so it never inherits the previous tab's compact bar.
+  const embeddedCommunity = !!live && !stack.length && tab === 1
+  const compact = scrolled && !embeddedCommunity
   const [refreshing, refresh] = useState(false)
   const scroll = useRef<ScrollView>(null)
   const { top, bottom } = useSafeAreaInsets()
@@ -1847,7 +1851,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
           )}
         </>
       )
-    if (tab === 1) return tools ? <Community {...tools} /> : <LiveCommunity hidden={hidden} />
+    if (tab === 1) return tools && <Community {...tools} />
     if (!account)
       return (
         <>
@@ -2033,35 +2037,41 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
               </>
             )}
           </View>
-          <ScrollView
-            ref={scroll}
-            keyboardDismissMode="on-drag"
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}
-            onScroll={e => {
-              const y = Math.max(0, e.nativeEvent.contentOffset.y)
-              position?.scrollTo(y)
-              fold(y > 120)
-            }}
-            scrollEventThrottle={64}
-            contentContainerStyle={{ gap: 13, paddingHorizontal: 16, paddingBottom: live ? 18 : 120 + bottom }}
-            refreshControl={
-              live ? (
-                <RefreshControl
-                  refreshing={refreshing}
-                  tintColor={c.green}
-                  onRefresh={() => {
-                    refresh(true)
-                    void live.refresh().finally(() => refresh(false))
-                  }}
-                />
-              ) : undefined
-            }
-          >
-            <Position.Provider key={tab} value={position}>
-              {contents()}
+          {embeddedCommunity ? (
+            <Position.Provider value={position}>
+              <LiveCommunity hidden={hidden} />
             </Position.Provider>
-          </ScrollView>
+          ) : (
+            <ScrollView
+              ref={scroll}
+              keyboardDismissMode="on-drag"
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+              onScroll={e => {
+                const y = Math.max(0, e.nativeEvent.contentOffset.y)
+                position?.scrollTo(y)
+                fold(y > 120)
+              }}
+              scrollEventThrottle={64}
+              contentContainerStyle={{ gap: 13, paddingHorizontal: 16, paddingBottom: live ? 18 : 120 + bottom }}
+              refreshControl={
+                live ? (
+                  <RefreshControl
+                    refreshing={refreshing}
+                    tintColor={c.green}
+                    onRefresh={() => {
+                      refresh(true)
+                      void live.refresh().finally(() => refresh(false))
+                    }}
+                  />
+                ) : undefined
+              }
+            >
+              <Position.Provider key={tab} value={position}>
+                {contents()}
+              </Position.Provider>
+            </ScrollView>
+          )}
           <View
             style={[
               row,
@@ -2155,6 +2165,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
           {live && scanning && <ScanCode visible onClose={() => scan(false)} onOpenUrl={url => void openSite(url)} />}
         </View>
       </KeyboardAvoidingView>
+      {embeddedCommunity && <MessagesOverlays />}
       {notice && (
         <Sheet visible fitContent heightPercent={0.85} onClose={() => notify(undefined)} title={notice.title}>
           <ScrollView contentContainerStyle={{ gap: 14, padding: 20, paddingBottom: bottom + 20 }}>

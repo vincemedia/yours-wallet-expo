@@ -15,10 +15,8 @@ import { useTranslation } from 'react-i18next'
 import * as Clipboard from 'expo-clipboard'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { radii, spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
-import ScreenGradient from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenGradient'
 import { HeaderIconButton, ScreenHeader } from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader'
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
-import { WalletScreenHeader } from '@/components/wallet/WalletScreenHeader'
 import { AgentTag, ChatAvatar, nameColour } from './Avatars'
 import { Composer } from './Composer'
 import { MessageRow, type RowItem } from './MessageRow'
@@ -31,7 +29,7 @@ import { usePersonSheet } from './PersonSheet'
 import { openInBrowser } from './openInBrowser'
 import { buildRows } from './rowItems'
 import { useChatCommands } from './useChatCommands'
-import { KEYBOARD_PADS } from './SpaceFrame'
+import { KEYBOARD_PADS, MessageUnavailable } from './SpaceFrame'
 import { useAmountText } from './useAmountText'
 import { canEditMessage, canPost, canRemoveMessage, chipForChat, isAdmin, isAgent, workspacesOf } from './spaceModel'
 import { decodeMentions } from './core/format'
@@ -183,14 +181,7 @@ export function ThreadScreen() {
     [channel, group, me, nameOf, avatarOf, onActions, openThread, toggle, showWho, openPicker, onPayRequest, onCancelRequest, askChat, askCanAnswer, onAsk, openPerson]
   )
 
-  if (!chat || !messenger) {
-    return (
-      <View style={{ flex: 1, paddingTop: insets.top }}>
-        <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
-        <WalletScreenHeader title={t('msg_title')} onBack={() => router.back()} />
-      </View>
-    )
-  }
+  if (!chat || !messenger) return <MessageUnavailable title={t('msg_title')} />
   const title = chatTitle(chat, nameOf, t('msg_just_you'))
   const agentChat = !group && chat.others.length === 1 && isAgent(x => messenger.devicesOf(x), chat.others[0], me)
   const devices = group ? 0 : messenger.devicesOf(chat.others[0] ?? '').length
@@ -293,8 +284,8 @@ export function ThreadScreen() {
   )
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, paddingTop: insets.top }} behavior={KEYBOARD_PADS ? 'padding' : undefined}>
-      <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
+    <KeyboardAvoidingView style={{ flex: 1, paddingTop: insets.top, backgroundColor: colors.background }} behavior={KEYBOARD_PADS ? 'padding' : undefined}>
+
       <ScreenHeader
         onBack={() => router.back()}
         center={

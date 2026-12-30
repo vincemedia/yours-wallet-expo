@@ -1,23 +1,12 @@
-/**
- * The Messages tab. A row of chips under the title picks what the list shows: Direct messages
- * (requests, then every DM, and a floating "+" for a new chat), Threads (the followed threads), or
- * one workspace (its name with a "…" menu, people asking to join through your invite link, its
- * channels, Browse channels and Create a channel). A "+" chip starts a workspace or joins one with
- * a link. The pick is remembered per profile, and opening a chat selects its chip. Touch and hold
- * a row for Mute, Mark as read and Leave. "…" has your devices, how long to keep messages, mark all
- * as read and Link a device. A port of desktop's Messages list.
- */
 import { plain } from './core/format'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { AccessibilityInfo, ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native'
+import { AccessibilityInfo, ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native'
 import { router } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { radii, spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
-import ScreenGradient from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenGradient'
-import { HeaderIconButton } from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader'
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
 import { Button } from '@bsv/expo-wallet-toolbox/ui/components/ui/Button'
 import { ChatArt } from '@/components/art/ChatArt'
@@ -30,7 +19,10 @@ import { AgentTag, ChatAvatar } from './Avatars'
 import { KnockRow } from './KnockRow'
 import { keepOptions, setKeep } from './keepMessages'
 import { confirmDestructive, MessagesMenuHost, showMessagesMenu, type MenuItem } from './menus'
-import { SwitcherSheet, SwitcherTitle } from './SpaceSwitcher'
+import { SpaceSwitcher } from './SpaceSwitcher'
+import { Field } from '@/components/yours/Browse'
+import { Button as YoursButton, IconButton, row } from '@/components/yours/UI'
+import { Ellipsis, MessageSquarePlus } from 'lucide-react-native'
 import { useAmountText } from './useAmountText'
 import { commandPreview } from './commandModel'
 import { useNamePrompt, useSelectedChip } from './messagesPrefs'
@@ -45,7 +37,6 @@ import { friendlyError } from './errors'
 
 type Row =
   | { kind: 'heading'; key: string; title: string }
-  | { kind: 'hint'; key: string }
   | { kind: 'knock'; key: string; ws: string; wsName: string; person: string }
   | { kind: 'chat'; key: string; chat: ChatSummary; section: 'request' | 'channel' | 'dm'; title: string; quiet: boolean; preview: string; when: string; agent: boolean }
   | { kind: 'link'; key: string; icon: React.ComponentProps<typeof Ionicons>['name']; label: string; onPress: () => void }
@@ -93,7 +84,7 @@ const ChatRow = React.memo(function ChatRow({ chat: c, section, title, quiet, pr
       accessibilityHint={t('msg_row_hint')}
       accessibilityActions={[{ name: 'actions', label: t('msg_more') }]}
       onAccessibilityAction={() => onMenu(c)}
-      style={({ pressed }) => [styles.row, channel && styles.channelRow, { backgroundColor: pressed ? colors.fillTertiary : 'transparent' }]}
+      style={({ pressed }) => [styles.row, channel && styles.channelRow, { backgroundColor: pressed ? colors.fillTertiary : colors.surfaceRaised }]}
       accessibilityRole="button"
       accessibilityLabel={channel ? `${spokenTitle}${c.unread ? `. ${t('msg_unread_count', { count: c.unread })}` : ''}${c.muted ? `. ${t('msg_muted')}` : ''}` : label}
     >
@@ -120,7 +111,7 @@ const ChatRow = React.memo(function ChatRow({ chat: c, section, title, quiet, pr
 function Badge({ count, muted }: { count: number; muted: boolean }) {
   const { colors } = useTheme()
   return (
-    <View style={[styles.badge, { backgroundColor: muted ? colors.textQuaternary : colors.textPrimary }]}>
+    <View style={[styles.badge, { backgroundColor: muted ? colors.textSecondary : colors.accent }]}>
       <Text style={[styles.badgeText, { color: colors.background }]}>{count > 99 ? '99+' : count}</Text>
     </View>
   )
@@ -130,7 +121,7 @@ function SimpleRow({ icon, label, onPress, badge, hint }: { icon: React.Componen
   const { colors } = useTheme()
   const { t } = useTranslation()
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}${badge ? `. ${t('msg_unread_count', { count: badge })}` : ''}`} accessibilityHint={hint} style={({ pressed }) => [styles.row, styles.channelRow, { backgroundColor: pressed ? colors.fillTertiary : 'transparent' }]}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}${badge ? `. ${t('msg_unread_count', { count: badge })}` : ''}`} accessibilityHint={hint} style={({ pressed }) => [styles.row, styles.channelRow, { backgroundColor: pressed ? colors.fillTertiary : colors.surfaceRaised }]}>
       <View style={[styles.tile, { backgroundColor: colors.fillSecondary }]}><Ionicons name={icon} size={18} color={colors.textPrimary} /></View>
       <Text style={[typography.body, { color: colors.textPrimary, flex: 1, fontWeight: badge ? '700' : '400' }]} numberOfLines={1} maxFontSizeMultiplier={1.6}>{label}</Text>
       {!!badge && <Badge count={badge} muted={false} />}
@@ -140,7 +131,7 @@ function SimpleRow({ icon, label, onPress, badge, hint }: { icon: React.Componen
 
 // ── Screen ──────────────────────────────────────────────────────────────────
 
-export function MessagesScreen() {
+export function MessagesScreen({ embedded = false }: { embedded?: boolean }) {
   const { t, i18n } = useTranslation()
   const { colors } = useTheme()
   const insets = useSafeAreaInsets()
@@ -151,11 +142,8 @@ export function MessagesScreen() {
   const amountText = useAmountText()
   const [query, setQuery] = useState('')
   const [refreshing, setRefreshing] = useState(false)
-  /** the sheet the title opens: every view, and starting or joining a workspace */
-  const [switching, setSwitching] = useState(false)
   const me = snapshot.me?.w
   const [saved, select] = useSelectedChip(me)
-  const namePrompt = useNamePrompt(me, !!messenger?.displayName)
 
   const incoming = snapshot.incoming
   const bringing = incoming ? (incoming.from ? t('msg_incoming_device', { device: incoming.from }) : t('msg_incoming_other')) : ''
@@ -194,7 +182,6 @@ export function MessagesScreen() {
 
     const out: Row[] = []
     if (active === DMS_CHIP) {
-      if (!workspaces.length && !q) out.push({ kind: 'hint', key: 'hint' })
       const requests = snapshot.requests.filter(match)
       if (requests.length) out.push({ kind: 'heading', key: 'h:requests', title: t('msg_requests', { count: requests.length }) }, ...requests.map(c => chatRow(c, 'request')))
       const all = dmsOf(snapshot.chats).filter(match)
@@ -219,7 +206,7 @@ export function MessagesScreen() {
       }
     }
     return out
-  }, [snapshot, query, nameOf, kindOf, t, i18n.language, workspaces, workspace, wsActive, active, messenger, amountText, me])
+  }, [snapshot, query, nameOf, kindOf, t, i18n.language, workspace, wsActive, active, messenger, amountText, me])
   // an empty list's message goes in the list's footer, so it can fill the space and centre in it
   const emptyRow = rows.find((r): r is Extract<Row, { kind: 'empty' }> => r.kind === 'empty')
   const listRows = useMemo(() => rows.filter(r => r.kind !== 'empty'), [rows])
@@ -270,6 +257,7 @@ export function MessagesScreen() {
   }
   const addMenu = () =>
     showMessagesMenu({
+      title: t('msg_workspaces_heading'),
       items: [
         { key: 'start', label: t('msg_start_workspace'), icon: 'add-circle-outline', onPress: () => router.push('/messages/new-workspace') },
         { key: 'join', label: t('msg_join_with_link'), icon: 'link-outline', onPress: () => router.push('/messages/join') }
@@ -299,8 +287,7 @@ export function MessagesScreen() {
       case 'no-match':
         return <EmptyState art={<NoMatchArt />} title={t('msg_no_match')} />
       default:
-        // New chat is the button at the bottom, as Contacts has New contact
-        return <EmptyState art={<ChatArt mode="list" />} title={t('msg_empty_title')} body={t('msg_empty_body')} />
+        return <EmptyState compact art={<ChatArt mode="list" scale={0.75} />} title={t('msg_empty_title')} body={t('msg_empty_body')} />
     }
   }
 
@@ -308,17 +295,6 @@ export function MessagesScreen() {
     switch (item.kind) {
       case 'heading':
         return <Text style={[styles.heading, { color: colors.textSecondary }]} accessibilityRole="header" maxFontSizeMultiplier={1.6}>{item.title}</Text>
-      case 'hint':
-        return (
-          <Pressable onPress={addMenu} accessibilityRole="button" accessibilityLabel={`${t('msg_no_workspaces_title')}. ${t('msg_no_workspaces_body')}`} style={({ pressed }) => [styles.hint, { backgroundColor: pressed ? colors.fillSecondary : colors.fillTertiary }]}>
-            <Ionicons name="business-outline" size={20} color={colors.textSecondary} />
-            <View style={{ flex: 1 }}>
-              <Text style={[typography.subhead, { color: colors.textPrimary, fontWeight: '600' }]} maxFontSizeMultiplier={1.6}>{t('msg_no_workspaces_title')}</Text>
-              <Text style={[typography.footnote, { color: colors.textSecondary }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} maxFontSizeMultiplier={1.6}>{t('msg_no_workspaces_body')}</Text>
-            </View>
-            <Ionicons name="add" size={20} color={colors.textSecondary} />
-          </Pressable>
-        )
       case 'knock':
         return <View style={styles.knockWrap}><KnockRow ws={item.ws} workspace={item.wsName} person={item.person} name={nameOf(item.person)} avatar={avatarOf(item.person)} chosen={selfChosen(item.person)} onAnswer={answerKnock} /></View>
       case 'link':
@@ -334,9 +310,8 @@ export function MessagesScreen() {
   // No wallet yet (browsing without one): Messages can't run, so say why instead of "No messages yet".
   if (!walletBuilt) {
     return (
-      <View style={{ flex: 1, paddingTop: insets.top }}>
-        <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
-        <WalletTabHeader title={t('msg_title')} />
+      <View style={{ flex: 1, paddingTop: embedded ? 0 : insets.top, backgroundColor: colors.background }}>
+        {!embedded && <WalletTabHeader title={t('msg_title')} />}
         <View style={styles.centred}>
           <EmptyState art={<ChatArt mode="list" />} title={t('msg_no_wallet_title')} body={t('msg_no_wallet_body')}>
             <Button label={t('home_wallet_title')} haptic="tap" onPress={() => router.push('/wallet')} />
@@ -348,9 +323,8 @@ export function MessagesScreen() {
   // The wallet is there but Messages is still starting: a quiet loading state, not an empty list.
   if (!messenger && snapshot.status !== 'error') {
     return (
-      <View style={{ flex: 1, paddingTop: insets.top }}>
-        <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
-        <WalletTabHeader title={t('msg_title')} />
+      <View style={{ flex: 1, paddingTop: embedded ? 0 : insets.top, backgroundColor: colors.background }}>
+        {!embedded && <WalletTabHeader title={t('msg_title')} />}
         <View style={styles.centred} accessible accessibilityRole="progressbar" accessibilityLabel={t('msg_loading')} accessibilityLiveRegion="polite">
           <ActivityIndicator color={colors.textSecondary} />
           <Text style={[typography.footnote, { color: colors.textSecondary, marginTop: spacing.sm }]}>{t('msg_loading')}</Text>
@@ -360,16 +334,21 @@ export function MessagesScreen() {
   }
 
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
-      <WalletTabHeader title={t('msg_title')} center={<SwitcherTitle chips={chips} active={active} onPress={() => setSwitching(true)} />} trailing={<HeaderIconButton icon="ellipsis-horizontal" onPress={moreMenu} accessibilityLabel={workspace ? `${t('msg_more')}: ${workspace.name ?? ''}` : t('msg_more')} />} />
-      <SwitcherSheet visible={switching} chips={chips} active={active} onSelect={select} onStart={() => router.push('/messages/new-workspace')} onJoin={() => router.push('/messages/join')} onClose={() => setSwitching(false)} />
-      {active !== THREADS_CHIP && (
-      <View style={[styles.search, { backgroundColor: colors.fillSecondary }]}>
-        <Ionicons name="search" size={16} color={colors.textSecondary} />
-        <TextInput value={query} onChangeText={setQuery} placeholder={t('msg_search')} placeholderTextColor={colors.textTertiary} style={[typography.body, { flex: 1, color: colors.textPrimary, paddingVertical: spacing.sm }]} accessibilityLabel={t('msg_search')} />
+    <View style={{ flex: 1, paddingTop: embedded ? 0 : insets.top, backgroundColor: colors.background }}>
+      {!embedded && <WalletTabHeader title={t('msg_title')} />}
+      <View style={[row, { paddingHorizontal: 16, flexWrap: 'wrap' }]}>
+        <View style={{ flex: 1, minWidth: 132 }}>
+          <Field search value={query} onChange={setQuery} label={t(active === DMS_CHIP ? 'msg_search' : active === THREADS_CHIP ? 'msg_search_threads' : 'msg_browse_search')} />
+        </View>
+        {active === DMS_CHIP && (
+          <YoursButton small icon={MessageSquarePlus} label={t('msg_new_chat')} disabled={!messenger} onPress={() => router.push('/messages/new')} />
+        )}
+        <IconButton icon={Ellipsis} label={workspace ? `${t('msg_more')}: ${workspace.name ?? ''}` : t('msg_more')} onPress={moreMenu} />
       </View>
-      )}
+      <SpaceSwitcher chips={chips} active={active} onSelect={id => {
+        if (id !== active) setQuery('')
+        select(id)
+      }} onAdd={addMenu} />
       {snapshot.status === 'error' && <Text style={[typography.footnote, { color: colors.error, marginHorizontal: spacing.lg }]}>{t('msg_error', { message: snapshot.error ?? '' })}</Text>}
       {incoming && (
         <View style={[styles.incoming, { backgroundColor: colors.fillTertiary }]} accessible accessibilityRole="progressbar" accessibilityLabel={bringing} accessibilityValue={{ min: 0, max: 100, now: percent }} accessibilityLiveRegion="polite">
@@ -385,42 +364,47 @@ export function MessagesScreen() {
           </View>
         </View>
       )}
-      {active === THREADS_CHIP ? <ThreadsList /> : (
+      {active === THREADS_CHIP ? <ThreadsList query={query} /> : (
       <FlatList
+        key={active}
         data={listRows}
         keyExtractor={row => row.key}
         renderItem={renderRow}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: spacing.sm, paddingBottom: spacing.lg, flexGrow: 1 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: embedded ? 16 : insets.bottom + 16, flexGrow: 1, gap: 8 }}
         // the empty state fills what the list leaves and sits in its middle, as in Contacts
         ListFooterComponent={emptyRow ? empty(emptyRow) : null}
         ListFooterComponentStyle={emptyRow ? styles.emptyFill : undefined}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void Promise.resolve(messenger?.refresh()).catch(() => {}).finally(() => setRefreshing(false)) }} />}
       />
       )}
-      {/* The one way into a new DM: a full-width button at the bottom, as Contacts has New contact */}
-      {active === DMS_CHIP && (
-        <View style={[styles.footer, { paddingBottom: Math.max(12, insets.bottom + 6) }]}>
-          <Button label={t('msg_new_chat')} icon="create-outline" haptic="tap" fullWidth disabled={!messenger} onPress={() => router.push('/messages/new')} />
-        </View>
-      )}
+      {!embedded && <MessagesOverlays />}
+    </View>
+  )
+}
+
+// Sheets use absolute positioning. Mount them above the whole wallet when the inbox is embedded.
+export function MessagesOverlays() {
+  const { messenger, snapshot } = useMessages()
+  const namePrompt = useNamePrompt(snapshot.me?.w, !!messenger?.displayName)
+  return (
+    <>
       <MessagesMenuHost />
       <NamePromptSheet visible={namePrompt.visible} onClose={namePrompt.dismiss} />
-    </View>
+    </>
   )
 }
 
 const styles = StyleSheet.create({
   centred: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.lg, paddingBottom: 96 },
   heading: { ...typography.footnote, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4, marginTop: spacing.lg, marginBottom: spacing.xs, marginHorizontal: spacing.md },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, borderRadius: radii.lg },
+  row: { minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, borderRadius: radii.lg },
   channelRow: { minHeight: 48, paddingVertical: spacing.sm },
   rowText: { flex: 1, minWidth: 0, gap: 2 },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   tile: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   badge: { minWidth: 20, height: 20, paddingHorizontal: 6, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontSize: 11, fontWeight: '700' },
-  hint: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginHorizontal: spacing.xs, marginTop: spacing.xs, padding: spacing.md, borderRadius: radii.lg },
   knockWrap: { marginHorizontal: spacing.xs, marginTop: spacing.sm },
   emptyActions: { gap: spacing.sm, marginTop: spacing.lg, alignSelf: 'stretch', alignItems: 'center' },
   incoming: { marginHorizontal: spacing.lg, marginBottom: spacing.sm, padding: spacing.md, borderRadius: radii.lg, gap: spacing.md },
@@ -428,9 +412,6 @@ const styles = StyleSheet.create({
   incomingIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   track: { height: 4, borderRadius: 2, overflow: 'hidden' },
   fill: { height: 4, borderRadius: 2 },
-  // Rounded like the Activity tab's search field
-  search: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginHorizontal: spacing.lg, marginBottom: spacing.sm, paddingHorizontal: spacing.md, minHeight: 40, borderRadius: radii.md },
-  footer: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.md },
   emptyFill: { flex: 1, justifyContent: 'center' }
 })
 

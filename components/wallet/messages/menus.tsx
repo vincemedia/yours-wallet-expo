@@ -1,11 +1,5 @@
-/**
- * Messages' action menus: the "…" buttons and long presses. iOS shows its native action sheet; Android
- * shows the app's own action menu (the browser's ActionMenu, a Sheet). Same rules on both: destructive
- * items last and red, then Cancel. A screen that opens a menu mounts <MessagesMenuHost /> so the Android
- * sheet draws above it.
- */
+import { showAlert } from '@bsv/expo-wallet-toolbox/ui/components/ui/AlertCard'
 import React from 'react'
-import { ActionSheetIOS, Alert, Platform } from 'react-native'
 import type { Ionicons } from '@expo/vector-icons'
 import { ActionMenuHost, showActionMenu } from '@/components/browser/ActionMenu'
 import i18n from '@/context/i18n/browserTranslations'
@@ -23,22 +17,12 @@ export interface MenuChip { key: string; label: string; name: string; onPress: (
 
 export function MessagesMenuHost() {
   // only while its screen is on show: the wallet's tabs stay mounted behind each other
-  return Platform.OS === 'android' ? <ActionMenuHost whileFocused /> : null
+  return <ActionMenuHost whileFocused />
 }
 
 export function showMessagesMenu({ title, subtitle, chips = [], items }: { title?: string; subtitle?: string; chips?: MenuChip[]; items: MenuItem[] }) {
   // Destructive last, whatever order the caller gave (a stable sort).
   const ordered = [...items.filter(i => !i.destructive), ...items.filter(i => i.destructive)]
-  if (Platform.OS === 'ios') {
-    const picks: { onPress: () => void; destructive?: boolean; label: string }[] = [...chips.map(c => ({ label: c.label, onPress: c.onPress })), ...ordered]
-    const destructive = picks.flatMap((p, i) => (p.destructive ? [i] : []))
-    ActionSheetIOS.showActionSheetWithOptions(
-      { title, message: subtitle, options: [...picks.map(p => p.label), i18n.t('msg_cancel')], cancelButtonIndex: picks.length, destructiveButtonIndex: destructive.length ? destructive : undefined },
-      // let the sheet finish closing before the pick opens an alert or another screen
-      i => { if (picks[i]) setTimeout(picks[i].onPress, 150) }
-    )
-    return
-  }
   showActionMenu({
     title: title ?? '',
     subtitle,
@@ -49,8 +33,13 @@ export function showMessagesMenu({ title, subtitle, chips = [], items }: { title
 
 /** "Are you sure?" for something that can't be undone: Cancel, then the red action. */
 export function confirmDestructive({ title, message, action, onConfirm }: { title: string; message?: string; action: string; onConfirm: () => void }) {
-  Alert.alert(title, message, [
-    { text: i18n.t('msg_cancel'), style: 'cancel' },
-    { text: action, style: 'destructive', onPress: onConfirm }
-  ])
+  void showAlert({
+    title, message,
+    buttons: [
+      { text: i18n.t('msg_cancel'), style: 'cancel', key: 'cancel' },
+      { text: action, style: 'destructive', key: 'confirm' }
+    ]
+  }).then(choice => {
+    if (choice === 'confirm') onConfirm()
+  })
 }
