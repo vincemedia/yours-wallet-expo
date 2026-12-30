@@ -93,7 +93,7 @@ The mainnet Catalog reads listings and sales from the [1Sat APIs](https://docs.1
 
 ## Personalize a live wallet
 
-These features are included in [Android preview 4](android.md) and current source builds.
+These features are included in [Android preview 6](android.md) and current source builds.
 
 ### Decks and Cash
 

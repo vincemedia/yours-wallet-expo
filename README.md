@@ -6,7 +6,7 @@
 
 **Send and receive Bitcoin SV, browse your collectibles and keep separate wallets in one app.**
 
-[Download the Android APK](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.4/yours-wallet-1.8.1-preview.4.apk) · [Watch the launch trailer](video/yours-wallet.mp4) · [Build for Android or iOS](#build-from-source)
+[Download the Android APK](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.6/yours-wallet-1.8.1-preview.6.apk) · [Watch the launch trailer](video/yours-wallet.mp4) · [Build for Android or iOS](#build-from-source)
 
 <a href="video/yours-wallet.mp4"><img src="docs/images/yours-wallet-preview.gif" width="100%" alt="Watch the Yours Wallet trailer. Follow a demo payment between two decks, flip through an album and unwrap a gift."></a>
 
@@ -43,11 +43,11 @@ See [how the mobile app and browser extension work together](docs/product-family
 
 ## Install on Android
 
-[Yours Wallet 1.8.1 · Android preview 4](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.4/yours-wallet-1.8.1-preview.4.apk) · 160 MiB · Android 7.0+ · 64-bit ARM or x86
+[Yours Wallet 1.8.1 · Android preview 6](https://github.com/vincemedia/yours-wallet-expo/releases/download/v1.8.1-preview.6/yours-wallet-1.8.1-preview.6.apk) · 160 MiB · Android 7.0+ · 64-bit ARM or x86
 
-The instructions here follow the current source. In the linked preview 4, **Exit demo** opens setup, tapping a deck row switches decks and holding a row previews it.
+Already using Yours Preview? Choose **Update** to keep your wallet data. In Decks, tap a row to preview it and choose **Switch** to activate it.
 
-1. On your phone, open the download link above and save the APK. You can [verify its checksum](docs/android.md#verify-the-download-from-a-computer) against the [release notes](https://github.com/vincemedia/yours-wallet-expo/releases/tag/v1.8.1-preview.4).
+1. On your phone, open the download link above and save the APK. You can [verify its checksum](docs/android.md#verify-the-download-from-a-computer) against the [release notes](https://github.com/vincemedia/yours-wallet-expo/releases/tag/v1.8.1-preview.6).
 2. Open the APK from **Downloads**. If prompted, temporarily allow the browser or file manager to install unknown apps. Tap **Install** or **Update**.
 3. Open **Yours Preview** and turn off the temporary installation permission. [View the full sideloading guide](docs/android.md) for device-specific steps.
 
@@ -55,7 +55,7 @@ Updating keeps your saved network. If installation fails, [check the signing and
 
 ## What can I do with my own wallet?
 
-Preview 4 includes [deck customization, portfolio tracking, gifts and price alerts](docs/yours-wallet.md#personalize-a-live-wallet).
+Preview 6 brings [messages, contacts and requests](docs/yours-wallet.md#community-with-your-wallet) together in Community. You can also [customize decks, track your portfolio and set price alerts](docs/yours-wallet.md#personalize-a-live-wallet).
 
 | Feature | With your wallet | In the demo |
 | --- | --- | --- |
