@@ -2,21 +2,15 @@
  * The security check-up, in one place: the top of the wallet's Settings tab and the
  * Browser's "Security check-up" sheet both render this.
  *
- * Desktop's design (pages/Dashboard/Settings/index.tsx → SecurityCheckup): a header
- * "Security check-up" with "{{done}} of {{total}} done", a status line with a shield (the
- * one thing to do next, or "Your wallet is protected"), then a card of rows, each with its
- * status on the right and its fix one tap away.
- *
  * Every row reads state the app already keeps (the backup attestation, vault key coverage,
  * the encrypted cloud backup, the app lock and app-switcher cover, the auto-pay limit,
  * sites holding standing wallet grants). Where each fix lives differs by host, so the host
  * passes how to get there.
  */
-import React, { useCallback, useEffect, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useTranslation } from 'react-i18next'
-import { Ionicons } from '@expo/vector-icons'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useTheme } from '@bsv/expo-wallet-toolbox/core/theme/ThemeContext'
 import { spacing, typography } from '@bsv/expo-wallet-toolbox/core/theme/tokens'
@@ -29,7 +23,6 @@ import {
 } from '@bsv/expo-wallet-toolbox/core/services/vault/backupAttestation'
 import { GroupedSection } from '@bsv/expo-wallet-toolbox/ui/components/ui/GroupedList'
 import { ListRow } from '@bsv/expo-wallet-toolbox/ui/components/ui/ListRow'
-import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
 import { useVault } from '@bsv/expo-wallet-toolbox/core/context/VaultContext'
 import { useVaultCoverage } from '@bsv/expo-wallet-toolbox/ui/hooks/useVaultCoverage'
 import { vaultStore } from '@bsv/expo-wallet-toolbox/core/services/vault/vaultStore'
@@ -43,7 +36,7 @@ import { readWalletGrants, siteKey, type SiteGrants } from '@/utils/walletGrants
 import { lastUsedIndex, reviewApps, type AppsReview } from '@/utils/appPermissions'
 import { listRequestsNow } from '@bsv/expo-wallet-toolbox/core/permissions/requestLog'
 import { relativeTime } from '@/utils/relativeTime'
-import { securityOverview, type Check, type CheckId, type CheckStatus } from '@/utils/securityCheckup'
+import { securityOverview, type Check, type CheckStatus } from '@/utils/securityCheckup'
 import { backupCheckDue } from '@/utils/backupCheck'
 import { onAutoPayChange, readAutoPay } from '@/components/wallet/settings/autoPay'
 
@@ -222,12 +215,6 @@ function SecurityCheckupCardBase({
     }
   }, [grantManager])
 
-  const turnOnAppLock = useCallback(async () => {
-    if (securityStore.appLockEnabled) return
-    const result = await securityStore.enableAppLock(t('app_lock_enable_prompt'))
-    if (result === 'unavailable') showToast(t('private_lock_unavailable'), { type: 'error' })
-  }, [t])
-
   const backupStatus: CheckStatus = backup === 'loading' ? 'info' : backup === 'missing' ? 'review' : 'ok'
   // Desktop's yearly "Check your backup": once there's a backup of a recovery phrase to check.
   const showBackupCheck = hasWallet && profilesSupported && backup !== 'loading' && backup !== 'missing'
@@ -250,52 +237,6 @@ function SecurityCheckupCardBase({
     ...(showApps ? [{ id: 'stale-spending' as const, status: staleStatus }] : [])
   ]
   const overview = securityOverview(checks)
-  const left = overview.total - overview.done
-
-  /** What the next step does, so the status line is a shortcut to it. */
-  const fixes: Record<CheckId, (() => void) | undefined> = {
-    backup: () => onNavigate('/auth/mnemonic?flow=backup'),
-    'backup-check': () => onNavigate('/backup-check'),
-    vault: () => onNavigate('/vault'),
-    'app-lock': () => void turnOnAppLock(),
-    switcher: () => securityStore.setHideInAppSwitcher(true),
-    cloud: onOpenCloudBackup,
-    'stale-spending': onOpenWalletAccess,
-    'identity-apps': onOpenWalletAccess
-  }
-  const nextBody: Record<CheckId, string> = {
-    backup: t('checkup_backup_missing'),
-    'backup-check': t('sec_check_due'),
-    vault: t('checkup_vault_attention'),
-    'app-lock': t('checkup_app_lock_off'),
-    switcher: t('checkup_switcher_off'),
-    cloud: t('checkup_cloud_off'),
-    'stale-spending': t('sec_status_stale_body'),
-    'identity-apps': t('sec_item_identity_title')
-  }
-  const statusTitle =
-    overview.next === null
-      ? t('settings_v2_status_done')
-      : left === 1
-        ? t('settings_v2_status_one')
-        : t('settings_v2_status_many', { count: left })
-  // Under "N things to do": the next check by its row's name, on one line ("Next: App lock").
-  // The full explanation stays for a screen reader.
-  const nextLabel: Record<CheckId, string> = {
-    backup: t('checkup_backup'),
-    'backup-check': t('sec_check_title'),
-    vault: t('checkup_vault'),
-    'app-lock': t('app_lock'),
-    switcher: t('hide_in_app_switcher'),
-    cloud: t('checkup_cloud'),
-    'stale-spending': t('sec_item_stale_title'),
-    'identity-apps': t('sec_item_identity_title')
-  }
-  const statusBody = overview.next === null ? t('checkup_intro') : t('sec_next_step', { step: nextLabel[overview.next] })
-  const statusExplained = overview.next === null ? statusBody : nextBody[overview.next]
-  const nextFix = overview.next ? fixes[overview.next] : undefined
-  const allDone = overview.next === null
-
   const backupWhen =
     backup === 'loading' || backup === 'missing'
       ? ''
@@ -337,27 +278,6 @@ function SecurityCheckupCardBase({
         ) : null}
       </View>
 
-      <Pressable
-        onPress={nextFix}
-        disabled={!nextFix}
-        style={styles.status}
-        accessibilityRole={nextFix ? 'button' : undefined}
-        accessibilityLabel={`${statusTitle}. ${statusExplained}`}
-      >
-        <Ionicons
-          name={allDone ? 'shield-checkmark-outline' : 'warning-outline'}
-          size={22}
-          color={allDone ? colors.success : colors.warning}
-          style={styles.statusIcon}
-        />
-        <View style={styles.statusText}>
-          <Text style={[styles.statusTitle, { color: colors.textPrimary }]}>{statusTitle}</Text>
-          <Text style={[styles.statusBody, { color: colors.textSecondary }]} numberOfLines={allDone ? undefined : 1}>
-            {statusBody}
-          </Text>
-        </View>
-      </Pressable>
-
       {/* The check-up's own card: one row per counted check, so "N of M done" counts exactly the
           rows it sits over (desktop's SecurityCheckup). A row whose state is still being read
           waits rather than showing uncounted. */}
@@ -368,7 +288,7 @@ function SecurityCheckupCardBase({
             label={t('checkup_backup')}
             subtitle={backupSubtitle}
             icon="key-outline"
-            onPress={backup === 'missing' ? fixes.backup : undefined}
+            onPress={backup === 'missing' ? () => onNavigate('/auth/mnemonic?flow=backup') : undefined}
             showChevron={false}
             trailing={<StatusValue status={backupStatus} ok={t('sec_value_done')} todo={t('sec_value_back_up')} />}
           />
@@ -383,7 +303,7 @@ function SecurityCheckupCardBase({
                 : t('sec_item_check_ok', { when: backupWhen })
             }
             icon="shield-checkmark-outline"
-            onPress={fixes['backup-check']}
+            onPress={() => onNavigate('/backup-check')}
             trailing={
               <StatusValue status={backupCheckStatus} ok={t('sec_value_up_to_date')} todo={t('sec_value_check_now')} />
             }
@@ -539,16 +459,5 @@ const styles = StyleSheet.create({
   },
   headTitle: { ...typography.sectionHeader },
   headProgress: { ...typography.footnote },
-  status: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.md,
-    paddingHorizontal: spacing.lg + spacing.xs,
-    marginBottom: spacing.md
-  },
-  statusIcon: { marginTop: 1 },
-  statusText: { flex: 1, gap: 2 },
-  statusTitle: { ...typography.subhead, fontWeight: '600' },
-  statusBody: { ...typography.footnote },
   value: { ...typography.subhead, fontWeight: '600', maxWidth: 140 }
 })
