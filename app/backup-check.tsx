@@ -30,7 +30,8 @@ import {
 import { ENTROPY_BYTES } from '@bsv/expo-wallet-toolbox/core/recovery/shares'
 import { Button } from '@bsv/expo-wallet-toolbox/ui/components/ui/Button'
 import PressableScale from '@bsv/expo-wallet-toolbox/ui/components/ui/PressableScale'
-import { ScreenHeader, useHeaderScroll } from '@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader'
+import { RecoveryHeader } from '@/components/yours/RecoveryHeader'
+import { useWallet } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
 import QRScanner from '@bsv/expo-wallet-toolbox/ui/components/QRScanner'
 import { BalancedText } from '@/components/ui/BalancedText'
 import { useSecureWindow } from '@/utils/secureClipboard'
@@ -100,7 +101,7 @@ function Question({
 
 export default function BackupCheckScreen() {
   const { t, i18n } = useTranslation()
-  const { scrolled, onScroll, scrollEventThrottle } = useHeaderScroll()
+  const { selectedNetwork, activeProfile, profiles } = useWallet()
   const { colors } = useTheme()
   const params = useLocalSearchParams<{ method?: string }>()
   const { getMnemonicMaterial, hasStoredIdentity, secretsReady } = useLocalStorage()
@@ -214,15 +215,14 @@ export default function BackupCheckScreen() {
           : t('tryout_backup_shares_hint')
 
   return (
-    <CustomSafeArea style={[styles.screen, { backgroundColor: colors.backgroundSecondary }]}>
-      {/* The shared wallet header: back only, the page's own title is in the content. */}
-      <ScreenHeader onBack={close} scrolled={scrolled} />
-      <ScrollView
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
-        onScroll={onScroll}
-        scrollEventThrottle={scrollEventThrottle}
-      >
+    <CustomSafeArea style={[styles.screen, { backgroundColor: colors.background }]}>
+      <RecoveryHeader
+        network={selectedNetwork}
+        deck={profiles?.find(p => p.index === activeProfile)?.name}
+        label={t('go_back')}
+        back={close}
+      />
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <View style={styles.titleRow}>
           <Ionicons name="shield-checkmark-outline" size={26} color={due ? colors.warning : colors.textPrimary} />
           <BalancedText style={[styles.title, { color: colors.textPrimary }]} accessibilityRole="header">
@@ -284,6 +284,9 @@ export default function BackupCheckScreen() {
                       <TextInput
                         value={typed[index]}
                         editable={!passed}
+                        autoComplete="off"
+                        textContentType="none"
+                        importantForAutofill="no"
                         onChangeText={value => setTyped(values => values.map((v, i) => (i === index ? value : v)))}
                         multiline
                         autoCapitalize="none"

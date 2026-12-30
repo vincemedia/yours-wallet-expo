@@ -1,3 +1,4 @@
+import { RecoveryHeader } from '@/components/yours/RecoveryHeader'
 import {extensionExport} from '@/components/yours/recovery'
 import {sourcesFor, sourceAt, keysFor, type Paths} from '@bsv/expo-wallet-toolbox/core/yoursRecovery'
 import { CreateDeck, type DeckChoice } from '@/components/yours/CreateDeck'
@@ -10,7 +11,7 @@ import {
   ScrollView,
   TextInput,
   ActivityIndicator,
-  TouchableOpacity,
+  useWindowDimensions,
   StyleSheet,
   Platform,
   AccessibilityInfo,
@@ -41,7 +42,7 @@ import { showAlert } from '@bsv/expo-wallet-toolbox/ui/components/ui/AlertCard'
 import { showToast } from '@bsv/expo-wallet-toolbox/ui/components/ui/Toast'
 import Celebration from '@bsv/expo-wallet-toolbox/ui/components/ui/Celebration'
 import PressableScale from '@bsv/expo-wallet-toolbox/ui/components/ui/PressableScale'
-import { Button, BUTTON_RADIUS } from '@bsv/expo-wallet-toolbox/ui/components/ui/Button'
+import { Button } from '@bsv/expo-wallet-toolbox/ui/components/ui/Button'
 import { SegmentedControl } from '@bsv/expo-wallet-toolbox/ui/components/ui/SegmentedControl'
 import { BalancedText } from '@/components/ui/BalancedText'
 import { KeysArt } from '@/components/art/KeysArt'
@@ -76,6 +77,8 @@ type BackupMaterial = {
 export default function MnemonicScreen() {
   const { t } = useTranslation()
   const { colors, isDark } = useTheme()
+  const { width, fontScale } = useWindowDimensions()
+  const stackWords = width < 360 || fontScale > 1.2
   const {
     buildWalletFromMnemonic,
     buildWalletFromRecoveredKey,
@@ -691,17 +694,12 @@ export default function MnemonicScreen() {
   }
 
   const backupBackHeader = (
-    <View style={s.backupHeader}>
-      <TouchableOpacity
-        style={s.backButton}
-        // from the word check, back means "show me the phrase again"
-        onPress={() => (quizActive ? showPhraseAgain() : router.back())}
-        accessibilityRole="button"
-        accessibilityLabel={t('go_back')}
-      >
-        <Ionicons name="chevron-back" size={24} color={colors.textSecondary} />
-      </TouchableOpacity>
-    </View>
+    <RecoveryHeader
+      label={t('go_back')}
+      back={() => (quizActive ? showPhraseAgain() : router.back())}
+      network={selectedNetwork}
+      deck={profiles?.find(p => p.index === activeProfile)?.name}
+    />
   )
 
   if (isBackup && (!secretsReady || backupReadStatus !== 'ready' || !backupMaterial)) {
@@ -768,7 +766,7 @@ export default function MnemonicScreen() {
   if ((isBackup || mode === 'generate') && quizActive) {
     const question = quiz.questions[quiz.step]
     return (
-      <CustomSafeArea style={[s.screen, { backgroundColor: colors.backgroundSecondary }]}>
+      <CustomSafeArea style={[s.screen, { backgroundColor: colors.background }]}>
         <StatusBar style={isDark ? 'light' : 'dark'} />
         {backupBackHeader}
         <ScrollView contentContainerStyle={s.saveScroll} showsVerticalScrollIndicator={false}>
@@ -793,6 +791,7 @@ export default function MnemonicScreen() {
                     key={`${quiz.step}-${choice}`}
                     style={[
                       s.quizChoice,
+                      stackWords && s.stacked,
                       { backgroundColor: colors.fillTertiary, borderColor: wrong ? colors.error : 'transparent' }
                     ]}
                     onPress={() => handleQuizChoice(choice)}
@@ -816,7 +815,7 @@ export default function MnemonicScreen() {
           )}
         </ScrollView>
 
-        <View style={[s.saveFooter, { borderTopColor: colors.separator, backgroundColor: colors.backgroundSecondary }]}>
+        <View style={[s.saveFooter, { borderTopColor: colors.separator, backgroundColor: colors.background }]}>
           <Button
             label={t('backup_quiz_show_phrase')}
             icon="eye-outline"
@@ -850,7 +849,7 @@ export default function MnemonicScreen() {
     ]
     return (
       // grey canvas, so the flat phrase and slices cards read without a border
-      <CustomSafeArea style={[s.screen, { backgroundColor: colors.backgroundSecondary }]}>
+      <CustomSafeArea style={[s.screen, { backgroundColor: colors.background }]}>
         <StatusBar style={isDark ? 'light' : 'dark'} />
         {backupBackHeader}
         <ScrollView contentContainerStyle={s.saveScroll} showsVerticalScrollIndicator={false}>
@@ -859,10 +858,10 @@ export default function MnemonicScreen() {
           </BalancedText>
           <BalancedText style={[s.saveSubtitle, { color: colors.textSecondary }]}>{t('save_words_subtitle')}</BalancedText>
 
-          {!!backupMaterial?.sharedIndex && <Text style={{color:colors.textPrimary}}>Shared phrase · original deck index {backupMaterial.sharedIndex}. Use this index with Yours mobile in the extension. On mobile, restore the first wallet and recreate this deck at the original index.</Text>}
-          {backupMaterial?.paths ? <View style={{gap:6,padding:12}}>
-            <Text style={{color:colors.textPrimary}}>Extension backup · Keep these paths with your words. Use Import from Yours extension to restore. The saved JSON includes these paths. Keep it private.</Text>
-            {Object.entries(backupMaterial.paths).map(([field,path])=><Text key={field} selectable style={{color:colors.textPrimary}}>{field} · {path}</Text>)}
+          {!!backupMaterial?.sharedIndex && <Text style={[typography.subhead, {color:colors.textSecondary, marginBottom:spacing.lg}]}>Shared phrase · original deck index {backupMaterial.sharedIndex}. Use this index with Yours mobile in the extension. On mobile, restore the first wallet and recreate this deck at the original index.</Text>}
+          {backupMaterial?.paths ? <View style={{gap:6,padding:14,borderRadius:radii.lg,backgroundColor:colors.surfaceRaised,marginBottom:spacing.md}}>
+            <Text style={[typography.subhead, {color:colors.textPrimary}]}>Extension backup · Keep these paths with your words. Use Import from Yours extension to restore. The saved JSON includes these paths. Keep it private.</Text>
+            {Object.entries(backupMaterial.paths).map(([field,path])=><Text key={field} selectable style={[typography.footnote, {color:colors.textSecondary}]}>{field} · {path}</Text>)}
           </View> : <SegmentedControl
             options={tabs.map(tab => ({ key: tab.key, label: tab.label }))}
             value={backupTab}
@@ -880,7 +879,7 @@ export default function MnemonicScreen() {
                   <View testID="phrase-concealed">
                     <View style={s.wordGrid} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                       {Array.from({ length: isRecoveryKey ? 4 : Math.max(words.length, 12) }, (_, i) => (
-                        <View key={i} style={[s.wordCell, { backgroundColor: colors.fillTertiary }]}>
+                        <View key={i} style={[s.wordCell, stackWords && s.stacked, { backgroundColor: colors.fillTertiary }]}>
                           <Text style={[s.wordIndex, { color: colors.textQuaternary }]}>{isRecoveryKey ? '' : i + 1}</Text>
                           <View style={[s.wordBlank, { backgroundColor: colors.fill }]} />
                         </View>
@@ -910,7 +909,7 @@ export default function MnemonicScreen() {
                     {words.map((word, i) => (
                       <View
                         key={i}
-                        style={[s.wordCell, { backgroundColor: colors.fillTertiary }]}
+                        style={[s.wordCell, stackWords && s.stacked, { backgroundColor: colors.fillTertiary }]}
                         accessible
                         accessibilityLabel={t('a11y_word_n', { n: i + 1, word })}
                       >
@@ -1014,7 +1013,7 @@ export default function MnemonicScreen() {
             (handwritten copies included), so it only unlocks once the words have
             been on screen long enough to write down, or were saved or printed. */}
         <View
-          style={[s.saveFooter, { borderTopColor: colors.separator, backgroundColor: colors.backgroundSecondary }]}
+          style={[s.saveFooter, { borderTopColor: colors.separator, backgroundColor: colors.background }]}
           testID={confirmationAvailable ? 'backup-confirmation-section' : undefined}
         >
           <Text style={[s.footerHint, { color: colors.textSecondary }]}>
@@ -1038,16 +1037,18 @@ export default function MnemonicScreen() {
   return (
     <CustomSafeArea style={[s.screen, { backgroundColor: colors.background }]}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
+      <RecoveryHeader
+        network={selectedNetwork}
+        back={() => (flow === 'import' ? router.back() : setMode('choose'))}
+        label={t('go_back')}
+        disabled={loading}
+      />
       <ScrollView
         contentContainerStyle={s.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
       >
-        {/* Hero icon */}
-        <View style={[s.heroIcon, { backgroundColor: colors.fillTertiary, alignSelf: 'flex-start' }]}>
-          <Ionicons name="download-outline" size={36} color={colors.accent} />
-        </View>
-
         <BalancedText style={[s.largeTitle, { color: colors.textPrimary, textAlign: 'left' }]} accessibilityRole="header">
           {t('import_wallet')}
         </BalancedText>
@@ -1064,6 +1065,11 @@ export default function MnemonicScreen() {
             }
           ]}
           testID="mnemonic-input"
+          autoComplete="off"
+          importantForAutofill="no"
+          textContentType="none"
+          spellCheck={false}
+          editable={!loading}
           value={importedMnemonic}
           onChangeText={setImportedMnemonic}
           placeholder={t('enter_recovery_words')}
@@ -1093,53 +1099,6 @@ export default function MnemonicScreen() {
             restore asks what to do next (Try again, or continue without the history). */}
         {loading ? <OpeningSteps restore={backupRestore} building={walletBuilding} /> : null}
 
-        {/* ── Divider ── */}
-        <View style={[s.orDivider, { marginTop: spacing.xl }]}>
-          <View style={[s.orDividerLine, { backgroundColor: colors.separator }]} />
-          <Text style={[s.orDividerText, { color: colors.textTertiary }]}>{t('or')}</Text>
-          <View style={[s.orDividerLine, { backgroundColor: colors.separator }]} />
-        </View>
-
-        {/* ── Copy from BSV Desktop ── */}
-        <PressableScale
-          style={[s.secondaryButton, { backgroundColor: colors.fill, marginTop: spacing.xl }]}
-          onPress={() => router.push('/auth/copy-from-desktop')}
-          haptic="tap"
-        >
-          <Ionicons name="laptop-outline" size={22} color={colors.accent} style={s.btnIcon} />
-          <View style={s.btnTextGroup}>
-            <Text style={[s.btnLabel, { color: colors.textPrimary }]}>{t('copyd_option')}</Text>
-            <Text style={[s.btnCaption, { color: colors.textSecondary }]}>{t('copyd_option_caption')}</Text>
-          </View>
-        </PressableScale>
-
-        {/* ── Scan Backup Shares ── */}
-        <PressableScale
-          style={[
-            s.secondaryButton,
-            {
-              backgroundColor: colors.fill,
-              marginTop: spacing.xl
-            }
-          ]}
-          onPress={() => router.push('/auth/scan-shares')}
-          haptic="tap"
-        >
-          <Ionicons name="scan-outline" size={22} color={colors.accent} style={s.btnIcon} />
-          <View style={s.btnTextGroup}>
-            <Text style={[s.btnLabel, { color: colors.textPrimary }]}>{t('scan_backup_shares')}</Text>
-            <Text style={[s.btnCaption, { color: colors.textSecondary }]}>{t('scan_backup_shares_caption')}</Text>
-          </View>
-        </PressableScale>
-
-        <Button
-          label={t('go_back')}
-          variant="plain"
-          size="medium"
-          onPress={() => (flow === 'import' ? router.back() : setMode('choose'))}
-          haptic="tap"
-          style={s.textButton}
-        />
       </ScrollView>
     </CustomSafeArea>
   )
@@ -1156,26 +1115,12 @@ const s = StyleSheet.create({
     justifyContent: 'center'
   },
 
-  backupHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.md
-  },
-  backButton: {
-    width: 44,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-
-  // Centered layout for the choose screen
-  // ─── Save these words ─────────────────────────────────────────────
   saveScroll: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl },
   saveTitle: { ...typography.largeTitle, marginTop: spacing.sm },
   saveSubtitle: { ...typography.subhead, marginTop: spacing.xs, marginBottom: spacing.xl },
   segment: { marginBottom: spacing.lg },
   phraseCard: { borderRadius: radii.xl, padding: spacing.md },
+  stacked: { width: '100%' },
   wordGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   wordCell: {
     // two columns: half the row less half the gap
@@ -1264,101 +1209,14 @@ const s = StyleSheet.create({
     paddingHorizontal: spacing.xxxl
   },
 
-  // Scrollable layout for generate / import
-  scrollContent: {
-    paddingHorizontal: spacing.xxl,
-    paddingTop: spacing.xxxl + spacing.xl,
-    paddingBottom: 60
-  },
-
-  // ─── Hero icon ──────────────────────────────────────────────────────
-  heroIcon: {
-    width: 80,
-    height: 80,
-    borderRadius: radii.xl,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: spacing.xxl
-  },
-
-  // ─── Typography ─────────────────────────────────────────────────────
-  largeTitle: {
-    ...typography.largeTitle,
-    marginBottom: spacing.md,
-    textAlign: 'center',
-    marginTop: spacing.xl
-  },
-  subtitle: {
-    ...typography.subhead,
-    textAlign: 'center',
-    lineHeight: 22,
-    marginBottom: spacing.xxxl + spacing.sm
-  },
-  bodyText: {
-    ...typography.body,
-    lineHeight: 24
-  },
-
-  // ─── Mnemonic display ──────────────────────────────────────────────
-
-  // ─── Buttons ────────────────────────────────────────────────────────
-  actionArea: {
-    width: '100%',
-    gap: spacing.md,
-    marginBottom: spacing.xxl
-  },
-  // The two-line choice cards (a caption under the label) the shared Button can't draw:
-  // same corner and minimum height as the large Button.
-  primaryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-    paddingVertical: spacing.lg,
-    paddingHorizontal: spacing.xl,
-    borderRadius: BUTTON_RADIUS,
-    minHeight: 52
-  },
-  secondaryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '100%',
-    paddingVertical: spacing.lg,
-    paddingHorizontal: spacing.xl,
-    borderRadius: BUTTON_RADIUS,
-    minHeight: 52
-  },
+  scrollContent: { paddingHorizontal: spacing.xl, paddingBottom: 60 },
+  largeTitle: { ...typography.title1, marginBottom: spacing.md, marginTop: spacing.sm },
+  bodyText: { ...typography.body, lineHeight: 24 },
   inlineButtonRow: {
     flexDirection: 'row',
     gap: spacing.sm
   },
   inlineButton: { flex: 1 },
-  btnIcon: {
-    marginRight: spacing.sm
-  },
-  btnTextGroup: {
-    flex: 1
-  },
-  btnLabel: {
-    ...typography.headline
-  },
-  btnCaption: {
-    ...typography.footnote,
-    marginTop: 2
-  },
-  legalText: {
-    ...typography.caption2,
-    textAlign: 'center',
-    lineHeight: 16
-  },
-  legalLink: {
-    ...typography.caption2,
-    textDecorationLine: 'underline'
-  },
-  textButton: { alignSelf: 'center', marginTop: spacing.md },
-
-
-  // ─── Import text input ─────────────────────────────────────────────
   mnemonicInput: {
     ...typography.body,
     minHeight: 140,
@@ -1366,20 +1224,5 @@ const s = StyleSheet.create({
     padding: spacing.lg,
     paddingTop: spacing.lg,
     lineHeight: 26
-  },
-
-  // ─── Or divider ───────────────────────────────────────────────────
-  orDivider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '100%'
-  },
-  orDividerLine: {
-    flex: 1,
-    height: StyleSheet.hairlineWidth
-  },
-  orDividerText: {
-    ...typography.footnote,
-    marginHorizontal: spacing.md
   }
 })

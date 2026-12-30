@@ -1,11 +1,11 @@
+import { RecoveryHeader } from '@/components/yours/RecoveryHeader'
 import React from 'react'
 import { ScrollView } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { router } from 'expo-router'
-import { ArrowLeft, FileKey, Laptop, QrCode, Puzzle, Layers, SlidersHorizontal, Wallet } from 'lucide-react-native'
+import { FileKey, Laptop, QrCode, Puzzle, Layers, SlidersHorizontal, Wallet } from 'lucide-react-native'
 import { useWallet } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
-import { T, Small, Row, IconButton, useColors } from '@/components/yours/UI'
-import { networkName } from '@/components/yours/network'
+import { T, Small, Row, useColors } from '@/components/yours/UI'
 
 export default function Restore() {
   const c = useColors()
@@ -13,9 +13,8 @@ export default function Restore() {
   const open = (source: string) => () => router.push({ pathname: '/auth/yours', params: { source } })
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
-      <ScrollView contentContainerStyle={{ padding: 22, gap: 12 }}>
-        <IconButton icon={ArrowLeft} label="Back" onPress={() => router.back()} />
-        <Small>{networkName(selectedNetwork)}</Small>
+      <RecoveryHeader network={selectedNetwork} back={() => router.back()} />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 12, gap: 12 }}>
         <T size={30} weight="heavy">
           {walletBuilt ? 'Import independent wallet' : 'Restore a wallet'}
         </T>

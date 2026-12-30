@@ -3,7 +3,8 @@ import { Discovery } from '@/components/yours/Discovery'
 import { wocConfigFor } from '@bsv/expo-wallet-toolbox/core/pay/rails/address'
 import * as DocumentPicker from 'expo-document-picker'
 import { File } from 'expo-file-system'
-import { networkName } from '@/components/yours/network'
+import { RecoveryHeader } from '@/components/yours/RecoveryHeader'
+import { OpeningSteps } from '@/components/wallet/OpeningSteps'
 import React, { useCallback, useRef, useState } from 'react'
 import {
   ActivityIndicator,
@@ -19,7 +20,6 @@ import {
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router'
-import { ArrowLeft } from 'lucide-react-native'
 import { useWallet } from '@bsv/expo-wallet-toolbox/core/context/WalletContext'
 import { useLocalStorage } from '@bsv/expo-wallet-toolbox/core/context/LocalStorageProvider'
 import { saveIndependentWallet } from '@/components/yours/independentWallet'
@@ -27,7 +27,7 @@ import { getProfilesState } from '@bsv/expo-wallet-toolbox/core/profiles/profile
 import { yoursPaths, relayXPath, twetchPath, extensionAddresses } from '@bsv/expo-wallet-toolbox/core/yoursRecovery'
 import { confirmSecretAuth } from '@bsv/expo-wallet-toolbox/ui/components/ui/secretAuthGate'
 import { useSecureWindow } from '@/utils/secureClipboard'
-import { T, Button, useColors, font, IconButton, Small, row } from '@/components/yours/UI'
+import { T, Button, useColors, font, Small, row } from '@/components/yours/UI'
 import { Field } from '@/components/yours/Browse'
 
 export default function ImportWallet() {
@@ -228,20 +228,16 @@ function ImportForm() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <RecoveryHeader
+          network={selectedNetwork}
+          back={() => (preview && !saved ? show(undefined) : router.back())}
+          disabled={working}
+        />
         <ScrollView
           key={preview ? 'review' : 'entry'}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: 20, gap: 16 }}
         >
-          <View style={row}>
-            <IconButton
-              icon={ArrowLeft}
-              label="Back"
-              onPress={() => (preview && !saved ? show(undefined) : router.back())}
-              disabled={working}
-            />
-            <Small>{networkName(selectedNetwork)}</Small>
-          </View>
           <T size={28} weight="heavy">
             {preview
               ? 'Check your addresses'
@@ -343,16 +339,12 @@ function ImportForm() {
           )}
           {saved && !working && <Button label="Return to wallet" onPress={() => router.dismissTo('/')} />}
           {working ? (
-            <View style={row}>
-              <ActivityIndicator color={c.green} />
-              <T>
-                {backupRestore.phase === 'restoring'
-                  ? 'Restoring history · ' + backupRestore.chunks + ' / ' + backupRestore.total
-                  : saved
-                    ? 'Opening your wallet…'
-                    : 'Checking backup…'}
-              </T>
-            </View>
+            saved ? <OpeningSteps restore={backupRestore} building={walletBuilding} /> : (
+              <View style={row} accessibilityLiveRegion="polite">
+                <ActivityIndicator color={c.green} />
+                <T>Checking backup…</T>
+              </View>
+            )
           ) : (
             !saved && (
               <Button

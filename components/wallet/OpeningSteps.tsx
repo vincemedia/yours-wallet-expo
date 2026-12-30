@@ -33,7 +33,8 @@ export function OpeningSteps({ restore, building }: { restore: BackupRestoreStat
 
   return (
     <View
-      style={styles.wrap}
+      style={[styles.wrap, { backgroundColor: colors.surfaceRaised }]}
+      accessibilityLiveRegion="polite"
       accessibilityRole="progressbar"
       accessibilityLabel={t('greeter_opening_title')}
       accessibilityValue={{ min: 1, max: OPENING_STEPS.length, now: progress.current + 1 }}
@@ -66,7 +67,7 @@ export function OpeningSteps({ restore, building }: { restore: BackupRestoreStat
 }
 
 const styles = StyleSheet.create({
-  wrap: { marginTop: spacing.xl, gap: spacing.sm },
+  wrap: { padding: spacing.lg, borderRadius: 18, marginTop: spacing.md, gap: spacing.sm },
   title: { ...typography.headline, marginBottom: spacing.xs },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 28 },
   mark: { width: 20, alignItems: 'center' },

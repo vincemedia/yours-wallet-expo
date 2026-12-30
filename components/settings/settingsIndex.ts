@@ -54,8 +54,8 @@ export const WALLET_SETTINGS_INDEX: SettingEntry[] = [
   { key: 'requests', labelKey: 'requests_who_title', subtitleKey: 'requests_who_settings_hint', icon: 'people-outline', terms: 'payment requests who can ask', target: route(WALLET_SETTINGS_ROUTES.requestPermissions) },
   { key: 'network', labelKey: 'settings_v2_network_title', icon: 'globe-outline', terms: 'network mainnet testnet chain', target: tab },
   { key: 'walletcheck', labelKey: 'wallet_diagnosis_title', subtitleKey: 'wallet_settings_diagnosis_hint', icon: 'checkmark-done-circle-outline', terms: 'troubleshooting check wallet stuck balance', target: route(WALLET_SETTINGS_ROUTES.walletCheck) },
-  { key: 'export', labelKey: 'export_wallet_data', subtitleKey: 'settings_v2_wallet_data_hint', icon: 'share-outline', terms: 'export data file database', target: tab },
-  { key: 'import', labelKey: 'import_wallet_data', icon: 'download-outline', terms: 'import data file database', target: tab },
+  { key: 'export', labelKey: 'export_wallet_data', subtitleKey: 'settings_v2_wallet_data_hint', icon: 'share-outline', terms: 'export data file database', target: route(WALLET_SETTINGS_ROUTES.cloudBackup) },
+  { key: 'import', labelKey: 'import_wallet_data', icon: 'download-outline', terms: 'import data file database', target: route(WALLET_SETTINGS_ROUTES.cloudBackup) },
   { key: 'advanced', labelKey: 'wallet_settings_advanced_title', subtitleKey: 'wset_more_hint', icon: 'options-outline', terms: 'advanced more storage message box servers', target: route(WALLET_SETTINGS_ROUTES.more) }
 ]
 

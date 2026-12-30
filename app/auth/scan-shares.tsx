@@ -1,5 +1,6 @@
+import { OpeningSteps } from '@/components/wallet/OpeningSteps'
 import React, { useState, useRef, useCallback } from 'react'
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native'
+import { View, Text, StyleSheet } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
@@ -20,7 +21,7 @@ import Celebration from '@bsv/expo-wallet-toolbox/ui/components/ui/Celebration'
 export default function ScanSharesScreen() {
   const { t } = useTranslation()
   const { colors, isDark } = useTheme()
-  const { buildWalletFromRecoveredKey, buildWalletFromMnemonic, backupRestore, getBackupRestore } =
+  const { buildWalletFromRecoveredKey, buildWalletFromMnemonic, walletBuilding, backupRestore, getBackupRestore } =
     useWallet()
   const { setRecoveredKey, createMnemonic, hasStoredIdentity } = useLocalStorage()
 
@@ -222,14 +223,7 @@ export default function ScanSharesScreen() {
     return (
       <View style={[styles.centered, { backgroundColor: colors.background }]}>
         <StatusBar style={isDark ? 'light' : 'dark'} />
-        <ActivityIndicator size="large" color={colors.accent} />
-        <Text style={[styles.recoveringText, { color: colors.textPrimary }]}>
-          {backupRestore.phase === 'checking' || (backupRestore.phase === 'restoring' && backupRestore.total === 0)
-            ? t('restore_backup_checking')
-            : backupRestore.phase === 'restoring'
-              ? t('restore_backup_progress', { chunks: backupRestore.chunks, total: backupRestore.total })
-              : t('scan_shares_recovering')}
-        </Text>
+        <OpeningSteps restore={backupRestore} building={walletBuilding} />
       </View>
     )
   }
