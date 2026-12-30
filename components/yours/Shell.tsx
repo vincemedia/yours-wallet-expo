@@ -1254,7 +1254,7 @@ export function Shell({ initialTab = 2, active, decks, coins, events, change, hi
                 <Inspect card={card} />
                 {card.extension && (
                   <View style={{ gap: 6, padding: 14, borderRadius: 18, backgroundColor: c.raised }}>
-                    <Small>Yours extension · View only</Small>
+                    <Small>Yours extension · {live && own && !foreign && live.extension?.mobile === false ? 'Check ownership' : 'View only'}</Small>
                     {live && own && !foreign && live.extension?.mobile === false ? (
                       <RestoreOrdinal key={card.id} collection={live.collection} id={card.id} close={back} />
                     ) : (

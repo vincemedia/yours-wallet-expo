@@ -100,10 +100,10 @@ function AboutPerson({ person, people, kind, action, onName, onNavigate }: { per
           <Text style={[typography.footnote, { color: colors.textSecondary }]} maxFontSizeMultiplier={1.6}>{t(NOTE[kind])}</Text>
         </View>
       </View>
-      <View style={{ gap: spacing.xs }}>
+      <View style={{ gap: spacing.sm, backgroundColor: colors.surfaceRaised, borderRadius: 18, padding: spacing.lg }}>
         <Text style={[typography.footnote, { color: colors.textSecondary, fontWeight: '600' }]} maxFontSizeMultiplier={1.6}>{t('msg_cmd_identifier')}</Text>
         <Text style={[typography.footnote, { color: colors.textPrimary, fontFamily: MONO }]} selectable maxFontSizeMultiplier={1.4}>{person}</Text>
-        <Button label={t('msg_cmd_copy_identifier')} variant="plain" size="small" icon="copy-outline" onPress={copy} style={{ alignSelf: 'flex-start', marginStart: -spacing.sm }} />
+        <Button label={t('msg_cmd_copy_identifier')} variant="secondary" size="small" icon="copy-outline" onPress={copy} fullWidth />
       </View>
       <InCommon person={person} compact onNavigate={onNavigate} />
       <Button label={action} variant="secondary" icon={kind === 'contact' ? 'create-outline' : 'person-add-outline'} haptic="tap" onPress={onName} fullWidth />
@@ -125,7 +125,7 @@ function NamePerson({ person, people, onSaved }: { person: string; people: Peopl
   const ready = !!store && typeof walletUserId === 'number'
   const changed = !!name.trim() && (kind !== 'contact' || name.trim() !== initial.trim())
   const save = async () => {
-    if (!store || typeof walletUserId !== 'number' || !changed) return
+    if (busy || !store || typeof walletUserId !== 'number' || !changed) return
     const next = name.trim()
     setBusy(true)
     try {

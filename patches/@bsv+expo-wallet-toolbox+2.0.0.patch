@@ -13816,6 +13816,7 @@ index 0000000..9170fe4
 +  help: { ...typography.footnote }
 +})
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressReceive.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressReceive.tsx
+index df9d6010..7e75a4f3 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressReceive.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressReceive.tsx
 @@ -1,3 +1,4 @@
@@ -13823,7 +13824,13 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
  /**
   * Get paid → a conventional wallet.
   *
-@@ -15,6 +16,7 @@
+@@ -10,11 +11,12 @@
+  * view.
+  */
+ import React, { useCallback, useEffect, useRef, useState } from 'react'
+-import { ActivityIndicator, AppState, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
++import { ActivityIndicator, AppState, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native'
+ import { useTranslation } from 'react-i18next'
  import { formatDistanceToNow } from 'date-fns'
  
  import ReceivedOverlay from './PaymentSuccessOverlay'
@@ -13831,15 +13838,18 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
  import AmountDisplay from '../wallet/AmountDisplay'
  import { showToast } from '../ui/Toast'
  import {
-@@ -135,6 +137,7 @@
+@@ -135,8 +137,10 @@ export default function AddressReceive({
    initialSats,
    dismissTo = '/'
  }: { initialSats?: number; dismissTo?: DismissTarget } = {}) {
 +  const {ShareRequest}=require('../../../../../../components/yours/PaymentDetails') as typeof import('../../../../../../components/yours/PaymentDetails')
    const { t } = useTranslation()
    const { colors } = useTheme()
++  const { width } = useWindowDimensions()
    const Ionicons = loadIonicons()
-@@ -184,14 +187,15 @@
+   const QRCode = loadQRCode()
+   const { useFocusEffect } = loadExpoRouter()
+@@ -184,14 +188,15 @@ export default function AddressReceive({
        if (!wallet || !woc) return
        setLoading(true)
        try {
@@ -13857,7 +13867,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
          // Registering is what makes the background sweeper poll it. Every
          // address the user is shown gets watched — including a recovered one.
          if (storage && offset === 0) {
-@@ -209,6 +213,8 @@
+@@ -209,6 +214,8 @@ export default function AddressReceive({
            // it survives encrypted backup/restore — see pay/receiveHistory.ts.
            await recordIssuedDate(storage as any, date)
          }
@@ -13866,7 +13876,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
          const rows = await getProcessedTransactions(wallet as any, adminOriginator, next)
          setProcessed(rows)
          // A different address means a different history: re-baseline, or stepping
-@@ -220,7 +226,7 @@
+@@ -220,7 +227,7 @@ export default function AddressReceive({
          setLoading(false)
        }
      },
@@ -13875,7 +13885,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
    )
 
    useEffect(() => {
-@@ -321,6 +327,9 @@
+@@ -321,6 +328,9 @@ export default function AddressReceive({
      }
    }, [wallet, address, adminOriginator, woc, daysOffset, t])
 
@@ -13885,7 +13895,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
    return (
      <ScrollView contentContainerStyle={styles.content}>
        {loading && !address ? (
-@@ -331,6 +340,7 @@
+@@ -331,6 +341,7 @@ export default function AddressReceive({
        ) : !address ? (
          <View style={styles.centered}>
            <Text style={[styles.support, { color: colors.textSecondary }]}>{t('unable_to_generate_address')}</Text>
@@ -13893,12 +13903,12 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
          </View>
        ) : (
          <>
-@@ -342,12 +352,14 @@
+@@ -342,19 +353,20 @@ export default function AddressReceive({
            )}
            <View style={styles.qrHero} testID="receive-qr">
              <View style={styles.qrPlate}>
 -              <QRCode value={address} size={240} color="#000" backgroundColor="#fff" />
-+              <QRCode value={addressRequest(address,initialSats)} size={240} color="#000" backgroundColor="#fff" />
++              <QRCode value={addressRequest(address,initialSats)} size={Math.max(128, Math.min(256, Math.floor(width - 96)))} color="#000" backgroundColor="#fff" />
              </View>
            </View>
 
@@ -13906,10 +13916,19 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
              onPress={handleCopy}
 +            accessibilityRole="button"
 +            accessibilityLabel={copied ? t('copied') : t('pay_copy')}
++            accessibilityValue={{ text: address }}
              testID="receive-address"
              style={[styles.addressChip, { backgroundColor: colors.fillTertiary }]}
            >
-@@ -370,6 +382,7 @@
+             <Text
+-              style={[styles.addressText, { color: colors.textSecondary }]}
+-              numberOfLines={1}
+-              ellipsizeMode="middle"
++              style={[styles.addressText, { color: colors.textPrimary }]}
+             >
+               {address}
+             </Text>
+@@ -370,6 +382,7 @@ export default function AddressReceive({
              </View>
            </TouchableOpacity>
 
@@ -13917,7 +13936,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
            {/* No Check balance, no Import funds: the sweep is automatic now. */}
            <Text style={[styles.watching, { color: colors.textTertiary }]}>{t('pay_address_watching')}</Text>
 
-@@ -381,7 +394,7 @@
+@@ -381,7 +394,7 @@ export default function AddressReceive({
                    <AmountDisplay>{processed.reduce((sum, tx) => sum + tx.satoshis, 0)}</AmountDisplay>
                  </Text>
                </View>
@@ -13926,7 +13945,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
                  {processed.map((tx, i) => (
                    <View
                      key={tx.txid}
-@@ -456,17 +469,14 @@
+@@ -456,17 +469,14 @@ export default function AddressReceive({
                    />
                  </TouchableOpacity>
                </View>
@@ -13951,7 +13970,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
              </View>
            )}
          </>
-@@ -515,7 +525,7 @@
+@@ -515,7 +525,7 @@ const styles = StyleSheet.create({
    },
    totalLabel: { ...typography.subhead },
    totalValue: { ...typography.headline, fontWeight: '700' },
@@ -13960,7 +13979,16 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/AddressRece
    logRow: {
      flexDirection: 'row',
      alignItems: 'center',
-@@ -538,13 +548,5 @@
+@@ -530,7 +540,7 @@ const styles = StyleSheet.create({
+   disclosureText: { ...typography.footnote },
+   recovery: { marginTop: spacing.md, gap: spacing.md },
+   dateRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+-  dateArrow: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
++  dateArrow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+   dateText: {
+     ...typography.footnote,
+     fontFamily: 'monospace',
+@@ -538,13 +548,5 @@ const styles = StyleSheet.create({
      minWidth: 100,
      textAlign: 'center',
      letterSpacing: 0.3
@@ -15146,9 +15174,10 @@ index 8c7bef9..a769024 100644
    text: { flex: 1, gap: 2 },
    title: { ...typography.subhead, fontWeight: '600' },
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayCellRow.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayCellRow.tsx
+index 083b25ef..22c47ccf 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayCellRow.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayCellRow.tsx
-@@ -47,7 +47,7 @@
+@@ -47,7 +47,7 @@ export default function PayCellRow({ title, subtitle, icon, onPress, disabled =
        disabled={disabled}
        style={[
          styles.row,
@@ -15157,7 +15186,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayCellRow.
          disabled && styles.disabled
        ]}
        accessibilityRole="button"
-@@ -55,13 +55,11 @@
+@@ -55,16 +55,14 @@ export default function PayCellRow({ title, subtitle, icon, onPress, disabled =
        accessibilityLabel={`${title}. ${subtitle}`}
        testID={testID}
      >
@@ -15170,11 +15199,15 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayCellRow.
        </View>
        <View style={styles.text}>
 -        <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={1}>
-+        <Text style={[styles.title, { color: colors.textPrimary }]} numberOfLines={2}>
++        <Text style={[styles.title, { color: colors.textPrimary }]}>
            {title}
          </Text>
-         <Text style={[styles.subtitle, { color: colors.textSecondary }]} numberOfLines={2}>
-@@ -77,19 +75,13 @@
+-        <Text style={[styles.subtitle, { color: colors.textSecondary }]} numberOfLines={2}>
++        <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+           {subtitle}
+         </Text>
+       </View>
+@@ -77,24 +75,18 @@ const styles = StyleSheet.create({
    row: {
      flexDirection: 'row',
      alignItems: 'center',
@@ -15186,7 +15219,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayCellRow.
 +    gap: spacing.lg,
 +    paddingVertical: spacing.lg,
 +    paddingHorizontal: spacing.xl,
-+    borderRadius: radii.xl
++    borderRadius: radii.lg
    },
 -  // Rounded square, not a circle: every glyph well in this system is a squircle
 -  // of the same family, and a lone circle here reads as a different component.
@@ -15195,10 +15228,17 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayCellRow.
 -    height: 40,
 -    borderRadius: 12,
 -    borderWidth: StyleSheet.hairlineWidth,
-+    width: 38, height: 38, borderRadius: 13,
++    width: 44, height: 44, borderRadius: 15,
      alignItems: 'center',
      justifyContent: 'center'
    },
+   disabled: { opacity: 0.4 },
+-  text: { flex: 1 },
+-  title: { ...typography.headline, fontWeight: '600' },
++  text: { flex: 1, gap: spacing.xs },
++  title: { ...typography.headline },
+   subtitle: { ...typography.footnote }
+ })
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayForm.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayForm.tsx
 index 47c9615..6bd3d00 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PayForm.tsx
@@ -15488,9 +15528,18 @@ index 47c9615..6bd3d00 100644
 +  feeLine: { ...typography.footnote, marginTop: spacing.xs, fontVariant: ['tabular-nums'] }
  })
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSuccessOverlay.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSuccessOverlay.tsx
+index 9ec9241f..d66bdf02 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSuccessOverlay.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSuccessOverlay.tsx
-@@ -26,7 +26,7 @@
+@@ -19,14 +19,14 @@
+  * actually matters.
+  */
+ import React, { useCallback, useEffect, useState } from 'react'
+-import { Modal, StyleSheet, Text, View } from 'react-native'
++import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native'
+ import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated'
+ import { useTranslation } from 'react-i18next'
+
  import { useTheme, durations, springs, spacing, typography, radii, sounds } from '@bsv/expo-wallet-toolbox'
  import AmountDisplay from '../wallet/AmountDisplay'
  import Celebration from '../ui/Celebration'
@@ -15499,7 +15548,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSucc
  import type { DismissTarget } from '../../dismissTarget'
  import { BalancedText } from '../ui/BalancedText'
  
-@@ -85,6 +85,7 @@
+@@ -85,6 +85,7 @@ export interface ReceivedOverlayProps {
     * tell them yet". Never a claim of settlement the wallet does not have.
     */
    statusNote?: string
@@ -15507,7 +15556,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSucc
    /**
     * Received only (P1-1). The overlay's TIMING never changes — it is shown
     * as soon as the payment is durably queued, before internalizeAction has
-@@ -140,6 +141,7 @@
+@@ -140,6 +141,7 @@ export default function PaymentSuccessOverlay({
    recipientName,
    amountText,
    statusNote,
@@ -15515,14 +15564,24 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSucc
    firstHoldNote,
    dismissTo = '/',
    onAddContact,
-@@ -222,14 +224,14 @@
+@@ -212,7 +214,7 @@ export default function PaymentSuccessOverlay({
+   return (
+     <Modal
+       visible
+-      animationType="fade"
++      animationType={reducedMotion ? 'none' : 'fade'}
+       statusBarTranslucent
+       // No onRequestClose handler that dismisses: Android's back button must not
+       // be able to clear this without the acknowledgement being deliberate.
+@@ -222,14 +224,14 @@ export default function PaymentSuccessOverlay({
          style={[styles.container, { backgroundColor: colors.background }]}
          accessibilityViewIsModal
          accessibilityRole="alert"
 -        accessibilityLabel={sent ? t('local_pay_sent') : `${t('local_pay_received')}. ${receivedSupportText}`}
 +        accessibilityLabel={submitted ? 'Payment submitted' : sent ? t('local_pay_sent') : `${t('local_pay_received')}. ${receivedSupportText}`}
        >
-         <View style={styles.stage}>
+-        <View style={styles.stage}>
++        <ScrollView contentContainerStyle={styles.stage} style={{ flex: 1 }}>
            <Celebration onDone={onMarkDone} />
            <View style={styles.gapXl} />
 
@@ -15532,19 +15591,19 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSucc
            </Text>
 
            {/* The focal element. Everything else on this screen is a label. */}
-@@ -259,15 +261,15 @@
+@@ -259,15 +261,15 @@ export default function PaymentSuccessOverlay({
                {/* A text button under the name, not a second filled control: Done
                    stays the one accent-filled control on this screen. */}
                {!!onAddContact && (
 -                <PressableScale
+-                  onPress={onAddContact}
 +                <Button
 +                  label={t('pay_save_as_contact')}
 +                  variant="plain"
 +                  size="medium"
 +                  icon="person-add-outline"
-+                  haptic="tap"
-                   onPress={onAddContact}
--                  haptic="tap"
+                   haptic="tap"
++                  onPress={onAddContact}
                    style={styles.saveContact}
 -                  accessibilityRole="button"
 -                  accessibilityLabel={t('pay_save_as_contact')}
@@ -15555,7 +15614,12 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSucc
                )}
              </>
            ) : (
-@@ -304,15 +306,7 @@
+@@ -300,19 +302,11 @@ export default function PaymentSuccessOverlay({
+               {firstHoldNote}
+             </Text>
+           )}
+-        </View>
++        </ScrollView>
  
          {ready && (
            <Animated.View entering={fadeIn} style={styles.footer}>
@@ -15572,7 +15636,17 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSucc
            </Animated.View>
          )}
        </View>
-@@ -367,26 +361,5 @@
+@@ -327,7 +321,8 @@ const styles = StyleSheet.create({
+     paddingVertical: spacing.xxxl
+   },
+   stage: {
+-    flex: 1,
++    flexGrow: 1,
++    paddingVertical: spacing.lg,
+     alignItems: 'center',
+     justifyContent: 'center'
+   },
+@@ -367,26 +362,5 @@ const styles = StyleSheet.create({
      paddingBottom: spacing.md,
      gap: spacing.sm
    },
@@ -15601,6 +15675,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/PaymentSucc
 +  saveContact: { marginTop: spacing.xs }
  })
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientField.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientField.tsx
+index 4a7e61f4..35d33a9e 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientField.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientField.tsx
 @@ -6,8 +6,9 @@
@@ -15614,7 +15689,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
  import type { DisplayableIdentity } from '@bsv/sdk'
  import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated'
  import { spacing, typography, radii, springs, paymailCheckCopyKey, type PaymailCheck } from '@bsv/expo-wallet-toolbox'
-@@ -41,6 +42,8 @@
+@@ -41,6 +42,8 @@ export interface RecipientRow extends DisplayableIdentity {
    /** Drawn under the name: a registry row's full `handle@domain`, a contact's
     * `cachedHandle`. Falls back to the abbreviated identity key. */
    readonly secondaryLine?: string
@@ -15623,7 +15698,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
  }
  
  interface RecipientFieldProps {
-@@ -89,6 +92,14 @@
+@@ -89,6 +92,14 @@ interface RecipientFieldProps {
    readonly paymailCheck?: PaymailCheck
    /** Shown as "Try again" when the check could not reach the domain. */
    readonly onRetryPaymailCheck?: () => void
@@ -15638,7 +15713,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
  }
  
  export default function RecipientField({
-@@ -108,10 +119,29 @@
+@@ -108,10 +119,29 @@ export default function RecipientField({
    statusOverride,
    recentLabel,
    paymailCheck,
@@ -15669,7 +15744,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
    /** An address typed while a token is selected: refused, but not erased. */
    const addressRefused =
      !!assetTicker && (target?.kind === 'address' || target?.kind === 'paymail' || inlineError === 'invalid_bsv_address')
-@@ -123,30 +153,33 @@
+@@ -123,30 +153,33 @@ export default function RecipientField({
        ? undefined
        : FadeInDown.springify().stiffness(springs.snappy.stiffness).damping(springs.snappy.damping)
      return (
@@ -15714,11 +15789,11 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
 +            <Text style={[styles.selectedName, { color: colors.textPrimary }]} numberOfLines={1}>
 +              {selectedIdentity.name || t('unknown')}
 +            </Text>
-+            <Text style={[styles.selectedKey, { color: colors.textSecondary }]} numberOfLines={1}>
-+              {selectedIdentity.abbreviatedKey || `${selectedIdentity.identityKey.slice(0, 10)}...`}
++            <Text ellipsizeMode="middle" style={[styles.selectedKey, { color: colors.textSecondary }]} numberOfLines={1}>
++              {selectedIdentity.abbreviatedKey || `${selectedIdentity.identityKey.slice(0, 8)}…${selectedIdentity.identityKey.slice(-6)}`}
 +            </Text>
 +          </View>
-+          <TouchableOpacity onPress={onClear} style={styles.clearButton}>
++          <TouchableOpacity onPress={onClear} accessibilityRole="button" accessibilityLabel={t('dismiss') + ' · ' + (selectedIdentity.name || selectedIdentity.identityKey)} style={styles.clearButton}>
 +            <Ionicons name="close-circle" size={20} color={colors.textTertiary} />
 +          </TouchableOpacity>
 +        </Animated.View>
@@ -15727,7 +15802,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
      )
    }
    const showDropdown = (isSearching || searchResults.length > 0) && !target && !inlineError
-@@ -161,13 +194,14 @@
+@@ -161,13 +194,14 @@ export default function RecipientField({
            ? colors.error
            : target
              ? colors.success
@@ -15746,15 +15821,18 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
            value={inputText}
            onChangeText={onChangeText}
            placeholder={t('recipient_placeholder')}
-@@ -175,7 +209,6 @@
+@@ -175,9 +209,8 @@ export default function RecipientField({
            autoCapitalize="none"
            autoCorrect={false}
            testID="pay-recipient"
 -          style={[styles.recipientInput, { color: colors.textPrimary }]}
          />
-         <TouchableOpacity onPress={onOpenScanner} style={styles.inputAction} accessibilityLabel={t('scan_qr_code')}>
+-        <TouchableOpacity onPress={onOpenScanner} style={styles.inputAction} accessibilityLabel={t('scan_qr_code')}>
++        <TouchableOpacity onPress={onOpenScanner} accessibilityRole="button" style={styles.inputAction} accessibilityLabel={t('scan_qr_code')}>
            <Ionicons name="qr-code-outline" size={20} color={colors.accent} />
-@@ -231,12 +264,13 @@
+         </TouchableOpacity>
+       </View>
+@@ -231,12 +264,13 @@ export default function RecipientField({
            )}
          </View>
        ) : null}
@@ -15770,7 +15848,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
            )}
            {searchResults.map((identity, idx) => (
              <TouchableOpacity
-@@ -253,6 +287,7 @@
+@@ -253,6 +287,7 @@ export default function RecipientField({
                <View style={styles.searchAvatar}>
                  <ContactSigil
                    identityKey={identity.identityKey}
@@ -15778,7 +15856,16 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
                    avatarUrl={identity.avatarURL || undefined}
                    size={32}
                    radius={16}
-@@ -326,11 +361,12 @@
+@@ -309,7 +344,7 @@ const styles = StyleSheet.create({
+     fontFamily: 'monospace'
+   },
+   clearButton: {
+-    padding: spacing.xs
++    width: 44, height: 44, alignItems: 'center', justifyContent: 'center'
+   },
+
+   // Status row (resolved target or inline error)
+@@ -326,11 +361,12 @@ const styles = StyleSheet.create({
    flexText: {
      flex: 1
    },
@@ -15793,7 +15880,7 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
      marginTop: spacing.sm,
      overflow: 'hidden'
    },
-@@ -344,15 +380,7 @@
+@@ -344,15 +380,7 @@ const styles = StyleSheet.create({
    searchLoadingText: {
      ...typography.subhead
    },
@@ -15810,21 +15897,22 @@ diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RecipientFi
    searchResultRow: {
      flexDirection: 'row',
      alignItems: 'center',
-@@ -390,14 +418,7 @@
+@@ -390,15 +418,8 @@ const styles = StyleSheet.create({
      flexDirection: 'row',
      alignItems: 'center',
      borderRadius: radii.md,
 -    borderWidth: StyleSheet.hairlineWidth,
      overflow: 'hidden'
--  },
+   },
 -  recipientInput: {
 -    ...typography.body,
 -    flex: 1,
 -    paddingHorizontal: spacing.md,
 -    paddingVertical: spacing.md
-   },
+-  },
    inputAction: {
      width: 44,
+     height: 44,
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RequestHub.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RequestHub.tsx
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RequestHub.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/RequestHub.tsx
@@ -16104,10 +16192,22 @@ index 0000000..2af7886
 +  amount: { ...typography.body, fontWeight: '600', fontVariant: ['tabular-nums'], flexShrink: 0 }
 +})
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/ResultBanner.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/ResultBanner.tsx
-index 552ea8a..4e1fb75 100644
+index 552ea8a5..b9c8944e 100644
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/ResultBanner.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/ResultBanner.tsx
-@@ -47,7 +47,7 @@ export default function ResultBanner({ result, onDismiss, colors, action }: Resu
+@@ -5,6 +5,7 @@
+  * same way the old screen did.
+  */
+ import React from 'react'
++import { useTranslation } from 'react-i18next'
+ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+ import { spacing, typography, radii } from '@bsv/expo-wallet-toolbox'
+
+@@ -44,13 +45,14 @@ interface ResultBannerProps {
+
+ export default function ResultBanner({ result, onDismiss, colors, action }: ResultBannerProps) {
+   const Ionicons = loadIonicons()
++  const { t } = useTranslation()
    const isSuccess = result.type === 'success'
    const color = isSuccess ? colors.success : colors.error
    return (
@@ -16115,8 +16215,21 @@ index 552ea8a..4e1fb75 100644
 +    <View style={[styles.resultBanner, { backgroundColor: color + '1A' }]}>
        <Ionicons name={isSuccess ? 'checkmark-circle' : 'alert-circle'} size={20} color={color} />
        <View style={styles.resultBody}>
-         <Text style={[styles.resultText, { color }]}>{result.message}</Text>
-@@ -79,8 +79,7 @@ const styles = StyleSheet.create({
+-        <Text style={[styles.resultText, { color }]}>{result.message}</Text>
++        <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.resultText, { color }]}>{result.message}</Text>
+         {action && (
+           <TouchableOpacity
+             onPress={action.onPress}
+@@ -65,7 +67,7 @@ export default function ResultBanner({ result, onDismiss, colors, action }: Resu
+           </TouchableOpacity>
+         )}
+       </View>
+-      <TouchableOpacity onPress={onDismiss} style={styles.resultDismiss}>
++      <TouchableOpacity onPress={onDismiss} accessibilityRole="button" accessibilityLabel={t('dismiss')} style={styles.resultDismiss}>
+         <Ionicons name="close" size={18} color={color} />
+       </TouchableOpacity>
+     </View>
+@@ -79,8 +81,7 @@ const styles = StyleSheet.create({
      gap: spacing.sm,
      paddingHorizontal: spacing.md,
      paddingVertical: spacing.md,
@@ -16126,6 +16239,14 @@ index 552ea8a..4e1fb75 100644
      marginTop: spacing.lg,
      marginBottom: spacing.lg
    },
+@@ -101,6 +102,6 @@ const styles = StyleSheet.create({
+     fontWeight: '700'
+   },
+   resultDismiss: {
+-    padding: spacing.xs
++    width: 44, height: 44, alignItems: 'center', justifyContent: 'center'
+   }
+ })
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/UniversalSend.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/UniversalSend.tsx
 --- a/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/UniversalSend.tsx
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/pay/UniversalSend.tsx
@@ -20956,7 +21077,7 @@ index 0000000..f4ca6a7
 +})
 diff --git a/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader.tsx b/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader.tsx
 new file mode 100644
-index 00000000..93f922c3
+index 00000000..5f4dfc56
 --- /dev/null
 +++ b/node_modules/@bsv/expo-wallet-toolbox/ui/components/ui/ScreenHeader.tsx
 @@ -0,0 +1,219 @@
@@ -21118,7 +21239,7 @@ index 00000000..93f922c3
 +          (title ? (
 +            <Text
 +              style={[styles.title, { color: colors.textPrimary }]}
-+              numberOfLines={1}
++              numberOfLines={2}
 +              accessibilityRole="header"
 +            >
 +              {title}

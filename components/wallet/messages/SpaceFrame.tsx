@@ -2,7 +2,7 @@
  * The frame and fields shared by the workspace and channel screens: the wallet's screen header
  * on the canvas gradient, a keyboard-aware scroll, a labelled text field, and a pinned button.
  */
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { useFocusEffect } from 'expo-router'
 import { InteractionManager, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -43,11 +43,11 @@ export function Frame({ title, trailing, onBack, footer, scroll = true, children
   const { colors } = useTheme()
   const insets = useSafeAreaInsets()
   return (
-    <KeyboardAvoidingView style={{ flex: 1, paddingTop: insets.top }} behavior={KEYBOARD_PADS ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1, paddingTop: insets.top, backgroundColor: colors.canvasBase }} behavior={KEYBOARD_PADS ? 'padding' : undefined}>
       <ScreenGradient from={colors.canvasTop} to={colors.canvasBase} height={360} />
       <WalletScreenHeader title={title} trailing={trailing} onBack={onBack} />
       {scroll ? (
-        <ScrollView contentContainerStyle={{ padding: spacing.lg, gap: spacing.lg, flexGrow: 1 }} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+        <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingBottom: footer ? spacing.lg : spacing.xl + insets.bottom, gap: spacing.lg, flexGrow: 1 }} keyboardDismissMode="on-drag" automaticallyAdjustKeyboardInsets={false} keyboardShouldPersistTaps="handled">{children}</ScrollView>
       ) : (
         <View style={{ flex: 1 }}>{children}</View>
       )}
@@ -58,15 +58,30 @@ export function Frame({ title, trailing, onBack, footer, scroll = true, children
 
 export function Field({ label, hint, inputRef, ...props }: TextInputProps & { label: string; hint?: string; inputRef?: React.Ref<TextInput> }) {
   const { colors } = useTheme()
+  const [focused, setFocused] = useState(false)
   return (
-    <View style={{ gap: spacing.xs }}>
-      <Text style={[typography.footnote, { color: colors.textSecondary, fontWeight: '600', marginHorizontal: spacing.xs }]} maxFontSizeMultiplier={1.6}>{label}</Text>
-      <TextInput ref={inputRef} accessibilityLabel={label} placeholderTextColor={colors.textTertiary} maxFontSizeMultiplier={1.8} {...props} style={[typography.body, styles.input, { color: colors.textPrimary, backgroundColor: colors.surfaceRaised }, props.style]} />
-      {hint ? <Text style={[typography.footnote, { color: colors.textTertiary, marginHorizontal: spacing.xs }]} maxFontSizeMultiplier={1.6}>{hint}</Text> : null}
+    <View style={{ gap: spacing.sm }}>
+      <Text style={[typography.subhead, { color: focused ? colors.accent : colors.textPrimary, marginHorizontal: spacing.xs }]}>{label}</Text>
+      <TextInput
+        ref={inputRef}
+        accessibilityLabel={label}
+        accessibilityHint={hint}
+        placeholderTextColor={colors.textTertiary}
+        selectionColor={colors.accent}
+        {...props}
+        onFocus={event => { setFocused(true); props.onFocus?.(event) }}
+        onBlur={event => { setFocused(false); props.onBlur?.(event) }}
+        style={[typography.body, styles.input, {
+          color: colors.textPrimary,
+          backgroundColor: colors.surfaceRaised,
+          borderColor: focused ? colors.accent : colors.separator
+        }, props.style]}
+      />
+      {hint ? <Text style={[typography.footnote, { color: colors.textSecondary, marginHorizontal: spacing.xs }]}>{hint}</Text> : null}
     </View>
   )
 }
 
 const styles = StyleSheet.create({
-  input: { borderRadius: radii.lg, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, minHeight: 48 }
+  input: { borderWidth: 1, borderRadius: radii.lg, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, minHeight: 48 }
 })

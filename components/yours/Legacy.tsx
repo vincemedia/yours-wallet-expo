@@ -30,7 +30,7 @@ export function ExtensionStatus({
   if (enabled && !message && cards.length && !settings) return null
   return (
     <>
-      <Small>Yours extension · View only</Small>
+      <Small>Yours extension · Collectibles</Small>
       {enabled ? (
         <>
           <T>

@@ -21,7 +21,7 @@ export function PaymentHeading({ receive }: { receive: boolean }) {
     <View style={[spread, { marginHorizontal: 18, borderRadius: 18, padding: 13, backgroundColor: c.accent }]}>
       <View style={[row, { flex: 1 }]}>
         <Bamboo height={24} />
-        <T color={c.text} weight="bold" numberOfLines={1} style={{ flex: 1 }}>
+        <T color={c.text} weight="bold" numberOfLines={2} style={{ flex: 1 }}>
           {receive ? 'Into ' : 'From '}
           {profile?.name || 'Deck ' + (activeProfile + 1)}
         </T>
@@ -69,11 +69,11 @@ export function ReviewCosts({ sats, fee }: { sats: number; fee?: number }) {
         <T color={c.muted}>Fee unavailable. Check your spendable balance before sending.</T>
       ) : (
         <>
-          <View style={spread}>
+          <View style={[spread, { flexWrap: 'wrap' }]}>
             <T color={c.muted}>Estimated fee</T>
             <T color={c.text}>{fee} sats</T>
           </View>
-          <View style={spread}>
+          <View style={[spread, { flexWrap: 'wrap' }]}>
             <T color={c.text} weight="bold">
               Estimated total
             </T>
@@ -124,8 +124,8 @@ export function ShareRequest({ address, sats }: { address: string; sats?: number
           onPress={() => options.save({ requests: [{ address, sats, at: Date.now() }, ...options.prefs.requests] })}
         />
       )}
-      {saved && <T>Saved in Cash</T>}
-      {failed && <T>Sharing unavailable. Copy the address instead.</T>}
+      {saved && <T accessibilityLiveRegion="polite">Saved in Cash</T>}
+      {failed && <T accessibilityRole="alert">Sharing unavailable. Copy the address instead.</T>}
     </Palette.Provider>
   )
 }
