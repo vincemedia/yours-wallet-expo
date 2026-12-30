@@ -5,7 +5,7 @@ The first launch opens a sample wallet. **Mainnet** is the default when you leav
 Use the [prototype checklist](prototype-parity.md) to find a screen or check which actions use sample data.
 
 > [!WARNING]
-> **Use Demo or a disposable testnet wallet.** Mainnet is the default when you leave Demo. Switch to Testnet before setup. Keep funded recovery phrases and real funds out of this preview. It includes `react-native-quick-crypto` 0.7.17, which has a [key handling advisory](https://github.com/margelo/react-native-quick-crypto/security/advisories/GHSA-wrf3-fwx3-8jrv). Whether the wallet uses the affected path is unverified.
+> **Use Demo or a disposable testnet wallet.** Mainnet is the default when you leave Demo. Switch to Testnet before setup. Keep funded recovery phrases and real funds out of this preview. Preview 7 upgrades `react-native-quick-crypto` to 1.1.12. Earlier builds used a version covered by a [key handling advisory](https://github.com/margelo/react-native-quick-crypto/security/advisories/GHSA-wrf3-fwx3-8jrv). Exposure in those builds remains undetermined.
 
 ## Try it
 
@@ -79,7 +79,11 @@ The [Yours extension source](https://github.com/yours-org/yours-wallet/tree/ccdd
 
 When enabled, the app signs in to the default 1Sat wallet service with the extension identity and queries the public index for the payment, ordinal and signing addresses plus the first five addresses from each of the two extension deposit schemes. The services can associate those addresses with your requests. Recovery words stay on the device. Stop these checks for the current deck and network under **Settings → Move from extension → Stop syncing collectibles**. The individual address checks on the review screen also send the selected public address to WhatsOnChain and 1Sat.
 
-Collection merges results by outpoint. An item held locally keeps its mobile controls. An extension-only card is **view only** and stays out of Cash. Use the original extension to transfer it. A scan checks up to 10,000 storage outputs and 20 pages of 100 results per address. The index may lag or omit some scripts, media and inscriptions.
+**Settings → Move from extension → Check extension balances** asks for device authentication, then reads stored BSV, BSV21 base units and up to 20 recent actions from the default 1Sat provider. These balances stay separate from Cash. An unavailable result means the service could not be checked.
+
+**Collection** merges results by outpoint. After importing the original extension identity, open a card and choose **Verify and restore collectible** if offered. Verification shares the transaction ID and script hash with WhatsOnChain. It checks the network, transaction, unspent output and a matching deposit key before adding the output to the local wallet. This step does not send the card or pay a fee. Reopen the card to see available controls.
+
+This works for supported one-sat image inscriptions at the first five keys of each supported deposit scheme. Other scripts, token holdings and cards found through a mobile phrase lookup stay view only. Keep the original wallet available. A scan checks up to 10,000 storage outputs and 20 pages of 100 results per address. The index may lag or omit some scripts, media and inscriptions.
 
 To move ordinary BSV, open the mobile receiving address and use the original extension to send a small payment on the same network. Confirm receipt before moving more. There is no automatic sweep. Leave tokens and ordinals in the original wallet until you have a compatible transfer path. Keep the original export with all derivation paths even after checking the words. Printed mobile shares alone cannot encode custom paths.
 
@@ -93,7 +97,7 @@ The mainnet Catalog reads listings and sales from the [1Sat APIs](https://docs.1
 
 ## Personalize a live wallet
 
-These features are included in [Android preview 6](android.md) and current source builds.
+See the [Android installation guide](android.md) and [preview verification notes](preview-7-verification.md). Use **Settings → Devices and trust** for pairing and **Settings → Connected apps** for app permissions and spending controls.
 
 ### Decks and Cash
 
@@ -107,7 +111,8 @@ These features are included in [Android preview 6](android.md) and current sourc
 
 - Open a card to favorite it, pin its set or change an album cover. **Collection → My collection** shows repeated edition numbers and lets you select up to nine cards. Check the image sheet before sharing. Enable App Lock and set a device passcode for the authenticated handoff view.
 - For compatible inscriptions, use **Preview** to play embedded audio or video with the system web media player. Codec support varies by device. OBJ and uncompressed binary glTF previews show a rotatable sample of vertices from the first mesh. External resources, textures and animations are excluded. The limit is 4 MB, or 512 KB for OBJ.
-- **View details and transfer → Send** lets you wrap a collectible when sending to a wallet identity. Review the recipient, network and fee. A real transfer spends funds and transfers ownership. The recipient’s Yours app shows a sealed pack after it accepts the delivery and finds the output. Opening it makes no further transaction. Wrapping is visual. Other wallets and the underlying collectible viewer may show the content immediately. The opened state is local and can reset on another installation.
+- **Send** on a locally held collectible lets you wrap it when sending to a wallet identity. Review the recipient, network and fee. A real transfer spends funds and transfers ownership. The recipient’s Yours app shows a sealed pack after it accepts the delivery and finds the output. Opening it makes no further transaction. Wrapping is visual. Other wallets and the underlying collectible viewer may show the content immediately. The opened state is local and can reset on another installation.
+- Open **More** on a local card to hide it. Eligible cards also offer **Burn collectible** here. Burning requires typed confirmation and permanently destroys the collectible.
 - All demo gifts come from [Pixel Foxes](../showcase/lib/data/foxes.generated.json) and [Counterfeit Rares](../showcase/lib/data/local-collections.generated.json). Each deck starts with a [repeatable selection](../showcase/lib/data/parcels.ts). Demo packs use sample inventory and convey no ownership. The Pixel Foxes demo generates additional cards from the bundled artwork and trait frequencies.
 
 
